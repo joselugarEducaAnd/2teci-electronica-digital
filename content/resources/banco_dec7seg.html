@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de pruebas del decodificador de 7 segmentos</title>
+<style>
+:root{--tinta:#1d2733;--suave:#4b5866;--panel:#f6f8fa;--linea:#c9d4de;--acento:#22425c;--acento-osc:#162c3e;
+  --uno:#b34700;--uno-fondo:#fff1e6;--ok:#1f6e43;--ok-fondo:#e8f5ee;--mal:#9b2c2c;--mal-fondo:#fbeaea;--foco:#0b62d6;--par:#fff4d6}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--tinta);font-family:Verdana,"DejaVu Sans",Arial,sans-serif;font-size:16px;line-height:1.45}
+.panel{max-width:980px;margin:0 auto;padding:12px;background:#fff;border:1px solid var(--linea);border-radius:12px}
+h2{font-size:1.02rem;margin:.2rem 0 .45rem;color:var(--acento-osc)}
+h3{font-size:.98rem;margin:.1rem 0 .4rem;color:var(--acento-osc)}
+p{margin:.35rem 0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;min-height:44px;min-width:44px;border-radius:8px;border:2px solid var(--acento);background:#fff;padding:.3rem .75rem}
+button:focus-visible,input:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grupo-botones button[aria-pressed="true"]{background:var(--acento);color:#fff}
+.caja{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:10px;margin-top:10px}
+.rejilla{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:720px){.rejilla{grid-template-columns:minmax(0,1fr)}}
+.leyenda{font-size:.92rem;color:var(--suave)}
+.oculto{display:none!important}
+.neg{text-decoration:overline;text-decoration-thickness:2px}
+.expr{font-family:"DejaVu Serif",Georgia,serif;font-size:1.05rem;overflow-wrap:anywhere}
+table.tv{border-collapse:collapse;margin:.3rem auto;text-align:center}
+table.tv th,table.tv td{border:1px solid var(--linea)}
+table.tv th{background:#e8eef4;padding:.2rem .3rem;font-size:.9rem}
+table.tv td{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;padding:.05rem .3rem}
+table.tv td.cifra button{min-height:32px;min-width:2.2em;padding:0 .3rem;border-width:1px;font-weight:700}
+table.tv td.s{padding:0}
+table.tv td.s button{width:2.2em;min-width:2.2em;min-height:32px;border:0;border-radius:0;background:transparent;font-family:inherit;font-weight:700}
+table.tv tr.actual td{background:var(--par)}
+@media (max-width:360px){table.tv td.s button{width:1.45em;min-width:1.45em}table.tv td.cifra button{min-width:1.8em}table.tv{font-size:.9rem}}
+@media (max-width:460px){table.tv td.s button{width:1.75em;min-width:1.75em}table.tv th,table.tv td{padding-left:.15rem;padding-right:.15rem}.panel{padding:8px}.caja{padding:7px}}
+.displays{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.disp{text-align:center}
+.disp svg{width:120px;height:auto;display:block;margin:0 auto}
+.disp .pie{font-size:.9rem;color:var(--suave)}
+.mini{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+@media (max-width:520px){.mini{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.mini button{padding:3px;min-height:44px;display:flex;flex-direction:column;align-items:center;border-width:2px}
+.mini button svg{width:100%;max-width:46px;height:auto}
+.mini button.bien{border-color:var(--ok);background:var(--ok-fondo)}
+.mini button.malc{border-color:var(--mal);background:var(--mal-fondo)}
+.mini .et{font-size:.8rem;font-weight:700}
+.salidas{display:grid;grid-template-columns:auto 1fr;gap:6px 8px;align-items:center}
+.salidas label{font-weight:700;font-family:"DejaVu Sans Mono",Menlo,monospace}
+.salidas input{min-height:44px;border:2px solid var(--linea);border-radius:8px;padding:.3rem .5rem;width:100%;font-family:"DejaVu Serif",Georgia,serif}
+.salidas .vista{grid-column:2;min-height:1.3em;margin-top:-4px;font-size:.95rem}
+.salidas .vista.err{color:var(--mal);font-family:Verdana,"DejaVu Sans",sans-serif;font-size:.88rem}
+.aviso{margin-top:10px;padding:.55rem .7rem;border-radius:8px;border-left:5px solid var(--acento);background:#eef2f6;min-height:2.4em}
+.aviso.ok{border-color:var(--ok);background:var(--ok-fondo)}
+.aviso.mal{border-color:var(--mal);background:var(--mal-fondo)}
+.visualmente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <noscript><p><strong>Este banco de pruebas necesita JavaScript.</strong> Comprobad vuestra tabla a mano: para cada cifra, coloread en un dibujo del display los segmentos que vuestra fila pone a 1 y comparadlo con la captura de esa cifra.</p></noscript>
+  <h2 id="t-que">¿Qué queréis comprobar?</h2>
+  <div class="fila grupo-botones" role="group" aria-labelledby="t-que">
+    <button type="button" data-modo="tabla" aria-pressed="true">Nuestras filas de la tabla</button>
+    <button type="button" data-modo="expresiones" aria-pressed="false">Nuestras 7 expresiones</button>
+  </div>
+  <p class="leyenda">Este banco no os da la solución: dibuja en el display lo que habéis puesto vosotros, al lado de lo que debe verse. Recordad el convenio de la tarea: S1 enciende el segmento a, S2 el b… y S7 el g (los números del dibujo). A es el bit de mayor peso.</p>
+
+    <div id="vista-tabla">
+    <div class="rejilla">
+      <div class="caja">
+        <h3 id="t-tabla">Vuestra tabla</h3>
+        <p class="leyenda">Copiad aquí las filas de vuestra tabla: pulsad cada casilla para cambiarla (· sin rellenar → 0 → 1). Pulsad la cifra de una fila para verla en el display.</p>
+        <div id="tabla" style="overflow-x:auto"></div>
+        <div class="fila" style="justify-content:center;margin-top:6px">
+          <button type="button" id="comprobar-filas">Comprobar nuestras filas</button>
+          <button type="button" id="borrar-filas">Borrar</button>
+        </div>
+      </div>
+      <div class="caja">
+        <h3 id="t-cifra">Cifra 0</h3>
+        <div class="displays">
+          <div class="disp"><div id="d-tuyo"></div><p class="pie">Con vuestra fila</p></div>
+          <div class="disp"><div id="d-debe"></div><p class="pie">Debe verse</p></div>
+        </div>
+        <p id="lectura-tabla" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+    <div id="vista-expr" class="oculto">
+    <div class="rejilla">
+      <div class="caja">
+        <h3>Vuestras expresiones simplificadas</h3>
+        <p class="leyenda">Escribid cada salida con las variables A, B, C y D en mayúscula: <strong>*</strong> para el producto (se verá como un punto) y <strong>+</strong> para la suma. Para negar una variable, escribid la letra y pulsad el botón <strong>Barra</strong>: le pone la barra encima. Debajo de cada casilla veréis cómo queda escrita.</p>
+        <div class="salidas" id="salidas"></div>
+        <div class="fila" style="justify-content:center;margin-top:8px">
+          <button type="button" id="barra" aria-describedby="ayuda-barra">Barra</button>
+          <span class="leyenda" id="ayuda-barra">Pone la barra sobre la letra que hay justo antes del cursor.</span>
+        </div>
+        <div class="fila" style="justify-content:center;margin-top:8px">
+          <button type="button" id="probar">Probar las 16 cifras</button>
+        </div>
+      </div>
+      <div class="caja">
+        <h3>Lo que mostraría tu circuito</h3>
+        <p class="leyenda">Pulsad una cifra para compararla en grande con lo que debe verse.</p>
+        <div class="mini" id="mini" role="group" aria-label="Las 16 cifras con vuestras expresiones"></div>
+        <div class="displays" style="margin-top:8px">
+          <div class="disp"><div id="e-tuyo"></div><p class="pie" id="e-pie">Con vuestras expresiones</p></div>
+          <div class="disp"><div id="e-debe"></div><p class="pie">Debe verse</p></div>
+        </div>
+        <p id="lectura-expr" aria-live="polite"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</div>
+<script>
+/* sha256 f518421542db */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.LogicaDigital = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  // ------------------------------------------------------------------ utilidades
+  function bit(v) {
+    if (v === 0 || v === 1) return v;
+    if (v === true) return 1;
+    if (v === false) return 0;
+    throw new Error("Valor lógico no válido: " + v + " (solo 0 o 1)");
+  }
+  function lista(xs) {
+    if (xs.length <= 1) return xs.join("");
+    return xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  }
+  function listaO(xs) {
+    if (xs.length <= 1) return xs.join("");
+    return xs.slice(0, -1).join(", ") + " o " + xs[xs.length - 1];
+  }
+
+  // ------------------------------------------------------------------ puertas
+  // fn recibe un array de bits. AND/OR/NAND/NOR/XOR/XNOR admiten 2 o más entradas
+  // (XOR de n entradas = 1 si hay un número impar de unos).
+  var PUERTAS = {
+    NOT:  { nombre: "NOT",  cotidiano: "NO",  minEntradas: 1, maxEntradas: 1,
+            regla: "La salida es lo contrario de la entrada.",
+            fn: function (e) { return e[0] ? 0 : 1; } },
+    AND:  { nombre: "AND",  cotidiano: "Y",   minEntradas: 2, maxEntradas: 8,
+            regla: "La salida vale 1 solo si todas las entradas valen 1.",
+            fn: function (e) { return e.every(function (x) { return x === 1; }) ? 1 : 0; } },
+    OR:   { nombre: "OR",   cotidiano: "O",   minEntradas: 2, maxEntradas: 8,
+            regla: "La salida vale 1 si al menos una entrada vale 1.",
+            fn: function (e) { return e.some(function (x) { return x === 1; }) ? 1 : 0; } },
+    NAND: { nombre: "NAND", cotidiano: "NO-Y", minEntradas: 2, maxEntradas: 8,
+            regla: "Es una AND con la salida negada: vale 0 solo si todas las entradas valen 1.",
+            fn: function (e) { return e.every(function (x) { return x === 1; }) ? 0 : 1; } },
+    NOR:  { nombre: "NOR",  cotidiano: "NO-O", minEntradas: 2, maxEntradas: 8,
+            regla: "Es una OR con la salida negada: vale 1 solo si todas las entradas valen 0.",
+            fn: function (e) { return e.some(function (x) { return x === 1; }) ? 0 : 1; } },
+    XOR:  { nombre: "XOR",  cotidiano: "O exclusiva", minEntradas: 2, maxEntradas: 8,
+            regla: "Con dos entradas, la salida vale 1 si las entradas son distintas.",
+            fn: function (e) { return e.reduce(function (s, x) { return s ^ x; }, 0); } },
+    XNOR: { nombre: "XNOR", cotidiano: "igualdad", minEntradas: 2, maxEntradas: 8,
+            regla: "Con dos entradas, la salida vale 1 si las entradas son iguales.",
+            fn: function (e) { return e.reduce(function (s, x) { return s ^ x; }, 0) ? 0 : 1; } }
+  };
+  var ORDEN_PUERTAS = ["NOT", "AND", "OR", "NAND", "NOR", "XOR", "XNOR"];
+
+  function puerta(tipo) {
+    var p = PUERTAS[tipo];
+    if (!p) throw new Error("Puerta desconocida: " + tipo);
+    return p;
+  }
+  function comprobarAridad(tipo, n) {
+    var p = puerta(tipo);
+    if (n < p.minEntradas || n > p.maxEntradas)
+      throw new Error("La puerta " + tipo + " no admite " + n + " entrada(s)");
+  }
+  function evaluarPuerta(tipo, entradas) {
+    comprobarAridad(tipo, entradas.length);
+    return puerta(tipo).fn(entradas.map(bit));
+  }
+
+  /* Explicación en lenguaje llano de POR QUÉ la salida vale lo que vale.
+   * nombres: nombres de las entradas (por defecto A, B, C…); salida: nombre de la salida. */
+  function explicarPuerta(tipo, entradas, nombres, salida) {
+    entradas = entradas.map(bit);
+    nombres = nombres || entradas.map(function (_, i) { return String.fromCharCode(65 + i); });
+    salida = salida || "S";
+    var s = evaluarPuerta(tipo, entradas);
+    var unos = nombres.filter(function (_, i) { return entradas[i] === 1; });
+    var ceros = nombres.filter(function (_, i) { return entradas[i] === 0; });
+    var todas = entradas.length === 2 ? "las dos entradas" : "todas las entradas";
+    var r;
+    switch (tipo) {
+      case "NOT":
+        r = nombres[0] + " = " + entradas[0] + ", y la NOT da lo contrario"; break;
+      case "AND":
+        r = s ? todas + " valen 1"
+              : lista(ceros) + (ceros.length > 1 ? " valen 0" : " vale 0") + ", y la AND necesita que " + todas + " valgan 1";
+        break;
+      case "OR":
+        r = s ? lista(unos) + (unos.length > 1 ? " valen 1" : " vale 1") + ", y a la OR le basta una entrada a 1"
+              : "ninguna entrada vale 1";
+        break;
+      case "NAND":
+        r = s ? lista(ceros) + (ceros.length > 1 ? " valen 0" : " vale 0") + ": la AND daría 0 y la NAND lo niega"
+              : todas + " valen 1: la AND daría 1 y la NAND lo niega";
+        break;
+      case "NOR":
+        r = s ? "ninguna entrada vale 1: la OR daría 0 y la NOR lo niega"
+              : lista(unos) + (unos.length > 1 ? " valen 1" : " vale 1") + ": la OR daría 1 y la NOR lo niega";
+        break;
+      case "XOR":
+        r = entradas.length === 2
+          ? (s ? "las entradas son distintas" : "las entradas son iguales")
+          : "hay " + unos.length + " entrada(s) a 1, un número " + (unos.length % 2 ? "impar" : "par");
+        break;
+      case "XNOR":
+        r = entradas.length === 2
+          ? (s ? "las entradas son iguales" : "las entradas son distintas")
+          : "hay " + unos.length + " entrada(s) a 1, un número " + (unos.length % 2 ? "impar" : "par");
+        break;
+    }
+    return salida + " = " + s + " porque " + r + ".";
+  }
+
+  // ------------------------------------------------------------------ combinaciones y tablas
+  /* Todas las combinaciones de n entradas, en orden 0…0 → 1…1 (la primera entrada es el
+   * bit de mayor peso). */
+  function combinaciones(n) {
+    if (n < 0 || n > 10) throw new Error("Número de entradas fuera de rango: " + n);
+    var filas = [];
+    for (var k = 0; k < (1 << n); k++) {
+      var f = [];
+      for (var i = n - 1; i >= 0; i--) f.push((k >> i) & 1);
+      filas.push(f);
+    }
+    return filas;
+  }
+  function asignacion(variables, fila) {
+    var o = {};
+    variables.forEach(function (v, i) { o[v] = fila[i]; });
+    return o;
+  }
+  /* f(valores) → 0/1, con valores = {A:0, B:1, …}. */
+  function tablaVerdad(variables, f) {
+    return {
+      variables: variables.slice(),
+      filas: combinaciones(variables.length).map(function (fila) {
+        return { entradas: fila, salida: bit(f(asignacion(variables, fila))) };
+      })
+    };
+  }
+  /* Compara las salidas propuestas (array de 0/1/null) con la tabla correcta. */
+  function comprobarTabla(tabla, propuestas) {
+    if (propuestas.length !== tabla.filas.length)
+      throw new Error("Se esperaban " + tabla.filas.length + " salidas");
+    var res = tabla.filas.map(function (f, i) {
+      var p = propuestas[i];
+      return { fila: i, entradas: f.entradas, esperada: f.salida,
+               propuesta: p === null || p === undefined ? null : bit(p),
+               correcta: p !== null && p !== undefined && bit(p) === f.salida };
+    });
+    return {
+      filas: res,
+      aciertos: res.filter(function (r) { return r.correcta; }).length,
+      vacias: res.filter(function (r) { return r.propuesta === null; }).length,
+      total: res.length
+    };
+  }
+
+  // ------------------------------------------------------------------ expresiones
+  var PREC = { or: 1, xor: 2, and: 3, not: 4, var: 5, const: 5 };
+
+  function tokenizar(texto) {
+    var t = [], i = 0, s = String(texto).normalize("NFD");   // Ā precompuesta → A + barra
+    while (i < s.length) {
+      var c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[A-Z]/.test(c)) {
+        var j = i + 1;
+        while (j < s.length && /[0-9]/.test(s[j])) j++;
+        t.push({ k: "var", v: s.slice(i, j), pos: i }); i = j;
+        // barra encima escrita con carácter combinante (Ā, A̅)
+        while (s[i] === "̄" || s[i] === "̅") { t.push({ k: "post'", pos: i }); i++; }
+        continue;
+      }
+      if (/[a-z]/.test(c)) throw errorExpr("Las variables se escriben en mayúscula: " + c.toUpperCase() + " en lugar de " + c, i);
+      if (c === "0" || c === "1") { t.push({ k: "const", v: +c, pos: i }); i++; continue; }
+      if ("·*.&∧⋅".indexOf(c) >= 0) { t.push({ k: "and", pos: i }); i++; continue; }
+      if ("+|∨".indexOf(c) >= 0) { t.push({ k: "or", pos: i }); i++; continue; }
+      if ("⊕^".indexOf(c) >= 0) { t.push({ k: "xor", pos: i }); i++; continue; }
+      if ("'’".indexOf(c) >= 0) { t.push({ k: "post'", pos: i }); i++; continue; }
+      if ("¬!~".indexOf(c) >= 0) { t.push({ k: "pre¬", pos: i }); i++; continue; }
+      if (c === "(" || c === ")") { t.push({ k: c, pos: i }); i++; continue; }
+      throw errorExpr("Símbolo no reconocido: «" + c + "»", i);
+    }
+    return t;
+  }
+  function errorExpr(msg, pos) { var e = new Error(msg); e.posicion = pos; e.expresion = true; return e; }
+
+  /* Convierte texto en un árbol. opciones.yuxtaposicion = true permite AB como A·B
+   * (por defecto NO: la notación exige el punto y el error lo dice). */
+  function analizar(texto, opciones) {
+    opciones = opciones || {};
+    var tk = tokenizar(texto), p = 0;
+    if (!tk.length) throw errorExpr("La expresión está vacía", 0);
+    function ver() { return tk[p]; }
+    function tomar(k) {
+      var x = tk[p];
+      if (!x || x.k !== k) throw errorExpr(k === ")" ? "Falta cerrar un paréntesis" : "Se esperaba " + k, x ? x.pos : String(texto).length);
+      p++; return x;
+    }
+    function nario(tipo, sub, opTok) {
+      var a = [sub()];
+      while (ver() && ver().k === opTok) { p++; a.push(sub()); }
+      return a.length === 1 ? a[0] : { t: tipo, args: a };
+    }
+    function expr() { return nario("or", xorE, "or"); }
+    function xorE() { return nario("xor", andE, "xor"); }
+    function andE() {
+      var a = [unario()];
+      for (;;) {
+        var x = ver();
+        if (x && x.k === "and") { p++; a.push(unario()); continue; }
+        if (x && (x.k === "var" || x.k === "const" || x.k === "(" || x.k === "pre¬")) {
+          if (!opciones.yuxtaposicion)
+            throw errorExpr("Falta el punto (·) del producto antes de la posición " + (x.pos + 1), x.pos);
+          a.push(unario()); continue;
+        }
+        break;
+      }
+      return a.length === 1 ? a[0] : { t: "and", args: a };
+    }
+    function unario() {
+      var x = ver();
+      if (x && x.k === "pre¬") { p++; return posfijo({ t: "not", a: unario() }); }
+      return posfijo(atomo());
+    }
+    function posfijo(n) {
+      while (ver() && ver().k === "post'") { p++; n = { t: "not", a: n }; }
+      return n;
+    }
+    function atomo() {
+      var x = ver();
+      if (!x) throw errorExpr("La expresión termina antes de tiempo", String(texto).length);
+      if (x.k === "var") { p++; return { t: "var", n: x.v }; }
+      if (x.k === "const") { p++; return { t: "const", v: x.v }; }
+      if (x.k === "(") { p++; var e = expr(); tomar(")"); return e; }
+      throw errorExpr("Falta una variable antes de la posición " + (x.pos + 1), x.pos);
+    }
+    var r = expr();
+    if (p < tk.length) throw errorExpr(tk[p].k === ")" ? "Sobra un paréntesis de cierre" : "Sobra algo a partir de la posición " + (tk[p].pos + 1), tk[p].pos);
+    return r;
+  }
+
+  function evaluar(n, valores) {
+    switch (n.t) {
+      case "var":
+        if (!(n.n in valores)) throw new Error("Falta el valor de " + n.n);
+        return bit(valores[n.n]);
+      case "const": return n.v;
+      case "not": return evaluar(n.a, valores) ? 0 : 1;
+      case "and": return n.args.every(function (a) { return evaluar(a, valores) === 1; }) ? 1 : 0;
+      case "or": return n.args.some(function (a) { return evaluar(a, valores) === 1; }) ? 1 : 0;
+      case "xor": return n.args.reduce(function (s, a) { return s ^ evaluar(a, valores); }, 0);
+    }
+    throw new Error("Nodo desconocido: " + n.t);
+  }
+  function compararNombres(a, b) {
+    var ma = /^([A-Z])(\d*)$/.exec(a), mb = /^([A-Z])(\d*)$/.exec(b);
+    if (ma[1] !== mb[1]) return ma[1] < mb[1] ? -1 : 1;
+    return (+ma[2] || 0) - (+mb[2] || 0);
+  }
+  function variables(n) {
+    var s = {};
+    (function rec(x) {
+      if (x.t === "var") s[x.n] = 1;
+      else if (x.t === "not") rec(x.a);
+      else if (x.args) x.args.forEach(rec);
+    })(n);
+    return Object.keys(s).sort(compararNombres);
+  }
+
+  function escHTML(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function formatear(n, f, padre) {
+    var s;
+    switch (n.t) {
+      case "var": s = f.var(n.n); break;
+      case "const": s = String(n.v); break;
+      case "not": return f.neg(formatear(n.a, f, null));     // la barra agrupa: nunca paréntesis
+      case "and": s = n.args.map(function (a) { return formatear(a, f, "and"); }).join(f.and); break;
+      case "or": s = n.args.map(function (a) { return formatear(a, f, "or"); }).join(f.or); break;
+      case "xor": s = n.args.map(function (a) { return formatear(a, f, "xor"); }).join(f.xor); break;
+    }
+    return padre && PREC[n.t] < PREC[padre] ? f.par(s) : s;
+  }
+  var F_HTML = { var: escHTML, and: " · ", or: " + ", xor: " ⊕ ",
+    neg: function (s) { return '<span class="neg">' + s + "</span>"; },
+    par: function (s) { return "(" + s + ")"; } };
+  var F_LATEX = { var: function (v) { var m = /^([A-Z])(\d+)$/.exec(v); return m ? m[1] + "_{" + m[2] + "}" : v; },
+    and: " \\cdot ", or: " + ", xor: " \\oplus ",
+    neg: function (s) { return "\\overline{" + s + "}"; },
+    par: function (s) { return "\\left(" + s + "\\right)"; } };
+  var F_ENTRADA = { var: function (v) { return v; }, and: "·", or: " + ", xor: " ⊕ ",
+    neg: function (s) { return "¬(" + s + ")"; },
+    par: function (s) { return "(" + s + ")"; } };
+  var F_LECTURA = { var: function (v) { return v; }, and: " y ", or: " o ", xor: " o exclusiva ",
+    neg: function (s) { return "no (" + s + ")"; },
+    par: function (s) { return "(" + s + ")"; } };
+
+  /* aHTML: para pantalla; la negación es <span class="neg"> (CSS: text-decoration: overline)
+   * y el lector de pantalla debe recibir aLectura en un aria-label. */
+  function aHTML(n) { return formatear(n, F_HTML, null); }
+  function aLatex(n) { return formatear(n, F_LATEX, null); }
+  function aEntrada(n) { return formatear(n, F_ENTRADA, null); }   // reescribible y re-analizable
+  function aLectura(n) { return formatear(n, F_LECTURA, null); }   // texto para lector de pantalla
+
+  function tablaExpresion(n, vars) {
+    vars = vars || variables(n);
+    return tablaVerdad(vars, function (v) { return evaluar(n, v); });
+  }
+
+  // ------------------------------------------------------------------ equivalencia
+  /* f y g: funciones (valores → bit) o árboles de expresión. Recorre las 2^n combinaciones. */
+  function comoFuncion(x) { return typeof x === "function" ? x : function (v) { return evaluar(x, v); }; }
+  function compararFunciones(vars, f, g) {
+    f = comoFuncion(f); g = comoFuncion(g);
+    var filas = combinaciones(vars.length).map(function (fila) {
+      var v = asignacion(vars, fila), a = bit(f(v)), b = bit(g(v));
+      return { entradas: fila, f: a, g: b, igual: a === b };
+    });
+    var distintas = filas.filter(function (r) { return !r.igual; });
+    return { equivalentes: distintas.length === 0, filas: filas, contraejemplos: distintas,
+             combinaciones: filas.length };
+  }
+
+  // ------------------------------------------------------------------ circuitos
+  /* Circuito: { entradas: ["A","B"], puertas: [{id:"P1", tipo:"AND", de:["A","B"]}, …],
+   *             salidas: {S: "P1"} }
+   * Valida referencias, aridad y ciclos. Devuelve el orden de cálculo. */
+  function validarCircuito(c) {
+    var ids = {};
+    c.entradas.forEach(function (e) {
+      if (!/^[A-Z]\d*$/.test(e)) throw new Error("Nombre de entrada no válido: " + e);
+      if (ids[e]) throw new Error("Nombre repetido: " + e);
+      ids[e] = "entrada";
+    });
+    c.puertas.forEach(function (g) {
+      if (ids[g.id]) throw new Error("Nombre repetido: " + g.id);
+      ids[g.id] = g;
+      comprobarAridad(g.tipo, g.de.length);
+    });
+    c.puertas.forEach(function (g) {
+      g.de.forEach(function (r) { if (!ids[r]) throw new Error(g.id + " usa una señal que no existe: " + r); });
+    });
+    Object.keys(c.salidas).forEach(function (s) {
+      if (!ids[c.salidas[s]]) throw new Error("La salida " + s + " no está conectada a nada que exista");
+    });
+    // orden topológico (los circuitos combinacionales no tienen realimentación)
+    var orden = [], estado = {};
+    function visitar(id) {
+      if (ids[id] === "entrada" || estado[id] === 2) return;
+      if (estado[id] === 1) throw new Error("El circuito tiene un lazo (realimentación) en " + id);
+      estado[id] = 1;
+      ids[id].de.forEach(visitar);
+      estado[id] = 2; orden.push(id);
+    }
+    c.puertas.forEach(function (g) { visitar(g.id); });
+    return orden;
+  }
+  /* Devuelve el valor de TODAS las señales (entradas, salidas de cada puerta) y de las salidas. */
+  function evaluarCircuito(c, valores) {
+    var orden = validarCircuito(c), senal = {}, porId = {};
+    c.puertas.forEach(function (g) { porId[g.id] = g; });
+    c.entradas.forEach(function (e) {
+      if (!(e in valores)) throw new Error("Falta el valor de la entrada " + e);
+      senal[e] = bit(valores[e]);
+    });
+    orden.forEach(function (id) {
+      var g = porId[id];
+      senal[id] = evaluarPuerta(g.tipo, g.de.map(function (r) { return senal[r]; }));
+    });
+    var sal = {};
+    Object.keys(c.salidas).forEach(function (s) { sal[s] = senal[c.salidas[s]]; });
+    return { senales: senal, salidas: sal, orden: orden };
+  }
+  function tablaCircuito(c, salida) {
+    salida = salida || Object.keys(c.salidas)[0];
+    return tablaVerdad(c.entradas, function (v) { return evaluarCircuito(c, v).salidas[salida]; });
+  }
+  /* Árbol de expresión equivalente a una salida (para mostrar «el circuito escrito»). */
+  function circuitoAExpresion(c, salida) {
+    validarCircuito(c);
+    salida = salida || Object.keys(c.salidas)[0];
+    var porId = {};
+    c.puertas.forEach(function (g) { porId[g.id] = g; });
+    function rec(id) {
+      var g = porId[id];
+      if (!g) return { t: "var", n: id };
+      var a = g.de.map(rec);
+      switch (g.tipo) {
+        case "NOT": return { t: "not", a: a[0] };
+        case "AND": return { t: "and", args: a };
+        case "OR": return { t: "or", args: a };
+        case "XOR": return { t: "xor", args: a };
+        case "NAND": return { t: "not", a: { t: "and", args: a } };
+        case "NOR": return { t: "not", a: { t: "or", args: a } };
+        case "XNOR": return { t: "not", a: { t: "xor", args: a } };
+      }
+    }
+    return rec(c.salidas[salida]);
+  }
+
+  // ------------------------------------------------------------------ circuitos en construcción
+  /* Diagnóstico de un circuito que se está montando (admite entradas de puerta a null).
+   * Devuelve {completo, problemas:[texto], avisos:[texto]} en lenguaje llano. */
+  function diagnosticar(c) {
+    var problemas = [], avisos = [], ids = {};
+    c.entradas.forEach(function (e) { ids[e] = "entrada"; });
+    c.puertas.forEach(function (g) { ids[g.id] = g; });
+    c.puertas.forEach(function (g) {
+      g.de.forEach(function (r, i) {
+        if (r === null || r === undefined || r === "") problemas.push("La entrada " + (i + 1) + " de la puerta " + g.id + " (" + g.tipo + ") no está conectada.");
+        else if (!ids[r]) problemas.push("La puerta " + g.id + " usa una señal que ya no existe.");
+      });
+    });
+    var salidas = Object.keys(c.salidas);
+    if (!salidas.length) problemas.push("No hay ninguna salida.");
+    salidas.forEach(function (s) {
+      var r = c.salidas[s];
+      if (r === null || r === undefined || r === "") problemas.push("La salida " + s + " no está conectada.");
+      else if (!ids[r]) problemas.push("La salida " + s + " está conectada a una señal que ya no existe.");
+    });
+    if (!problemas.length) {
+      try { validarCircuito(c); } catch (e) { problemas.push(e.message.indexOf("lazo") >= 0 ? "Hay un lazo: una puerta acaba recibiendo su propia salida. En estos circuitos las señales solo van hacia delante." : e.message); }
+    }
+    // puertas que no llegan a ninguna salida y entradas sin usar (avisos, no impiden simular)
+    var usadas = {};
+    (function marcar(lista) {
+      lista.forEach(function (r) {
+        if (!r || usadas[r]) return; usadas[r] = 1;
+        var g = ids[r]; if (g && g !== "entrada") marcar(g.de);
+      });
+    })(salidas.map(function (s) { return c.salidas[s]; }));
+    c.puertas.forEach(function (g) { if (!usadas[g.id]) avisos.push("La puerta " + g.id + " no llega a ninguna salida: sobra o falta conectarla."); });
+    c.entradas.forEach(function (e) { if (!usadas[e]) avisos.push("La entrada " + e + " no se usa en ninguna puerta."); });
+    return { completo: problemas.length === 0, problemas: problemas, avisos: avisos };
+  }
+
+  /* Colocación automática por niveles: entradas a la izquierda, cada puerta una columna a la
+   * derecha de la más lejana de sus fuentes, salidas al final. Dentro de cada columna se ordena
+   * por la altura media de las fuentes (menos cruces). Admite entradas de puerta a null. */
+  function disponer(c, opciones) {
+    opciones = opciones || {};
+    var colX = opciones.columna || 170, filaY = opciones.fila || 90, x0 = opciones.x0 || 60, y0 = opciones.y0 || 50;
+    var margen = opciones.margen !== undefined ? opciones.margen : 24;
+    var altoDe = opciones.alto || function (g) { return Math.max(filaY - margen, (g.de.length + 1) * 26); };
+    var porId = {}, nivel = {}, enCurso = {};
+    c.puertas.forEach(function (g) { porId[g.id] = g; });
+    c.entradas.forEach(function (e) { nivel[e] = 0; });
+    function niv(id) {
+      if (nivel[id] !== undefined) return nivel[id];
+      var g = porId[id]; if (!g) return 0;
+      if (enCurso[id]) return 1;                 // lazo: no colgarse; el diagnóstico ya lo avisa
+      enCurso[id] = 1;
+      var m = 0; g.de.forEach(function (r) { if (r) m = Math.max(m, niv(r)); });
+      enCurso[id] = 0;
+      return (nivel[id] = m + 1);
+    }
+    c.puertas.forEach(function (g) { niv(g.id); });
+    var maxN = 0; Object.keys(nivel).forEach(function (k) { maxN = Math.max(maxN, nivel[k]); });
+    var pos = {};
+    c.entradas.forEach(function (e, i) { pos[e] = { x: x0, y: y0 + i * filaY, nivel: 0 }; });
+    for (var n = 1; n <= maxN; n++) {
+      var col = c.puertas.filter(function (g) { return nivel[g.id] === n; });
+      col.forEach(function (g) {
+        var ys = g.de.filter(function (r) { return r && pos[r]; }).map(function (r) { return pos[r].y; });
+        g.__y = ys.length ? ys.reduce(function (a, b) { return a + b; }, 0) / ys.length : 1e9;
+      });
+      col.sort(function (a, b) { return a.__y - b.__y || (a.id < b.id ? -1 : 1); });
+      // separación según la ALTURA real de cada puerta (opciones.alto), no un paso fijo: sin solapes
+      var fondo = -1e9;
+      col.forEach(function (g) {
+        var h = altoDe(g), deseado = g.__y === 1e9 ? fondo + margen + h / 2 : g.__y;
+        var y = Math.max(deseado, fondo + margen + h / 2, y0);
+        pos[g.id] = { x: x0 + n * colX, y: y, nivel: n, alto: h }; fondo = y + h / 2; delete g.__y;
+      });
+    }
+    // salidas: a la altura de su fuente, pero nunca unas encima de otras (varias pueden salir de la misma puerta)
+    var salidas = Object.keys(c.salidas), sepS = opciones.filaSalida || Math.min(filaY, 70), ultimaS = -1e9;
+    salidas.map(function (s, i) { var r = c.salidas[s]; return { s: s, i: i, y: r && pos[r] ? pos[r].y : y0 + i * sepS }; })
+      .sort(function (a, b) { return a.y - b.y || a.i - b.i; })
+      .forEach(function (o) {
+        var y = Math.max(o.y, ultimaS + sepS, y0); ultimaS = y;
+        pos["salida:" + o.s] = { x: x0 + (maxN + 1) * colX, y: y, nivel: maxN + 1 };
+      });
+    var maxY = 0; Object.keys(pos).forEach(function (k) { maxY = Math.max(maxY, pos[k].y + (pos[k].alto || 0) / 2); });
+    return { pos: pos, niveles: maxN, ancho: x0 + (maxN + 1) * colX + 80, alto: maxY + filaY };
+  }
+
+  /* Guardar/abrir un montaje como texto (enlace o archivo). Formato versionado y validado. */
+  var TIPOS_VALIDOS = ORDEN_PUERTAS;
+  function codificarMontaje(m) {
+    var json = JSON.stringify({ v: 1, entradas: m.entradas, significados: m.significados || {}, puertas: m.puertas.map(function (g) { return { id: g.id, tipo: g.tipo, de: g.de }; }), salidas: m.salidas });
+    var b64 = (typeof btoa === "function") ? btoa(unescape(encodeURIComponent(json))) : Buffer.from(json, "utf8").toString("base64");
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodificarMontaje(texto) {
+    var b64 = String(texto).trim().replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var json;
+    try { json = (typeof atob === "function") ? decodeURIComponent(escape(atob(b64))) : Buffer.from(b64, "base64").toString("utf8"); }
+    catch (e) { throw new Error("El enlace o el archivo no contiene un montaje válido."); }
+    var m; try { m = JSON.parse(json); } catch (e) { throw new Error("El enlace o el archivo no contiene un montaje válido."); }
+    if (!m || m.v !== 1 || !Array.isArray(m.entradas) || !Array.isArray(m.puertas) || typeof m.salidas !== "object")
+      throw new Error("El montaje está incompleto o es de otra versión.");
+    m.entradas.forEach(function (e) { if (!/^[A-Z]\d*$/.test(e)) throw new Error("Nombre de entrada no válido: " + e); });
+    m.puertas.forEach(function (g) {
+      if (!/^[A-Za-z]\w*$/.test(g.id) || TIPOS_VALIDOS.indexOf(g.tipo) < 0 || !Array.isArray(g.de)) throw new Error("Hay una puerta no válida en el montaje.");
+      comprobarAridad(g.tipo, g.de.length);
+    });
+    return { entradas: m.entradas, significados: m.significados || {}, puertas: m.puertas, salidas: m.salidas };
+  }
+
+  // ------------------------------------------------------------------ Karnaugh (2.º Bachillerato)
+  /* Valores de una función para el mapa: array de 2^n con 0, 1 o "X" (indiferente / estado
+   * imposible); el índice es el número de fila de la tabla (primera variable = mayor peso).
+   * Un GRUPO es una lista de índices de fila. Internamente un grupo válido es un «cubo»:
+   * { fijas: máscara de los bits que no cambian, valor: lo que valen esos bits }; el bit
+   * n-1-i corresponde a la variable i. Dos casillas son vecinas si sus filas difieren en un
+   * solo bit (por eso los bordes opuestos del mapa también son vecinos).
+   * modo "SP" = suma de productos (grupos de unos); "PS" = producto de sumas (grupos de ceros). */
+  var GRAY = { 1: ["0", "1"], 2: ["00", "01", "11", "10"] };
+
+  function valorK(v) {
+    if (v === 0 || v === 1) return v;
+    if (v === "X" || v === "x") return "X";
+    throw new Error("Valor no válido en el mapa: " + v + " (solo 0, 1 o X)");
+  }
+  function comprobarNK(n) {
+    if (n < 2 || n > 4) throw new Error("El mapa de Karnaugh se hace aquí con 2, 3 o 4 variables, no con " + n);
+  }
+  function comprobarModo(modo) {
+    if (modo !== "SP" && modo !== "PS") throw new Error("Modo desconocido: " + modo + " (SP o PS)");
+  }
+  function contarBits(x) { var c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
+
+  /* Disposición del mapa, igual que en el material: 3 variables «en horizontal» (filas A,
+   * columnas BC) o «en vertical» (filas AB, columnas C); 4 variables: filas AB, columnas CD.
+   * indices[r][c] = número de fila de la tabla que va en esa casilla. */
+  function mapaKarnaugh(variables, disposicion) {
+    var n = variables.length;
+    comprobarNK(n);
+    var nf = n === 2 ? 1 : n === 4 ? 2 : (disposicion === "vertical" ? 2 : 1);
+    var nc = n - nf;
+    var ef = GRAY[nf], ec = GRAY[nc];
+    return {
+      variablesFila: variables.slice(0, nf), variablesColumna: variables.slice(nf),
+      etiquetasFila: ef.slice(), etiquetasColumna: ec.slice(),
+      indices: ef.map(function (f) { return ec.map(function (c) { return parseInt(f + c, 2); }); })
+    };
+  }
+
+  /* Cubo de un grupo o null si las casillas no forman un grupo rectangular de vecinas. */
+  function grupoComoCubo(n, celdas) {
+    var tam = 1 << n, vistos = {}, y = tam - 1, o = 0;
+    if (!celdas.length) return null;
+    for (var i = 0; i < celdas.length; i++) {
+      var k = celdas[i];
+      if (!Number.isInteger(k) || k < 0 || k >= tam) throw new Error("Casilla fuera del mapa: " + k);
+      if (vistos[k]) return null;
+      vistos[k] = 1; y &= k; o |= k;
+    }
+    var cambian = y ^ o;
+    if (celdas.length !== (1 << contarBits(cambian))) return null;
+    return { fijas: (tam - 1) & ~cambian, valor: y };
+  }
+  function celdasCubo(n, cubo) {
+    var r = [];
+    for (var k = 0; k < (1 << n); k++) if ((k & cubo.fijas) === cubo.valor) r.push(k);
+    return r;
+  }
+  function literalesCubo(n, cubo) { return contarBits(cubo.fijas); }
+
+  /* Término de un grupo: producto (SP) o suma (PS) de las variables que no cambian. */
+  function terminoCubo(variables, cubo, modo) {
+    comprobarModo(modo);
+    var n = variables.length, lit = [];
+    variables.forEach(function (v, i) {
+      var b = 1 << (n - 1 - i);
+      if (!(cubo.fijas & b)) return;
+      var uno = (cubo.valor & b) ? 1 : 0;
+      var directa = modo === "SP" ? uno === 1 : uno === 0;
+      lit.push(directa ? { t: "var", n: v } : { t: "not", a: { t: "var", n: v } });
+    });
+    if (!lit.length) return { t: "const", v: modo === "SP" ? 1 : 0 };
+    return lit.length === 1 ? lit[0] : { t: modo === "SP" ? "and" : "or", args: lit };
+  }
+  function expresionCubos(variables, cubos, modo) {
+    comprobarModo(modo);
+    if (!cubos.length) return { t: "const", v: modo === "SP" ? 0 : 1 };
+    var ts = cubos.map(function (c) { return terminoCubo(variables, c, modo); });
+    return ts.length === 1 ? ts[0] : { t: modo === "SP" ? "or" : "and", args: ts };
+  }
+
+  function objetivoK(valores, modo) {
+    var buscado = modo === "SP" ? 1 : 0, obj = [], indif = [];
+    valores.forEach(function (v, k) { v = valorK(v); if (v === buscado) obj.push(k); else if (v === "X") indif.push(k); });
+    return { objetivo: obj, indiferentes: indif };
+  }
+  var CUBOS = {};
+  function todosLosCubos(n) {   // con sus casillas, calculados una sola vez por tamaño de mapa
+    if (CUBOS[n]) return CUBOS[n];
+    var r = [], tam = 1 << n;
+    for (var f = 0; f < tam; f++)
+      for (var v = 0; v < tam; v++) if ((v & ~f) === 0) {
+        var c = { fijas: f, valor: v };
+        c.celdas = celdasCubo(n, c);
+        r.push(c);
+      }
+    return (CUBOS[n] = r);
+  }
+  function claveCubo(c) { return c.fijas + ":" + c.valor; }
+  function contiene(a, b) {   // ¿el cubo a contiene al b?
+    return (a.fijas & b.fijas) === a.fijas && (b.valor & a.fijas) === a.valor;
+  }
+
+  /* Implicantes primos: grupos válidos (solo casillas buscadas o X) que no caben en otro
+   * más grande y que tienen al menos una casilla buscada. */
+  function implicantesPrimos(n, valores, modo) {
+    comprobarNK(n); comprobarModo(modo);
+    if (valores.length !== (1 << n)) throw new Error("Se esperaban " + (1 << n) + " valores");
+    var ob = objetivoK(valores, modo), permitido = {}, buscado = {};
+    ob.objetivo.forEach(function (k) { permitido[k] = 1; buscado[k] = 1; });
+    ob.indiferentes.forEach(function (k) { permitido[k] = 1; });
+    var impl = todosLosCubos(n).filter(function (c) {
+      return c.celdas.every(function (k) { return permitido[k]; });
+    });
+    return impl.filter(function (c) {
+      if (!c.celdas.some(function (k) { return buscado[k]; })) return false;
+      return !impl.some(function (d) { return d !== c && contiene(d, c); });
+    }).map(function (c) { return { fijas: c.fijas, valor: c.valor }; }).sort(function (a, b) { return literalesCubo(n, a) - literalesCubo(n, b) || b.valor - a.valor; });
+  }
+
+  /* Agrupaciones mínimas: el menor número de grupos y, a igualdad, el menor número total de
+   * variables (grupos lo más grandes posible). Devuelve el coste y todas las soluciones
+   * óptimas (como mucho `limite`), cada una como lista de cubos. */
+  function coberturaMinima(n, valores, modo, limite) {
+    limite = limite || 64;
+    var primos = implicantesPrimos(n, valores, modo);
+    var obj = objetivoK(valores, modo).objetivo;
+    var cubre = {};
+    obj.forEach(function (k) {
+      cubre[k] = primos.filter(function (p) { return (k & p.fijas) === p.valor; });
+    });
+    var mejor = { grupos: Infinity, literales: Infinity }, sols = [], vistas = {};
+    function buscar(elegidos, cubiertas, lits) {
+      var pendientes = obj.filter(function (k) { return !cubiertas[k]; });
+      if (!pendientes.length) {
+        var g = elegidos.length;
+        if (g < mejor.grupos || (g === mejor.grupos && lits < mejor.literales)) {
+          mejor = { grupos: g, literales: lits }; sols = []; vistas = {};
+        }
+        if (g === mejor.grupos && lits === mejor.literales) {
+          var cl = elegidos.map(claveCubo).sort().join("|");
+          if (!vistas[cl] && sols.length < limite) { vistas[cl] = 1; sols.push(elegidos.slice()); }
+        }
+        return;
+      }
+      if (elegidos.length + 1 > mejor.grupos) return;
+      var k = pendientes[0];
+      pendientes.forEach(function (q) { if (cubre[q].length < cubre[k].length) k = q; });
+      cubre[k].forEach(function (p) {
+        var nuevas = Object.assign({}, cubiertas);
+        celdasCubo(n, p).forEach(function (c) { nuevas[c] = 1; });
+        elegidos.push(p); buscar(elegidos, nuevas, lits + literalesCubo(n, p)); elegidos.pop();
+      });
+    }
+    buscar([], {}, 0);
+    sols.forEach(function (s) { s.sort(function (a, b) { return literalesCubo(n, a) - literalesCubo(n, b) || b.valor - a.valor; }); });
+    return { grupos: mejor.grupos, literales: mejor.literales, soluciones: sols };
+  }
+
+  /* Revisa la agrupación que propone el alumnado. grupos: [[índices], …].
+   * Devuelve, por grupo, si es válido y por qué no, y para el conjunto: casillas sin
+   * cubrir, grupos que sobran, la expresión que sale y si es correcta y mínima. */
+  function analizarAgrupacion(variables, valores, grupos, modo) {
+    var n = variables.length;
+    comprobarNK(n); comprobarModo(modo);
+    if (valores.length !== (1 << n)) throw new Error("Se esperaban " + (1 << n) + " valores");
+    valores = valores.map(valorK);
+    var buscado = modo === "SP" ? 1 : 0, contrario = 1 - buscado;
+    var nombre = modo === "SP" ? "unos" : "ceros";
+    var primos = implicantesPrimos(n, valores, modo);
+    var res = grupos.map(function (celdas) {
+      var r = { celdas: celdas.slice(), valido: false, avisos: [] };
+      if (!celdas.length) { r.error = "El grupo está vacío."; return r; }
+      var malas = celdas.filter(function (k) { return valores[k] === contrario; });
+      if (malas.length) {
+        r.error = "Hay " + (malas.length === 1 ? "una casilla" : malas.length + " casillas") + " con " + contrario +
+          ": en un grupo de " + nombre + " solo puede haber " + buscado + " o X.";
+        r.casillasMal = malas; return r;
+      }
+      var t = celdas.length;
+      if (t & (t - 1)) {
+        r.error = "Un grupo tiene 1, 2, 4, 8 o 16 casillas; este tiene " + t + ".";
+        return r;
+      }
+      var cubo = grupoComoCubo(n, celdas);
+      if (!cubo) {
+        r.error = "Estas casillas no forman un rectángulo de casillas vecinas. Recuerda que los bordes opuestos del mapa también son vecinos (el mapa «se enrolla»).";
+        return r;
+      }
+      r.valido = true; r.cubo = cubo;
+      r.termino = terminoCubo(variables, cubo, modo);
+      r.literales = literalesCubo(n, cubo);
+      if (!celdas.some(function (k) { return valores[k] === buscado; }))
+        r.avisos.push("Este grupo solo tiene X: no hace falta, porque no cubre ningún " + buscado + ".");
+      var mayor = primos.filter(function (p) { return contiene(p, cubo) && claveCubo(p) !== claveCubo(cubo); })
+        .sort(function (a, b) { return literalesCubo(n, a) - literalesCubo(n, b); })[0];
+      if (mayor) {
+        r.primo = false;
+        r.ampliable = celdasCubo(n, mayor);
+        r.avisos.push("Este grupo se puede agrandar hasta " + r.ampliable.length + " casillas: cuanto más grande, más corta la expresión.");
+      } else r.primo = true;
+      return r;
+    });
+    var validos = res.filter(function (r) { return r.valido; });
+    var cuenta = {};
+    validos.forEach(function (r) { r.celdas.forEach(function (k) { cuenta[k] = (cuenta[k] || 0) + 1; }); });
+    var objetivo = objetivoK(valores, modo).objetivo;
+    var sinCubrir = objetivo.filter(function (k) { return !cuenta[k]; });
+    var sobran = [];   // se marca en orden: si dos grupos se solapan del todo, sobra solo uno
+    res.forEach(function (r, i) {
+      if (!r.valido) return;
+      var otras = {};
+      res.forEach(function (q, j) {
+        if (j !== i && q.valido && sobran.indexOf(j) < 0) q.celdas.forEach(function (k) { otras[k] = 1; });
+      });
+      var propias = r.celdas.filter(function (k) { return valores[k] === buscado && !otras[k]; });
+      if (!propias.length) {
+        sobran.push(i);
+        if (!r.avisos.length || r.avisos[0].indexOf("solo tiene X") < 0)
+          r.avisos.push("Este grupo sobra: todos sus " + nombre + " ya están en otros grupos.");
+      }
+    });
+    var expr = expresionCubos(variables, validos.map(function (r) { return r.cubo; }), modo);
+    var correcta = res.length === validos.length && !sinCubrir.length;
+    if (correcta) {   // comprobación independiente: la expresión coincide en todas las filas que no son X
+      combinaciones(n).forEach(function (fila, k) {
+        if (valores[k] !== "X" && evaluar(expr, asignacion(variables, fila)) !== valores[k]) correcta = false;
+      });
+    }
+    var optimo = coberturaMinima(n, valores, modo, 1);
+    var lits = validos.reduce(function (s, r) { return s + r.literales; }, 0);
+    var minima = correcta && validos.length === optimo.grupos && lits === optimo.literales;
+    return {
+      grupos: res, sinCubrir: sinCubrir, sobran: sobran, expresion: expr,
+      correcta: correcta, minima: minima, literales: lits,
+      optimo: { grupos: optimo.grupos, literales: optimo.literales }
+    };
+  }
+
+  // ------------------------------------------------------------------ numeración
+  function aBinario(n, bits) {
+    if (!Number.isInteger(n) || n < 0) throw new Error("Solo números naturales: " + n);
+    var s = n.toString(2);
+    if (bits) { if (s.length > bits) throw new Error(n + " no cabe en " + bits + " bits"); s = ("0".repeat(bits) + s).slice(-bits); }
+    return s;
+  }
+  function deBinario(s) {
+    s = String(s).replace(/\s/g, "");
+    if (!/^[01]+$/.test(s)) throw new Error("Un número binario solo lleva ceros y unos: " + s);
+    return parseInt(s, 2);
+  }
+  /* Valor posicional: «1011» → [{bit:1, peso:8}, {bit:0, peso:4}, …] y su suma. */
+  function pasosBinarioADecimal(s) {
+    s = String(s).replace(/\s/g, ""); deBinario(s);
+    var n = s.length;
+    var pasos = s.split("").map(function (b, i) { return { bit: +b, peso: Math.pow(2, n - 1 - i), exponente: n - 1 - i }; });
+    return { pasos: pasos, total: pasos.reduce(function (t, p) { return t + p.bit * p.peso; }, 0) };
+  }
+  /* Divisiones sucesivas entre 2: [{dividendo, cociente, resto}…]; el binario se lee de abajo arriba. */
+  function pasosDecimalABinario(n) {
+    if (!Number.isInteger(n) || n < 0) throw new Error("Solo números naturales: " + n);
+    var pasos = [];
+    if (n === 0) return { pasos: [{ dividendo: 0, cociente: 0, resto: 0 }], binario: "0" };
+    while (n > 0) { pasos.push({ dividendo: n, cociente: Math.floor(n / 2), resto: n % 2 }); n = Math.floor(n / 2); }
+    return { pasos: pasos, binario: pasos.map(function (p) { return p.resto; }).reverse().join("") };
+  }
+  /* Ampliación (4º TEC): hexadecimal. */
+  function aHex(n) { if (!Number.isInteger(n) || n < 0) throw new Error("Solo números naturales: " + n); return n.toString(16).toUpperCase(); }
+  function deHex(s) { s = String(s).trim().toUpperCase(); if (!/^[0-9A-F]+$/.test(s)) throw new Error("Cifra hexadecimal no válida: " + s); return parseInt(s, 16); }
+  function binarioAHexPorGrupos(s) {
+    s = String(s).replace(/\s/g, ""); deBinario(s);
+    while (s.length % 4) s = "0" + s;
+    var g = s.match(/.{4}/g);
+    return { grupos: g, cifras: g.map(function (x) { return aHex(parseInt(x, 2)); }) };
+  }
+
+  return {
+    VERSION: "1.3.0",
+    PUERTAS: PUERTAS, ORDEN_PUERTAS: ORDEN_PUERTAS,
+    bit: bit, evaluarPuerta: evaluarPuerta, explicarPuerta: explicarPuerta,
+    combinaciones: combinaciones, tablaVerdad: tablaVerdad, comprobarTabla: comprobarTabla,
+    analizar: analizar, evaluar: evaluar, variables: variables, tablaExpresion: tablaExpresion,
+    aHTML: aHTML, aLatex: aLatex, aEntrada: aEntrada, aLectura: aLectura,
+    compararFunciones: compararFunciones,
+    validarCircuito: validarCircuito, evaluarCircuito: evaluarCircuito,
+    tablaCircuito: tablaCircuito, circuitoAExpresion: circuitoAExpresion,
+    diagnosticar: diagnosticar, disponer: disponer,
+    codificarMontaje: codificarMontaje, decodificarMontaje: decodificarMontaje,
+    aBinario: aBinario, deBinario: deBinario, pasosBinarioADecimal: pasosBinarioADecimal,
+    pasosDecimalABinario: pasosDecimalABinario, aHex: aHex, deHex: deHex,
+    binarioAHexPorGrupos: binarioAHexPorGrupos,
+    mapaKarnaugh: mapaKarnaugh, grupoComoCubo: grupoComoCubo, celdasCubo: celdasCubo,
+    terminoCubo: terminoCubo, expresionCubos: expresionCubos, implicantesPrimos: implicantesPrimos,
+    coberturaMinima: coberturaMinima, analizarAgrupacion: analizarAgrupacion,
+    _lista: lista
+  };
+});
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = window.LogicaDigital, $ = function (id) { return document.getElementById(id); };
+  function leerConfig() {
+    var fuentes = [window.name || "", (location.hash || "").slice(1), (location.search || "").slice(1)], cfg = {};
+    for (var f = fuentes.length - 1; f >= 0; f--) fuentes[f].split(/[;&]/).forEach(function (par) {
+      var i = par.indexOf("="); if (i > 0) cfg[decodeURIComponent(par.slice(0, i)).trim()] = decodeURIComponent(par.slice(i + 1)).trim(); });
+    return cfg;
+  }
+  var CFG = leerConfig(), VARS = ["A", "B", "C", "D"];
+  var CIFRAS = "0123456789AbCdEF";
+  // Forma que debe verse para cada cifra (segmentos a…g = S1…S7), según las capturas de la tarea.
+  var FORMAS = ["1111110", "0110000", "1101101", "1111001", "0110011", "1011011", "1011111", "1110000",
+                "1111111", "1111011", "1110111", "0011111", "1001110", "0111101", "1001111", "1000111"];
+  var SEG = "abcdefg";
+  function aviso(t, s) { var a = $("aviso"); a.className = "aviso" + (t ? " " + t : ""); a.innerHTML = s; }
+  function lista(xs) { return xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]; }
+  function bits(k) { return [3, 2, 1, 0].map(function (i) { return (k >> i) & 1; }); }
+  function nombreCifra(k) { return CIFRAS[k] + (k > 9 ? " (" + k + ")" : ""); }
+
+  // ------------------------------------------------------------------ dibujo del display
+  // valores: array de 7 con 1, 0 o null (sin rellenar)
+  function hseg(x, y, l, t) { return [[x, y], [x + t / 2, y - t / 2], [x + l - t / 2, y - t / 2], [x + l, y], [x + l - t / 2, y + t / 2], [x + t / 2, y + t / 2]]; }
+  function vseg(x, y, l, t) { return [[x, y], [x + t / 2, y + t / 2], [x + t / 2, y + l - t / 2], [x, y + l], [x - t / 2, y + l - t / 2], [x - t / 2, y + t / 2]]; }
+  var GEOM = [hseg(26, 16, 68, 14), vseg(102, 22, 72, 14), vseg(102, 106, 72, 14), hseg(26, 184, 68, 14),
+              vseg(18, 106, 72, 14), vseg(18, 22, 72, 14), hseg(26, 100, 68, 14)];
+  var CENTRO = [[60, 16], [102, 58], [102, 142], [60, 184], [18, 142], [18, 58], [60, 100]];
+  function display(valores, numeros) {
+    var h = '<svg viewBox="0 0 120 200" role="img" aria-hidden="true">';
+    GEOM.forEach(function (p, i) {
+      var v = valores[i], pts = p.map(function (q) { return q.join(","); }).join(" ");
+      if (v === 1) h += '<polygon points="' + pts + '" fill="#e8590c" stroke="#7a3000" stroke-width="1.5"/>';
+      else if (v === 0) h += '<polygon points="' + pts + '" fill="#f1f3f5" stroke="#9aa5b1" stroke-width="1.2"/>';
+      else h += '<polygon points="' + pts + '" fill="#fff" stroke="#4b5866" stroke-width="1.5" stroke-dasharray="3 3"/>';
+      if (numeros) h += '<text x="' + CENTRO[i][0] + '" y="' + (CENTRO[i][1] + 4) + '" text-anchor="middle" font-size="11" font-weight="700" font-family="Verdana, DejaVu Sans, sans-serif" fill="' +
+        (v === 1 ? "#fff" : "#4b5866") + '">' + (i + 1) + "</text>";
+    });
+    return h + "</svg>";
+  }
+  function forma(k) { return FORMAS[k].split("").map(Number); }
+  function describir(valores) {
+    var on = [], vac = [];
+    valores.forEach(function (v, i) { if (v === 1) on.push("S" + (i + 1) + " (" + SEG[i] + ")"); else if (v === null) vac.push("S" + (i + 1)); });
+    return (on.length ? "Se encienden " + lista(on) + "." : "No se enciende ningún segmento.") + (vac.length ? " Sin rellenar: " + lista(vac) + "." : "");
+  }
+  function iguales(a, b) { return a.every(function (x, i) { return x === b[i]; }); }
+
+  // ------------------------------------------------------------------ modo tabla
+  var T = { filas: [], actual: 0 };
+  for (var k = 0; k < 16; k++) T.filas.push([null, null, null, null, null, null, null]);
+  function pintarTabla() {
+    var h = '<table class="tv" aria-labelledby="t-tabla"><thead><tr><th scope="col">Cifra</th>' + VARS.map(function (v) { return '<th scope="col">' + v + "</th>"; }).join("") +
+      [1, 2, 3, 4, 5, 6, 7].map(function (i) { return '<th scope="col">S' + i + "</th>"; }).join("") + "</tr></thead><tbody>";
+    T.filas.forEach(function (f, k) {
+      h += '<tr class="' + (k === T.actual ? "actual" : "") + '"><td class="cifra"><button type="button" data-ver="' + k + '" aria-label="Ver la cifra ' + nombreCifra(k) + ' en el display">' + CIFRAS[k] + "</button></td>" +
+        bits(k).map(function (b) { return "<td>" + b + "</td>"; }).join("");
+      f.forEach(function (v, i) {
+        h += '<td class="s"><button type="button" data-k="' + k + '" data-i="' + i + '" aria-label="Cifra ' + nombreCifra(k) + ", S" + (i + 1) + ": " +
+          (v === null ? "sin rellenar" : "vale " + v) + '. Pulsad para cambiarla.">' + (v === null ? "·" : v) + "</button></td>";
+      });
+      h += "</tr>";
+    });
+    $("tabla").innerHTML = h + "</tbody></table>";
+  }
+  function pintarDisplayTabla() {
+    var k = T.actual, f = T.filas[k];
+    $("t-cifra").textContent = "Cifra " + nombreCifra(k) + " · A B C D = " + bits(k).join(" ");
+    $("d-tuyo").innerHTML = display(f, true); $("d-debe").innerHTML = display(forma(k), false);
+    $("lectura-tabla").textContent = "Con vuestra fila: " + describir(f);
+  }
+  $("tabla").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-k],[data-ver]"); if (!b) return;
+    if (b.hasAttribute("data-ver")) { T.actual = +b.getAttribute("data-ver"); pintarTabla(); pintarDisplayTabla(); var n0 = document.querySelector('[data-ver="' + T.actual + '"]'); if (n0) n0.focus(); return; }
+    var k = +b.getAttribute("data-k"), i = +b.getAttribute("data-i"), v = T.filas[k][i];
+    T.filas[k][i] = v === null ? 0 : v === 0 ? 1 : null; T.actual = k;
+    pintarTabla(); pintarDisplayTabla();
+    var n = document.querySelector('[data-k="' + k + '"][data-i="' + i + '"]'); if (n) n.focus();
+  });
+  $("comprobar-filas").addEventListener("click", function () {
+    var completas = [], incompletas = 0;
+    T.filas.forEach(function (f, k) { if (f.every(function (v) { return v !== null; })) completas.push(k); else if (f.some(function (v) { return v !== null; })) incompletas++; });
+    if (!completas.length) { aviso("mal", "Rellenad al menos una fila entera (S1 a S7) para comprobarla."); return; }
+    // Solo se dice CUÁNTAS filas están bien, nunca cuáles (decisión de Pepe, repaso del 28-11, P1).
+    var bien = completas.filter(function (k) { return iguales(T.filas[k], forma(k)); }).length;
+    var extra = incompletas ? " Hay " + incompletas + (incompletas === 1 ? " fila a medias, que no se ha comprobado." : " filas a medias, que no se han comprobado.") : "";
+    if (bien === 16) aviso("ok", "Las 16 filas dibujan la cifra que deben. Ya podéis pasar a Karnaugh.");
+    else if (bien === completas.length) aviso("ok", (bien === 1 ? "La fila completa dibuja" : "Las " + bien + " filas completas dibujan") + " bien su cifra. Os faltan " + (16 - completas.length) + "." + extra);
+    else aviso("mal", bien + " de " + completas.length + (completas.length === 1 ? " fila completa dibuja" : " filas completas dibujan") + " bien su cifra. " +
+      "Revisad vuestras filas una a una: pulsad cada cifra y comparad los dos displays, segmento a segmento." + extra);
+  });
+  $("borrar-filas").addEventListener("click", function () {
+    T.filas.forEach(function (f) { for (var i = 0; i < 7; i++) f[i] = null; }); pintarTabla(); pintarDisplayTabla(); aviso("", "Tabla borrada.");
+  });
+
+  // ------------------------------------------------------------------ modo expresiones
+  var X = { asts: [null, null, null, null, null, null, null], actual: 0, probado: false };
+  (function () {
+    var h = "";
+    for (var i = 0; i < 7; i++) h += '<label for="s' + i + '">S' + (i + 1) + ' =</label><input type="text" id="s' + i + '" data-s="' + i + '" autocomplete="off" spellcheck="false" aria-describedby="v' + i + '">' +
+      '<div class="vista" id="v' + i + '" aria-live="polite"></div>';
+    $("salidas").innerHTML = h;
+  })();
+  function leer(i) {
+    var txt = $("s" + i).value.trim(), v = $("v" + i);
+    if (!txt) { X.asts[i] = null; v.className = "vista"; v.innerHTML = ""; return; }
+    try {
+      var a = L.analizar(txt), otras = L.variables(a).filter(function (x) { return VARS.indexOf(x) < 0; });
+      if (otras.length) throw new Error("Solo valen A, B, C y D (sobra " + lista(otras) + ").");
+      X.asts[i] = a; v.className = "vista expr"; v.innerHTML = "S" + (i + 1) + " = " + L.aHTML(a) + '<span class="visualmente-oculto">: S' + (i + 1) + " igual a " + L.aLectura(a) + "</span>";
+    } catch (e) {
+      X.asts[i] = null; v.className = "vista err";
+      v.textContent = e.message.replace(/ (antes de|a partir de) la posición \d+/, "").replace("Símbolo no reconocido", "Hay algo que no se entiende");
+    }
+  }
+  function salida(k) {
+    var val = {}; bits(k).forEach(function (b, i) { val[VARS[i]] = b; });
+    return X.asts.map(function (a) { return a ? L.evaluar(a, val) : null; });
+  }
+  function pintarMini() {
+    var h = "";
+    for (var k = 0; k < 16; k++) {
+      var s = salida(k), cls = X.probado ? (iguales(s, forma(k)) ? "bien" : "malc") : "";
+      h += '<button type="button" data-cifra="' + k + '" class="' + cls + '" aria-label="Cifra ' + nombreCifra(k) +
+        (X.probado ? (cls === "bien" ? ": se ve bien" : ": no se ve como debe") : "") + '">' + display(s, false) + '<span class="et">' + CIFRAS[k] + (X.probado ? (cls === "bien" ? " ✔" : " ✘") : "") + "</span></button>";
+    }
+    $("mini").innerHTML = h;
+  }
+  function pintarDisplayExpr() {
+    var k = X.actual, s = salida(k);
+    $("e-pie").textContent = "Cifra " + nombreCifra(k) + " con vuestras expresiones";
+    $("e-tuyo").innerHTML = display(s, true); $("e-debe").innerHTML = display(forma(k), false);
+    $("lectura-expr").textContent = "Cifra " + nombreCifra(k) + " (A B C D = " + bits(k).join(" ") + "), con vuestras expresiones: " + describir(s);
+  }
+  var ultimo = null;   // última casilla de expresión usada, para el botón Barra
+  $("salidas").addEventListener("focusin", function (ev) { if (ev.target.hasAttribute("data-s")) ultimo = ev.target; });
+  $("barra").addEventListener("mousedown", function (ev) { ev.preventDefault(); });   // no robar el foco ni el cursor
+  $("barra").addEventListener("click", function () {
+    var inp = ultimo; if (!inp) { aviso("mal", "Primero pulsad dentro de una de las casillas S1 a S7."); return; }
+    var pos = inp.selectionStart === null ? inp.value.length : inp.selectionStart, antes = inp.value.slice(0, pos);
+    if (!/[A-Da-d]$/.test(antes)) { aviso("mal", "La barra va sobre una letra: escribid la letra (A, B, C o D) y pulsad Barra justo después."); inp.focus(); return; }
+    inp.value = antes + "\u0305" + inp.value.slice(pos);
+    inp.focus(); inp.setSelectionRange(pos + 1, pos + 1);
+    leer(+inp.getAttribute("data-s")); X.probado = false; pintarMini(); pintarDisplayExpr();
+  });
+  $("salidas").addEventListener("input", function (ev) {
+    var i = ev.target.getAttribute("data-s"); if (i === null) return;
+    leer(+i); X.probado = false; pintarMini(); pintarDisplayExpr();
+  });
+  $("mini").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-cifra]"); if (!b) return;
+    X.actual = +b.getAttribute("data-cifra"); pintarDisplayExpr();
+  });
+  $("probar").addEventListener("click", function () {
+    for (var i = 0; i < 7; i++) leer(i);
+    var faltan = [], malas = [];
+    X.asts.forEach(function (a, i) { if (!a) ($("s" + i).value.trim() ? malas : faltan).push("S" + (i + 1)); });
+    if (malas.length) { aviso("mal", "Corregid primero " + (malas.length === 1 ? "la expresión " : "las expresiones ") + lista(malas) + ": mirad el mensaje que tienen debajo."); return; }
+    if (faltan.length) { aviso("mal", "Os " + (faltan.length === 1 ? "falta " : "faltan ") + lista(faltan) + ". Escribid las siete para probar el decodificador entero."); return; }
+    X.probado = true; pintarMini(); pintarDisplayExpr();
+    var mal = []; for (var k = 0; k < 16; k++) if (!iguales(salida(k), forma(k))) mal.push(CIFRAS[k]);
+    if (!mal.length) aviso("ok", "Con vuestras siete expresiones, las 16 cifras se ven como deben. Ya podéis montar el circuito en el simulador.");
+    else aviso("mal", (16 - mal.length) + " de 16 cifras se ven bien. Fallan: " + lista(mal) +
+      ". Pulsad cada una para ver qué segmento sobra o falta: así sabréis qué salida (S1 a S7) tenéis que revisar.");
+  });
+
+  // ------------------------------------------------------------------ modos y arranque
+  function modo(m) {
+    document.querySelectorAll("[data-modo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-modo") === m)); });
+    $("vista-tabla").classList.toggle("oculto", m !== "tabla"); $("vista-expr").classList.toggle("oculto", m !== "expresiones");
+    aviso("", m === "tabla" ? "Copiad vuestras filas y pulsad «Comprobar nuestras filas». Podéis comprobar solo las que ya tengáis." :
+      "Escribid vuestras siete expresiones simplificadas y pulsad «Probar las 16 cifras».");
+  }
+  document.querySelectorAll("[data-modo]").forEach(function (b) { b.addEventListener("click", function () { modo(b.getAttribute("data-modo")); }); });
+  pintarTabla(); pintarDisplayTabla(); pintarMini(); pintarDisplayExpr();
+  modo(CFG.modo === "expresiones" ? "expresiones" : "tabla");
+})();
+</script>
+</body>
+</html>

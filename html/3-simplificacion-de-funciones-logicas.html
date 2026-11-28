@@ -634,6 +634,18 @@
 <p class="formula-bloque" style="text-align: center;"><strong>S = (<span style="text-decoration: overline;">B</span>+D)·(A+B+<span style="text-decoration: overline;">D</span>)·(B+C+<span style="text-decoration: overline;">D</span>)</strong></p>
 </div>
 <p>Como ves, por cualquiera de los dos métodos obtenemos una función simplificada. No es necesario aplicar los dos métodos, se elegirá el que nos resulte más sencillo, aunque normalmente siempre se utiliza el primer método si no se dice lo contrario por ser quizás algo más intuitivo.</p>
+<div class="bloque bloque-teoria"><p class="bloque-titulo">Laboratorio de Karnaugh</p>
+<p>Aquí puedes repetir paso a paso el ejemplo resuelto de arriba. Se trabaja en dos pasos:</p>
+<ol>
+<li><strong>Paso 1 · Tabla y mapa.</strong> La tabla de verdad ya está hecha: pasa cada valor de S a su casilla del mapa (cada pulsación cambia entre 0, 1 y X) y pulsa «Comprobar el mapa». El número pequeño de cada casilla es su número de fila en la tabla. Aquí A y B van en las filas y C y D en las columnas, al revés que en el ejemplo: el mapa sale girado, pero los grupos y la expresión son los mismos.</li>
+<li><strong>Paso 2 · Formar los grupos.</strong> Marca en el mapa las casillas de un grupo y pulsa «Formar el grupo». El laboratorio te dice si ese grupo vale y qué término sale de él. Cuando tengas todos los grupos, pulsa «Comprobar la agrupación»: te dirá si la expresión es correcta y si es la más sencilla posible.</li>
+</ol>
+<p>Arriba puedes elegir si agrupas <strong>unos</strong> (sale una suma de productos) o <strong>ceros</strong> (sale un producto de sumas). La agrupación mínima solo se puede ver después de haber comprobado la tuya: inténtalo tú primero. Los ejercicios de abajo se hacen en papel.</p>
+<style>.sda06-sim{width:100%;max-width:100%;border:0;height:960px;display:block}</style>
+<script>(function(){function ajusta(){var fs=document.querySelectorAll("iframe.sda06-sim");for(var i=0;i<fs.length;i++){var f=fs[i];if(!f.getBoundingClientRect().width)continue;try{var d=f.contentDocument,a=d&&d.querySelector(".panel");if(!a)continue;var h=Math.ceil(a.getBoundingClientRect().height+12);if(h>200&&Math.abs(h-f.clientHeight)>4)f.style.height=h+"px";}catch(e){}}}document.addEventListener("click",function(){setTimeout(ajusta,120);setTimeout(ajusta,600);},true);window.addEventListener("load",function(){ajusta();setTimeout(ajusta,400);});window.addEventListener("resize",function(){setTimeout(ajusta,150);});setInterval(ajusta,1000);})();</script>
+<iframe class="sda06-sim" src="../content/resources/karnaugh.html" name="vars=4;pasar=si;unos=0,2,5,7,8,10,11,13,15" title="Laboratorio de Karnaugh: tabla de verdad, mapa y grupos" width="100%" loading="lazy" style="height:1100px"></iframe>
+<p><a href="#" onclick="var f=this.closest('.bloque').querySelector('iframe'); window.open(f.src+(f.name?'#'+f.name:''),'_blank','noopener'); return false;" rel="noopener">Abrir el laboratorio en una pestaña nueva</a></p>
+</div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-lkurc99b1" class="box">

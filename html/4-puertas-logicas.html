@@ -98,12 +98,12 @@
 <li><strong>Circuitos integrados</strong> comerciales donde es posible encontrarlas.</li>
 </ul>
 <div class="bloque bloque-teoria"><p class="bloque-titulo">Simulador de puertas lógicas</p>
-<p>Elige una puerta en la fila de miniaturas, cambia el símbolo entre <strong>ANSI</strong> e <strong>IEC</strong> y conmuta las entradas <strong>A</strong> y <strong>B</strong> con los interruptores: la salida <strong>S</strong> se enciende o se apaga y la fila activa de la tabla de verdad se resalta.</p>
+<p>Elige una puerta con los botones de arriba, cambia el símbolo entre <strong>ANSI</strong> e <strong>IEC</strong> y pulsa las entradas <strong>A</strong> y <strong>B</strong> del dibujo para cambiarlas: la salida <strong>S</strong> se enciende o se apaga y la fila activa de la tabla de verdad se resalta. En el modo «Predecir», el simulador te pregunta cuánto vale S antes de enseñártelo.</p>
 <p>Úsalo para comprobar la función lógica de cada puerta mientras lees su ficha, y para repasar los dos símbolos antes de dibujar circuitos.</p>
 <style>.sda06-sim{width:100%;max-width:100%;border:0;height:960px;display:block}</style>
 <script>(function(){function ajusta(){var fs=document.querySelectorAll("iframe.sda06-sim");for(var i=0;i<fs.length;i++){var f=fs[i];if(!f.getBoundingClientRect().width)continue;try{var d=f.contentDocument,a=d&&d.querySelector(".panel");if(!a)continue;var h=Math.ceil(a.getBoundingClientRect().height+12);if(h>200&&Math.abs(h-f.clientHeight)>4)f.style.height=h+"px";}catch(e){}}}document.addEventListener("click",function(){setTimeout(ajusta,120);setTimeout(ajusta,600);},true);window.addEventListener("load",function(){ajusta();setTimeout(ajusta,400);});window.addEventListener("resize",function(){setTimeout(ajusta,150);});setInterval(ajusta,1000);})();</script>
-<iframe class="sda06-sim" src="../content/resources/panel_puertas_logicas.html" title="Simulador de puertas lógicas: símbolo, entradas y tabla de verdad" width="100%" loading="lazy"></iframe>
-<p><a href="#" onclick="var f=this.closest('.bloque').querySelector('iframe'); window.open(f.src,'_blank','noopener'); return false;" rel="noopener">Abrir el simulador en una pestaña nueva</a></p>
+<iframe class="sda06-sim" src="../content/resources/panel_puertas.html" name="puertas=NOT,AND,OR,NAND,NOR,XOR,XNOR;simbolos=ambos" title="Simulador de puertas lógicas: símbolo, entradas y tabla de verdad" width="100%" loading="lazy"></iframe>
+<p><a href="#" onclick="var f=this.closest('.bloque').querySelector('iframe'); window.open(f.src+(f.name?'#'+f.name:''),'_blank','noopener'); return false;" rel="noopener">Abrir el simulador en una pestaña nueva</a></p>
 </div>
 <h1>Puertas lógicas básicas</h1>
 <div class="exe-fx exe-accordion">

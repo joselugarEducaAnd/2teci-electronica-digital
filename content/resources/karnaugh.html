@@ -1,0 +1,1363 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laboratorio de mapas de Karnaugh</title>
+<style>
+:root{--tinta:#1d2733;--suave:#4b5866;--panel:#f6f8fa;--linea:#c9d4de;--acento:#22425c;--acento-osc:#162c3e;
+  --uno:#b34700;--uno-fondo:#fff1e6;--cero:#5f6b77;--ok:#1f6e43;--ok-fondo:#e8f5ee;--mal:#9b2c2c;--mal-fondo:#fbeaea;--foco:#0b62d6;--par:#fff4d6}
+*{box-sizing:border-box}
+html,body{margin:0;background:transparent;color:var(--tinta);font-family:Verdana,"DejaVu Sans",Arial,sans-serif;font-size:16px;line-height:1.45}
+.panel{max-width:980px;margin:0 auto;padding:12px;background:#fff;border:1px solid var(--linea);border-radius:12px}
+h2{font-size:1.02rem;margin:.2rem 0 .45rem;color:var(--acento-osc)}
+h3{font-size:.98rem;margin:.1rem 0 .4rem;color:var(--acento-osc)}
+p{margin:.35rem 0}
+button{font:inherit;color:inherit;cursor:pointer;min-height:44px;min-width:44px;border-radius:8px;border:2px solid var(--acento);background:#fff;padding:.3rem .75rem}
+button:disabled{cursor:not-allowed;opacity:.55;border-style:dashed}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--foco);outline-offset:2px}
+.fila{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.grupo-botones button[aria-pressed="true"]{background:var(--acento);color:#fff}
+.caja{background:var(--panel);border:1px solid var(--linea);border-radius:10px;padding:10px;margin-top:10px}
+.rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:12px;align-items:start}
+@media (max-width:560px){.rejilla{grid-template-columns:minmax(0,1fr)}}
+.leyenda{font-size:.92rem;color:var(--suave)}
+.oculto{display:none!important}
+.neg{text-decoration:overline;text-decoration-thickness:2px}
+.expr{font-family:"DejaVu Serif",Georgia,serif;font-size:1.15rem;overflow-wrap:anywhere}
+/* tabla de verdad */
+table.tv{border-collapse:collapse;margin:.3rem auto;text-align:center}
+table.tv th,table.tv td{border:1px solid var(--linea);min-width:2.2em}
+table.tv th{background:#e8eef4;padding:.2rem .4rem;font-weight:700}
+table.tv td{font-family:"DejaVu Sans Mono",Menlo,Consolas,monospace;padding:.1rem .35rem}
+table.tv td.num{color:var(--suave);font-size:.85rem}
+table.tv td.s{padding:0}
+table.tv td.s button{width:100%;min-height:34px;border:0;border-radius:0;background:transparent;font-family:inherit;font-weight:700}
+table.tv tr.pareja td{background:var(--par)}
+/* mapa */
+.mapa-envoltura{position:relative;width:max-content;max-width:100%;margin:.4rem auto;overflow:visible}
+table.km{border-collapse:separate;border-spacing:0;text-align:center}
+table.km th{font-weight:700;padding:.2rem .45rem;font-family:"DejaVu Sans Mono",Menlo,monospace;color:var(--acento-osc)}
+table.km th.esquina{position:relative;width:4.2em;height:3.2em;padding:0;
+  background:linear-gradient(to right top,transparent 49.4%,var(--acento) 49.5%,var(--acento) 50.5%,transparent 50.6%)}
+.esquina .ec{position:absolute;right:.25em;top:.1em;font-family:"DejaVu Sans",Verdana,sans-serif}
+.esquina .ef{position:absolute;left:.25em;bottom:.1em;font-family:"DejaVu Sans",Verdana,sans-serif}
+table.km td{border:1px solid var(--acento);padding:0;width:3.4em;height:3.4em;position:relative;background:#fff}
+table.km td button{width:100%;height:100%;min-height:3.3em;border:0;border-radius:0;background:transparent;font-size:1.25rem;font-weight:700;
+  font-family:"DejaVu Sans Mono",Menlo,monospace;padding:0;position:relative}
+table.km td .n{position:absolute;right:3px;bottom:1px;font-size:.62rem;font-weight:400;color:var(--suave);font-family:Verdana,"DejaVu Sans",sans-serif}
+table.km td.uno button{color:var(--uno)}
+table.km td.x button{color:var(--acento)}
+table.km td.vacia button{color:var(--suave)}
+table.km td.pareja{background:var(--par)}
+table.km td.sel{background:#dbe9ff}
+table.km td.sel button{outline:3px dashed var(--foco);outline-offset:-6px}
+table.km td.sel button::after{content:"✓";position:absolute;left:4px;top:1px;font-size:.75rem;color:var(--foco)}
+table.km td.falta{background:var(--mal-fondo)}
+table.km td.falta button::before{content:"!";position:absolute;left:5px;top:0;font-size:.85rem;color:var(--mal)}
+table.km td.malc{background:var(--mal-fondo)}
+table.km td.bien{background:var(--ok-fondo)}
+svg.trazos{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+@media (max-width:460px){
+  table.km th.esquina{width:3.3em;height:2.8em}
+  table.km td{width:2.6em;height:2.6em}
+  table.km td button{min-height:2.5em;font-size:1.1rem}
+  .panel{padding:8px}.caja{padding:7px}
+}
+/* grupos */
+ol.grupos{list-style:none;padding:0;margin:.3rem 0}
+ol.grupos li{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;padding:.35rem .4rem;border-bottom:1px solid var(--linea)}
+.muestra{display:inline-flex;align-items:center;justify-content:center;width:1.9em;height:1.9em;border-radius:6px;border:3px solid;font-weight:700;background:#fff;flex:none}
+.muestra.discontinua{border-style:dashed}
+.avisos{flex-basis:100%;margin:0;font-size:.9rem;color:#6b3a00}
+.avisos.err{color:var(--mal)}
+.aviso{margin-top:10px;padding:.55rem .7rem;border-radius:8px;border-left:5px solid var(--acento);background:#eef2f6;min-height:2.4em}
+.aviso.ok{border-color:var(--ok);background:var(--ok-fondo)}
+.aviso.mal{border-color:var(--mal);background:var(--mal-fondo)}
+details{margin-top:8px}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:700;color:var(--acento-osc)}
+.visualmente-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pasos button{font-weight:700}
+</style>
+</head>
+<body>
+<div class="panel" id="panel">
+  <noscript><p><strong>Este laboratorio necesita JavaScript.</strong> Haz el mismo trabajo en papel: copia la tabla en el mapa, rodea los grupos y escribe un término por grupo.</p></noscript>
+
+  <div class="fila" style="justify-content:space-between;align-items:flex-start">
+    <div id="zona-vars">
+      <h2 id="t-vars">Variables</h2>
+      <div class="fila grupo-botones" role="group" aria-labelledby="t-vars">
+        <button type="button" data-vars="3" aria-pressed="false">3 (A, B, C)</button>
+        <button type="button" data-vars="4" aria-pressed="true">4 (A, B, C, D)</button>
+      </div>
+    </div>
+    <div>
+      <h2 id="t-modo">Qué agrupas</h2>
+      <div class="fila grupo-botones" role="group" aria-labelledby="t-modo">
+        <button type="button" data-modo="SP" aria-pressed="true">Unos: suma de productos</button>
+        <button type="button" data-modo="PS" aria-pressed="false">Ceros: producto de sumas</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="fila pasos grupo-botones" role="group" aria-label="Pasos" style="margin-top:10px">
+    <button type="button" data-paso="1" aria-pressed="true">Paso 1 · Tabla y mapa</button>
+    <button type="button" data-paso="2" aria-pressed="false">Paso 2 · Formar los grupos</button>
+  </div>
+
+    <div id="paso1">
+    <p class="leyenda" id="ayuda1"></p>
+    <div class="rejilla">
+      <div class="caja">
+        <h3 id="t-tabla">Tabla de verdad</h3>
+        <div id="tabla1" style="overflow-x:auto"></div>
+      </div>
+      <div class="caja">
+        <h3 id="t-mapa1">Mapa de Karnaugh</h3>
+        <div class="mapa-envoltura" id="mapa1"></div>
+        <p class="leyenda">El número pequeño de cada casilla es el número de la fila de la tabla que le corresponde. Observa el orden de las etiquetas: 00, 01, <strong>11</strong>, 10. Entre dos casillas vecinas solo cambia una variable.</p>
+        <div class="fila oculto" id="zona-pasar" style="justify-content:center">
+          <button type="button" id="comprobar-mapa">Comprobar el mapa</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    <div id="paso2" class="oculto">
+    <p class="leyenda" id="ayuda2"></p>
+    <div class="rejilla">
+      <div class="caja">
+        <h3 id="t-mapa2">Mapa de Karnaugh</h3>
+        <div class="mapa-envoltura" id="mapa2"></div>
+        <div class="fila" style="justify-content:center">
+          <button type="button" id="formar">Formar el grupo</button>
+          <button type="button" id="desmarcar">Desmarcar</button>
+        </div>
+      </div>
+      <div class="caja">
+        <h3>Tus grupos</h3>
+        <ol class="grupos" id="lista"></ol>
+        <p class="leyenda" id="sin-grupos">Todavía no has formado ningún grupo.</p>
+        <p><span class="expr" id="expresion" aria-hidden="true"></span><span class="visualmente-oculto" id="expresion-lectura"></span></p>
+        <div class="fila">
+          <button type="button" id="comprobar">Comprobar la agrupación</button>
+          <button type="button" id="borrar-grupos">Borrar los grupos</button>
+        </div>
+        <div class="fila" style="margin-top:8px">
+          <button type="button" id="ver-minima" disabled aria-describedby="nota-minima">Ver la agrupación mínima</button>
+        </div>
+        <p class="leyenda" id="nota-minima">Se activa cuando hayas comprobado tu propia agrupación.</p>
+        <div id="zona-minima" class="oculto">
+          <p><span class="expr" id="expr-minima" aria-hidden="true"></span><span class="visualmente-oculto" id="lect-minima"></span></p>
+          <p class="leyenda" id="nota-otras"></p>
+          <div class="fila"><button type="button" id="otra-minima" class="oculto">Ver otra igual de sencilla</button>
+            <button type="button" id="ocultar-minima">Ocultar</button></div>
+        </div>
+      </div>
+    </div>
+    <details id="det-tabla"><summary>Ver la tabla de verdad</summary><div id="tabla2" style="overflow-x:auto"></div></details>
+  </div>
+
+  <div class="aviso" id="aviso" role="status" aria-live="polite"></div>
+</div>
+<script>
+/* sha256 f518421542db */
+(function (root, factory) {
+  if (typeof module === "object" && module.exports) module.exports = factory();
+  else root.LogicaDigital = factory();
+})(typeof self !== "undefined" ? self : this, function () {
+  "use strict";
+
+  // ------------------------------------------------------------------ utilidades
+  function bit(v) {
+    if (v === 0 || v === 1) return v;
+    if (v === true) return 1;
+    if (v === false) return 0;
+    throw new Error("Valor lógico no válido: " + v + " (solo 0 o 1)");
+  }
+  function lista(xs) {
+    if (xs.length <= 1) return xs.join("");
+    return xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1];
+  }
+  function listaO(xs) {
+    if (xs.length <= 1) return xs.join("");
+    return xs.slice(0, -1).join(", ") + " o " + xs[xs.length - 1];
+  }
+
+  // ------------------------------------------------------------------ puertas
+  // fn recibe un array de bits. AND/OR/NAND/NOR/XOR/XNOR admiten 2 o más entradas
+  // (XOR de n entradas = 1 si hay un número impar de unos).
+  var PUERTAS = {
+    NOT:  { nombre: "NOT",  cotidiano: "NO",  minEntradas: 1, maxEntradas: 1,
+            regla: "La salida es lo contrario de la entrada.",
+            fn: function (e) { return e[0] ? 0 : 1; } },
+    AND:  { nombre: "AND",  cotidiano: "Y",   minEntradas: 2, maxEntradas: 8,
+            regla: "La salida vale 1 solo si todas las entradas valen 1.",
+            fn: function (e) { return e.every(function (x) { return x === 1; }) ? 1 : 0; } },
+    OR:   { nombre: "OR",   cotidiano: "O",   minEntradas: 2, maxEntradas: 8,
+            regla: "La salida vale 1 si al menos una entrada vale 1.",
+            fn: function (e) { return e.some(function (x) { return x === 1; }) ? 1 : 0; } },
+    NAND: { nombre: "NAND", cotidiano: "NO-Y", minEntradas: 2, maxEntradas: 8,
+            regla: "Es una AND con la salida negada: vale 0 solo si todas las entradas valen 1.",
+            fn: function (e) { return e.every(function (x) { return x === 1; }) ? 0 : 1; } },
+    NOR:  { nombre: "NOR",  cotidiano: "NO-O", minEntradas: 2, maxEntradas: 8,
+            regla: "Es una OR con la salida negada: vale 1 solo si todas las entradas valen 0.",
+            fn: function (e) { return e.some(function (x) { return x === 1; }) ? 0 : 1; } },
+    XOR:  { nombre: "XOR",  cotidiano: "O exclusiva", minEntradas: 2, maxEntradas: 8,
+            regla: "Con dos entradas, la salida vale 1 si las entradas son distintas.",
+            fn: function (e) { return e.reduce(function (s, x) { return s ^ x; }, 0); } },
+    XNOR: { nombre: "XNOR", cotidiano: "igualdad", minEntradas: 2, maxEntradas: 8,
+            regla: "Con dos entradas, la salida vale 1 si las entradas son iguales.",
+            fn: function (e) { return e.reduce(function (s, x) { return s ^ x; }, 0) ? 0 : 1; } }
+  };
+  var ORDEN_PUERTAS = ["NOT", "AND", "OR", "NAND", "NOR", "XOR", "XNOR"];
+
+  function puerta(tipo) {
+    var p = PUERTAS[tipo];
+    if (!p) throw new Error("Puerta desconocida: " + tipo);
+    return p;
+  }
+  function comprobarAridad(tipo, n) {
+    var p = puerta(tipo);
+    if (n < p.minEntradas || n > p.maxEntradas)
+      throw new Error("La puerta " + tipo + " no admite " + n + " entrada(s)");
+  }
+  function evaluarPuerta(tipo, entradas) {
+    comprobarAridad(tipo, entradas.length);
+    return puerta(tipo).fn(entradas.map(bit));
+  }
+
+  /* Explicación en lenguaje llano de POR QUÉ la salida vale lo que vale.
+   * nombres: nombres de las entradas (por defecto A, B, C…); salida: nombre de la salida. */
+  function explicarPuerta(tipo, entradas, nombres, salida) {
+    entradas = entradas.map(bit);
+    nombres = nombres || entradas.map(function (_, i) { return String.fromCharCode(65 + i); });
+    salida = salida || "S";
+    var s = evaluarPuerta(tipo, entradas);
+    var unos = nombres.filter(function (_, i) { return entradas[i] === 1; });
+    var ceros = nombres.filter(function (_, i) { return entradas[i] === 0; });
+    var todas = entradas.length === 2 ? "las dos entradas" : "todas las entradas";
+    var r;
+    switch (tipo) {
+      case "NOT":
+        r = nombres[0] + " = " + entradas[0] + ", y la NOT da lo contrario"; break;
+      case "AND":
+        r = s ? todas + " valen 1"
+              : lista(ceros) + (ceros.length > 1 ? " valen 0" : " vale 0") + ", y la AND necesita que " + todas + " valgan 1";
+        break;
+      case "OR":
+        r = s ? lista(unos) + (unos.length > 1 ? " valen 1" : " vale 1") + ", y a la OR le basta una entrada a 1"
+              : "ninguna entrada vale 1";
+        break;
+      case "NAND":
+        r = s ? lista(ceros) + (ceros.length > 1 ? " valen 0" : " vale 0") + ": la AND daría 0 y la NAND lo niega"
+              : todas + " valen 1: la AND daría 1 y la NAND lo niega";
+        break;
+      case "NOR":
+        r = s ? "ninguna entrada vale 1: la OR daría 0 y la NOR lo niega"
+              : lista(unos) + (unos.length > 1 ? " valen 1" : " vale 1") + ": la OR daría 1 y la NOR lo niega";
+        break;
+      case "XOR":
+        r = entradas.length === 2
+          ? (s ? "las entradas son distintas" : "las entradas son iguales")
+          : "hay " + unos.length + " entrada(s) a 1, un número " + (unos.length % 2 ? "impar" : "par");
+        break;
+      case "XNOR":
+        r = entradas.length === 2
+          ? (s ? "las entradas son iguales" : "las entradas son distintas")
+          : "hay " + unos.length + " entrada(s) a 1, un número " + (unos.length % 2 ? "impar" : "par");
+        break;
+    }
+    return salida + " = " + s + " porque " + r + ".";
+  }
+
+  // ------------------------------------------------------------------ combinaciones y tablas
+  /* Todas las combinaciones de n entradas, en orden 0…0 → 1…1 (la primera entrada es el
+   * bit de mayor peso). */
+  function combinaciones(n) {
+    if (n < 0 || n > 10) throw new Error("Número de entradas fuera de rango: " + n);
+    var filas = [];
+    for (var k = 0; k < (1 << n); k++) {
+      var f = [];
+      for (var i = n - 1; i >= 0; i--) f.push((k >> i) & 1);
+      filas.push(f);
+    }
+    return filas;
+  }
+  function asignacion(variables, fila) {
+    var o = {};
+    variables.forEach(function (v, i) { o[v] = fila[i]; });
+    return o;
+  }
+  /* f(valores) → 0/1, con valores = {A:0, B:1, …}. */
+  function tablaVerdad(variables, f) {
+    return {
+      variables: variables.slice(),
+      filas: combinaciones(variables.length).map(function (fila) {
+        return { entradas: fila, salida: bit(f(asignacion(variables, fila))) };
+      })
+    };
+  }
+  /* Compara las salidas propuestas (array de 0/1/null) con la tabla correcta. */
+  function comprobarTabla(tabla, propuestas) {
+    if (propuestas.length !== tabla.filas.length)
+      throw new Error("Se esperaban " + tabla.filas.length + " salidas");
+    var res = tabla.filas.map(function (f, i) {
+      var p = propuestas[i];
+      return { fila: i, entradas: f.entradas, esperada: f.salida,
+               propuesta: p === null || p === undefined ? null : bit(p),
+               correcta: p !== null && p !== undefined && bit(p) === f.salida };
+    });
+    return {
+      filas: res,
+      aciertos: res.filter(function (r) { return r.correcta; }).length,
+      vacias: res.filter(function (r) { return r.propuesta === null; }).length,
+      total: res.length
+    };
+  }
+
+  // ------------------------------------------------------------------ expresiones
+  var PREC = { or: 1, xor: 2, and: 3, not: 4, var: 5, const: 5 };
+
+  function tokenizar(texto) {
+    var t = [], i = 0, s = String(texto).normalize("NFD");   // Ā precompuesta → A + barra
+    while (i < s.length) {
+      var c = s[i];
+      if (/\s/.test(c)) { i++; continue; }
+      if (/[A-Z]/.test(c)) {
+        var j = i + 1;
+        while (j < s.length && /[0-9]/.test(s[j])) j++;
+        t.push({ k: "var", v: s.slice(i, j), pos: i }); i = j;
+        // barra encima escrita con carácter combinante (Ā, A̅)
+        while (s[i] === "̄" || s[i] === "̅") { t.push({ k: "post'", pos: i }); i++; }
+        continue;
+      }
+      if (/[a-z]/.test(c)) throw errorExpr("Las variables se escriben en mayúscula: " + c.toUpperCase() + " en lugar de " + c, i);
+      if (c === "0" || c === "1") { t.push({ k: "const", v: +c, pos: i }); i++; continue; }
+      if ("·*.&∧⋅".indexOf(c) >= 0) { t.push({ k: "and", pos: i }); i++; continue; }
+      if ("+|∨".indexOf(c) >= 0) { t.push({ k: "or", pos: i }); i++; continue; }
+      if ("⊕^".indexOf(c) >= 0) { t.push({ k: "xor", pos: i }); i++; continue; }
+      if ("'’".indexOf(c) >= 0) { t.push({ k: "post'", pos: i }); i++; continue; }
+      if ("¬!~".indexOf(c) >= 0) { t.push({ k: "pre¬", pos: i }); i++; continue; }
+      if (c === "(" || c === ")") { t.push({ k: c, pos: i }); i++; continue; }
+      throw errorExpr("Símbolo no reconocido: «" + c + "»", i);
+    }
+    return t;
+  }
+  function errorExpr(msg, pos) { var e = new Error(msg); e.posicion = pos; e.expresion = true; return e; }
+
+  /* Convierte texto en un árbol. opciones.yuxtaposicion = true permite AB como A·B
+   * (por defecto NO: la notación exige el punto y el error lo dice). */
+  function analizar(texto, opciones) {
+    opciones = opciones || {};
+    var tk = tokenizar(texto), p = 0;
+    if (!tk.length) throw errorExpr("La expresión está vacía", 0);
+    function ver() { return tk[p]; }
+    function tomar(k) {
+      var x = tk[p];
+      if (!x || x.k !== k) throw errorExpr(k === ")" ? "Falta cerrar un paréntesis" : "Se esperaba " + k, x ? x.pos : String(texto).length);
+      p++; return x;
+    }
+    function nario(tipo, sub, opTok) {
+      var a = [sub()];
+      while (ver() && ver().k === opTok) { p++; a.push(sub()); }
+      return a.length === 1 ? a[0] : { t: tipo, args: a };
+    }
+    function expr() { return nario("or", xorE, "or"); }
+    function xorE() { return nario("xor", andE, "xor"); }
+    function andE() {
+      var a = [unario()];
+      for (;;) {
+        var x = ver();
+        if (x && x.k === "and") { p++; a.push(unario()); continue; }
+        if (x && (x.k === "var" || x.k === "const" || x.k === "(" || x.k === "pre¬")) {
+          if (!opciones.yuxtaposicion)
+            throw errorExpr("Falta el punto (·) del producto antes de la posición " + (x.pos + 1), x.pos);
+          a.push(unario()); continue;
+        }
+        break;
+      }
+      return a.length === 1 ? a[0] : { t: "and", args: a };
+    }
+    function unario() {
+      var x = ver();
+      if (x && x.k === "pre¬") { p++; return posfijo({ t: "not", a: unario() }); }
+      return posfijo(atomo());
+    }
+    function posfijo(n) {
+      while (ver() && ver().k === "post'") { p++; n = { t: "not", a: n }; }
+      return n;
+    }
+    function atomo() {
+      var x = ver();
+      if (!x) throw errorExpr("La expresión termina antes de tiempo", String(texto).length);
+      if (x.k === "var") { p++; return { t: "var", n: x.v }; }
+      if (x.k === "const") { p++; return { t: "const", v: x.v }; }
+      if (x.k === "(") { p++; var e = expr(); tomar(")"); return e; }
+      throw errorExpr("Falta una variable antes de la posición " + (x.pos + 1), x.pos);
+    }
+    var r = expr();
+    if (p < tk.length) throw errorExpr(tk[p].k === ")" ? "Sobra un paréntesis de cierre" : "Sobra algo a partir de la posición " + (tk[p].pos + 1), tk[p].pos);
+    return r;
+  }
+
+  function evaluar(n, valores) {
+    switch (n.t) {
+      case "var":
+        if (!(n.n in valores)) throw new Error("Falta el valor de " + n.n);
+        return bit(valores[n.n]);
+      case "const": return n.v;
+      case "not": return evaluar(n.a, valores) ? 0 : 1;
+      case "and": return n.args.every(function (a) { return evaluar(a, valores) === 1; }) ? 1 : 0;
+      case "or": return n.args.some(function (a) { return evaluar(a, valores) === 1; }) ? 1 : 0;
+      case "xor": return n.args.reduce(function (s, a) { return s ^ evaluar(a, valores); }, 0);
+    }
+    throw new Error("Nodo desconocido: " + n.t);
+  }
+  function compararNombres(a, b) {
+    var ma = /^([A-Z])(\d*)$/.exec(a), mb = /^([A-Z])(\d*)$/.exec(b);
+    if (ma[1] !== mb[1]) return ma[1] < mb[1] ? -1 : 1;
+    return (+ma[2] || 0) - (+mb[2] || 0);
+  }
+  function variables(n) {
+    var s = {};
+    (function rec(x) {
+      if (x.t === "var") s[x.n] = 1;
+      else if (x.t === "not") rec(x.a);
+      else if (x.args) x.args.forEach(rec);
+    })(n);
+    return Object.keys(s).sort(compararNombres);
+  }
+
+  function escHTML(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+  function formatear(n, f, padre) {
+    var s;
+    switch (n.t) {
+      case "var": s = f.var(n.n); break;
+      case "const": s = String(n.v); break;
+      case "not": return f.neg(formatear(n.a, f, null));     // la barra agrupa: nunca paréntesis
+      case "and": s = n.args.map(function (a) { return formatear(a, f, "and"); }).join(f.and); break;
+      case "or": s = n.args.map(function (a) { return formatear(a, f, "or"); }).join(f.or); break;
+      case "xor": s = n.args.map(function (a) { return formatear(a, f, "xor"); }).join(f.xor); break;
+    }
+    return padre && PREC[n.t] < PREC[padre] ? f.par(s) : s;
+  }
+  var F_HTML = { var: escHTML, and: " · ", or: " + ", xor: " ⊕ ",
+    neg: function (s) { return '<span class="neg">' + s + "</span>"; },
+    par: function (s) { return "(" + s + ")"; } };
+  var F_LATEX = { var: function (v) { var m = /^([A-Z])(\d+)$/.exec(v); return m ? m[1] + "_{" + m[2] + "}" : v; },
+    and: " \\cdot ", or: " + ", xor: " \\oplus ",
+    neg: function (s) { return "\\overline{" + s + "}"; },
+    par: function (s) { return "\\left(" + s + "\\right)"; } };
+  var F_ENTRADA = { var: function (v) { return v; }, and: "·", or: " + ", xor: " ⊕ ",
+    neg: function (s) { return "¬(" + s + ")"; },
+    par: function (s) { return "(" + s + ")"; } };
+  var F_LECTURA = { var: function (v) { return v; }, and: " y ", or: " o ", xor: " o exclusiva ",
+    neg: function (s) { return "no (" + s + ")"; },
+    par: function (s) { return "(" + s + ")"; } };
+
+  /* aHTML: para pantalla; la negación es <span class="neg"> (CSS: text-decoration: overline)
+   * y el lector de pantalla debe recibir aLectura en un aria-label. */
+  function aHTML(n) { return formatear(n, F_HTML, null); }
+  function aLatex(n) { return formatear(n, F_LATEX, null); }
+  function aEntrada(n) { return formatear(n, F_ENTRADA, null); }   // reescribible y re-analizable
+  function aLectura(n) { return formatear(n, F_LECTURA, null); }   // texto para lector de pantalla
+
+  function tablaExpresion(n, vars) {
+    vars = vars || variables(n);
+    return tablaVerdad(vars, function (v) { return evaluar(n, v); });
+  }
+
+  // ------------------------------------------------------------------ equivalencia
+  /* f y g: funciones (valores → bit) o árboles de expresión. Recorre las 2^n combinaciones. */
+  function comoFuncion(x) { return typeof x === "function" ? x : function (v) { return evaluar(x, v); }; }
+  function compararFunciones(vars, f, g) {
+    f = comoFuncion(f); g = comoFuncion(g);
+    var filas = combinaciones(vars.length).map(function (fila) {
+      var v = asignacion(vars, fila), a = bit(f(v)), b = bit(g(v));
+      return { entradas: fila, f: a, g: b, igual: a === b };
+    });
+    var distintas = filas.filter(function (r) { return !r.igual; });
+    return { equivalentes: distintas.length === 0, filas: filas, contraejemplos: distintas,
+             combinaciones: filas.length };
+  }
+
+  // ------------------------------------------------------------------ circuitos
+  /* Circuito: { entradas: ["A","B"], puertas: [{id:"P1", tipo:"AND", de:["A","B"]}, …],
+   *             salidas: {S: "P1"} }
+   * Valida referencias, aridad y ciclos. Devuelve el orden de cálculo. */
+  function validarCircuito(c) {
+    var ids = {};
+    c.entradas.forEach(function (e) {
+      if (!/^[A-Z]\d*$/.test(e)) throw new Error("Nombre de entrada no válido: " + e);
+      if (ids[e]) throw new Error("Nombre repetido: " + e);
+      ids[e] = "entrada";
+    });
+    c.puertas.forEach(function (g) {
+      if (ids[g.id]) throw new Error("Nombre repetido: " + g.id);
+      ids[g.id] = g;
+      comprobarAridad(g.tipo, g.de.length);
+    });
+    c.puertas.forEach(function (g) {
+      g.de.forEach(function (r) { if (!ids[r]) throw new Error(g.id + " usa una señal que no existe: " + r); });
+    });
+    Object.keys(c.salidas).forEach(function (s) {
+      if (!ids[c.salidas[s]]) throw new Error("La salida " + s + " no está conectada a nada que exista");
+    });
+    // orden topológico (los circuitos combinacionales no tienen realimentación)
+    var orden = [], estado = {};
+    function visitar(id) {
+      if (ids[id] === "entrada" || estado[id] === 2) return;
+      if (estado[id] === 1) throw new Error("El circuito tiene un lazo (realimentación) en " + id);
+      estado[id] = 1;
+      ids[id].de.forEach(visitar);
+      estado[id] = 2; orden.push(id);
+    }
+    c.puertas.forEach(function (g) { visitar(g.id); });
+    return orden;
+  }
+  /* Devuelve el valor de TODAS las señales (entradas, salidas de cada puerta) y de las salidas. */
+  function evaluarCircuito(c, valores) {
+    var orden = validarCircuito(c), senal = {}, porId = {};
+    c.puertas.forEach(function (g) { porId[g.id] = g; });
+    c.entradas.forEach(function (e) {
+      if (!(e in valores)) throw new Error("Falta el valor de la entrada " + e);
+      senal[e] = bit(valores[e]);
+    });
+    orden.forEach(function (id) {
+      var g = porId[id];
+      senal[id] = evaluarPuerta(g.tipo, g.de.map(function (r) { return senal[r]; }));
+    });
+    var sal = {};
+    Object.keys(c.salidas).forEach(function (s) { sal[s] = senal[c.salidas[s]]; });
+    return { senales: senal, salidas: sal, orden: orden };
+  }
+  function tablaCircuito(c, salida) {
+    salida = salida || Object.keys(c.salidas)[0];
+    return tablaVerdad(c.entradas, function (v) { return evaluarCircuito(c, v).salidas[salida]; });
+  }
+  /* Árbol de expresión equivalente a una salida (para mostrar «el circuito escrito»). */
+  function circuitoAExpresion(c, salida) {
+    validarCircuito(c);
+    salida = salida || Object.keys(c.salidas)[0];
+    var porId = {};
+    c.puertas.forEach(function (g) { porId[g.id] = g; });
+    function rec(id) {
+      var g = porId[id];
+      if (!g) return { t: "var", n: id };
+      var a = g.de.map(rec);
+      switch (g.tipo) {
+        case "NOT": return { t: "not", a: a[0] };
+        case "AND": return { t: "and", args: a };
+        case "OR": return { t: "or", args: a };
+        case "XOR": return { t: "xor", args: a };
+        case "NAND": return { t: "not", a: { t: "and", args: a } };
+        case "NOR": return { t: "not", a: { t: "or", args: a } };
+        case "XNOR": return { t: "not", a: { t: "xor", args: a } };
+      }
+    }
+    return rec(c.salidas[salida]);
+  }
+
+  // ------------------------------------------------------------------ circuitos en construcción
+  /* Diagnóstico de un circuito que se está montando (admite entradas de puerta a null).
+   * Devuelve {completo, problemas:[texto], avisos:[texto]} en lenguaje llano. */
+  function diagnosticar(c) {
+    var problemas = [], avisos = [], ids = {};
+    c.entradas.forEach(function (e) { ids[e] = "entrada"; });
+    c.puertas.forEach(function (g) { ids[g.id] = g; });
+    c.puertas.forEach(function (g) {
+      g.de.forEach(function (r, i) {
+        if (r === null || r === undefined || r === "") problemas.push("La entrada " + (i + 1) + " de la puerta " + g.id + " (" + g.tipo + ") no está conectada.");
+        else if (!ids[r]) problemas.push("La puerta " + g.id + " usa una señal que ya no existe.");
+      });
+    });
+    var salidas = Object.keys(c.salidas);
+    if (!salidas.length) problemas.push("No hay ninguna salida.");
+    salidas.forEach(function (s) {
+      var r = c.salidas[s];
+      if (r === null || r === undefined || r === "") problemas.push("La salida " + s + " no está conectada.");
+      else if (!ids[r]) problemas.push("La salida " + s + " está conectada a una señal que ya no existe.");
+    });
+    if (!problemas.length) {
+      try { validarCircuito(c); } catch (e) { problemas.push(e.message.indexOf("lazo") >= 0 ? "Hay un lazo: una puerta acaba recibiendo su propia salida. En estos circuitos las señales solo van hacia delante." : e.message); }
+    }
+    // puertas que no llegan a ninguna salida y entradas sin usar (avisos, no impiden simular)
+    var usadas = {};
+    (function marcar(lista) {
+      lista.forEach(function (r) {
+        if (!r || usadas[r]) return; usadas[r] = 1;
+        var g = ids[r]; if (g && g !== "entrada") marcar(g.de);
+      });
+    })(salidas.map(function (s) { return c.salidas[s]; }));
+    c.puertas.forEach(function (g) { if (!usadas[g.id]) avisos.push("La puerta " + g.id + " no llega a ninguna salida: sobra o falta conectarla."); });
+    c.entradas.forEach(function (e) { if (!usadas[e]) avisos.push("La entrada " + e + " no se usa en ninguna puerta."); });
+    return { completo: problemas.length === 0, problemas: problemas, avisos: avisos };
+  }
+
+  /* Colocación automática por niveles: entradas a la izquierda, cada puerta una columna a la
+   * derecha de la más lejana de sus fuentes, salidas al final. Dentro de cada columna se ordena
+   * por la altura media de las fuentes (menos cruces). Admite entradas de puerta a null. */
+  function disponer(c, opciones) {
+    opciones = opciones || {};
+    var colX = opciones.columna || 170, filaY = opciones.fila || 90, x0 = opciones.x0 || 60, y0 = opciones.y0 || 50;
+    var margen = opciones.margen !== undefined ? opciones.margen : 24;
+    var altoDe = opciones.alto || function (g) { return Math.max(filaY - margen, (g.de.length + 1) * 26); };
+    var porId = {}, nivel = {}, enCurso = {};
+    c.puertas.forEach(function (g) { porId[g.id] = g; });
+    c.entradas.forEach(function (e) { nivel[e] = 0; });
+    function niv(id) {
+      if (nivel[id] !== undefined) return nivel[id];
+      var g = porId[id]; if (!g) return 0;
+      if (enCurso[id]) return 1;                 // lazo: no colgarse; el diagnóstico ya lo avisa
+      enCurso[id] = 1;
+      var m = 0; g.de.forEach(function (r) { if (r) m = Math.max(m, niv(r)); });
+      enCurso[id] = 0;
+      return (nivel[id] = m + 1);
+    }
+    c.puertas.forEach(function (g) { niv(g.id); });
+    var maxN = 0; Object.keys(nivel).forEach(function (k) { maxN = Math.max(maxN, nivel[k]); });
+    var pos = {};
+    c.entradas.forEach(function (e, i) { pos[e] = { x: x0, y: y0 + i * filaY, nivel: 0 }; });
+    for (var n = 1; n <= maxN; n++) {
+      var col = c.puertas.filter(function (g) { return nivel[g.id] === n; });
+      col.forEach(function (g) {
+        var ys = g.de.filter(function (r) { return r && pos[r]; }).map(function (r) { return pos[r].y; });
+        g.__y = ys.length ? ys.reduce(function (a, b) { return a + b; }, 0) / ys.length : 1e9;
+      });
+      col.sort(function (a, b) { return a.__y - b.__y || (a.id < b.id ? -1 : 1); });
+      // separación según la ALTURA real de cada puerta (opciones.alto), no un paso fijo: sin solapes
+      var fondo = -1e9;
+      col.forEach(function (g) {
+        var h = altoDe(g), deseado = g.__y === 1e9 ? fondo + margen + h / 2 : g.__y;
+        var y = Math.max(deseado, fondo + margen + h / 2, y0);
+        pos[g.id] = { x: x0 + n * colX, y: y, nivel: n, alto: h }; fondo = y + h / 2; delete g.__y;
+      });
+    }
+    // salidas: a la altura de su fuente, pero nunca unas encima de otras (varias pueden salir de la misma puerta)
+    var salidas = Object.keys(c.salidas), sepS = opciones.filaSalida || Math.min(filaY, 70), ultimaS = -1e9;
+    salidas.map(function (s, i) { var r = c.salidas[s]; return { s: s, i: i, y: r && pos[r] ? pos[r].y : y0 + i * sepS }; })
+      .sort(function (a, b) { return a.y - b.y || a.i - b.i; })
+      .forEach(function (o) {
+        var y = Math.max(o.y, ultimaS + sepS, y0); ultimaS = y;
+        pos["salida:" + o.s] = { x: x0 + (maxN + 1) * colX, y: y, nivel: maxN + 1 };
+      });
+    var maxY = 0; Object.keys(pos).forEach(function (k) { maxY = Math.max(maxY, pos[k].y + (pos[k].alto || 0) / 2); });
+    return { pos: pos, niveles: maxN, ancho: x0 + (maxN + 1) * colX + 80, alto: maxY + filaY };
+  }
+
+  /* Guardar/abrir un montaje como texto (enlace o archivo). Formato versionado y validado. */
+  var TIPOS_VALIDOS = ORDEN_PUERTAS;
+  function codificarMontaje(m) {
+    var json = JSON.stringify({ v: 1, entradas: m.entradas, significados: m.significados || {}, puertas: m.puertas.map(function (g) { return { id: g.id, tipo: g.tipo, de: g.de }; }), salidas: m.salidas });
+    var b64 = (typeof btoa === "function") ? btoa(unescape(encodeURIComponent(json))) : Buffer.from(json, "utf8").toString("base64");
+    return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+  function decodificarMontaje(texto) {
+    var b64 = String(texto).trim().replace(/-/g, "+").replace(/_/g, "/");
+    while (b64.length % 4) b64 += "=";
+    var json;
+    try { json = (typeof atob === "function") ? decodeURIComponent(escape(atob(b64))) : Buffer.from(b64, "base64").toString("utf8"); }
+    catch (e) { throw new Error("El enlace o el archivo no contiene un montaje válido."); }
+    var m; try { m = JSON.parse(json); } catch (e) { throw new Error("El enlace o el archivo no contiene un montaje válido."); }
+    if (!m || m.v !== 1 || !Array.isArray(m.entradas) || !Array.isArray(m.puertas) || typeof m.salidas !== "object")
+      throw new Error("El montaje está incompleto o es de otra versión.");
+    m.entradas.forEach(function (e) { if (!/^[A-Z]\d*$/.test(e)) throw new Error("Nombre de entrada no válido: " + e); });
+    m.puertas.forEach(function (g) {
+      if (!/^[A-Za-z]\w*$/.test(g.id) || TIPOS_VALIDOS.indexOf(g.tipo) < 0 || !Array.isArray(g.de)) throw new Error("Hay una puerta no válida en el montaje.");
+      comprobarAridad(g.tipo, g.de.length);
+    });
+    return { entradas: m.entradas, significados: m.significados || {}, puertas: m.puertas, salidas: m.salidas };
+  }
+
+  // ------------------------------------------------------------------ Karnaugh (2.º Bachillerato)
+  /* Valores de una función para el mapa: array de 2^n con 0, 1 o "X" (indiferente / estado
+   * imposible); el índice es el número de fila de la tabla (primera variable = mayor peso).
+   * Un GRUPO es una lista de índices de fila. Internamente un grupo válido es un «cubo»:
+   * { fijas: máscara de los bits que no cambian, valor: lo que valen esos bits }; el bit
+   * n-1-i corresponde a la variable i. Dos casillas son vecinas si sus filas difieren en un
+   * solo bit (por eso los bordes opuestos del mapa también son vecinos).
+   * modo "SP" = suma de productos (grupos de unos); "PS" = producto de sumas (grupos de ceros). */
+  var GRAY = { 1: ["0", "1"], 2: ["00", "01", "11", "10"] };
+
+  function valorK(v) {
+    if (v === 0 || v === 1) return v;
+    if (v === "X" || v === "x") return "X";
+    throw new Error("Valor no válido en el mapa: " + v + " (solo 0, 1 o X)");
+  }
+  function comprobarNK(n) {
+    if (n < 2 || n > 4) throw new Error("El mapa de Karnaugh se hace aquí con 2, 3 o 4 variables, no con " + n);
+  }
+  function comprobarModo(modo) {
+    if (modo !== "SP" && modo !== "PS") throw new Error("Modo desconocido: " + modo + " (SP o PS)");
+  }
+  function contarBits(x) { var c = 0; while (x) { c += x & 1; x >>= 1; } return c; }
+
+  /* Disposición del mapa, igual que en el material: 3 variables «en horizontal» (filas A,
+   * columnas BC) o «en vertical» (filas AB, columnas C); 4 variables: filas AB, columnas CD.
+   * indices[r][c] = número de fila de la tabla que va en esa casilla. */
+  function mapaKarnaugh(variables, disposicion) {
+    var n = variables.length;
+    comprobarNK(n);
+    var nf = n === 2 ? 1 : n === 4 ? 2 : (disposicion === "vertical" ? 2 : 1);
+    var nc = n - nf;
+    var ef = GRAY[nf], ec = GRAY[nc];
+    return {
+      variablesFila: variables.slice(0, nf), variablesColumna: variables.slice(nf),
+      etiquetasFila: ef.slice(), etiquetasColumna: ec.slice(),
+      indices: ef.map(function (f) { return ec.map(function (c) { return parseInt(f + c, 2); }); })
+    };
+  }
+
+  /* Cubo de un grupo o null si las casillas no forman un grupo rectangular de vecinas. */
+  function grupoComoCubo(n, celdas) {
+    var tam = 1 << n, vistos = {}, y = tam - 1, o = 0;
+    if (!celdas.length) return null;
+    for (var i = 0; i < celdas.length; i++) {
+      var k = celdas[i];
+      if (!Number.isInteger(k) || k < 0 || k >= tam) throw new Error("Casilla fuera del mapa: " + k);
+      if (vistos[k]) return null;
+      vistos[k] = 1; y &= k; o |= k;
+    }
+    var cambian = y ^ o;
+    if (celdas.length !== (1 << contarBits(cambian))) return null;
+    return { fijas: (tam - 1) & ~cambian, valor: y };
+  }
+  function celdasCubo(n, cubo) {
+    var r = [];
+    for (var k = 0; k < (1 << n); k++) if ((k & cubo.fijas) === cubo.valor) r.push(k);
+    return r;
+  }
+  function literalesCubo(n, cubo) { return contarBits(cubo.fijas); }
+
+  /* Término de un grupo: producto (SP) o suma (PS) de las variables que no cambian. */
+  function terminoCubo(variables, cubo, modo) {
+    comprobarModo(modo);
+    var n = variables.length, lit = [];
+    variables.forEach(function (v, i) {
+      var b = 1 << (n - 1 - i);
+      if (!(cubo.fijas & b)) return;
+      var uno = (cubo.valor & b) ? 1 : 0;
+      var directa = modo === "SP" ? uno === 1 : uno === 0;
+      lit.push(directa ? { t: "var", n: v } : { t: "not", a: { t: "var", n: v } });
+    });
+    if (!lit.length) return { t: "const", v: modo === "SP" ? 1 : 0 };
+    return lit.length === 1 ? lit[0] : { t: modo === "SP" ? "and" : "or", args: lit };
+  }
+  function expresionCubos(variables, cubos, modo) {
+    comprobarModo(modo);
+    if (!cubos.length) return { t: "const", v: modo === "SP" ? 0 : 1 };
+    var ts = cubos.map(function (c) { return terminoCubo(variables, c, modo); });
+    return ts.length === 1 ? ts[0] : { t: modo === "SP" ? "or" : "and", args: ts };
+  }
+
+  function objetivoK(valores, modo) {
+    var buscado = modo === "SP" ? 1 : 0, obj = [], indif = [];
+    valores.forEach(function (v, k) { v = valorK(v); if (v === buscado) obj.push(k); else if (v === "X") indif.push(k); });
+    return { objetivo: obj, indiferentes: indif };
+  }
+  var CUBOS = {};
+  function todosLosCubos(n) {   // con sus casillas, calculados una sola vez por tamaño de mapa
+    if (CUBOS[n]) return CUBOS[n];
+    var r = [], tam = 1 << n;
+    for (var f = 0; f < tam; f++)
+      for (var v = 0; v < tam; v++) if ((v & ~f) === 0) {
+        var c = { fijas: f, valor: v };
+        c.celdas = celdasCubo(n, c);
+        r.push(c);
+      }
+    return (CUBOS[n] = r);
+  }
+  function claveCubo(c) { return c.fijas + ":" + c.valor; }
+  function contiene(a, b) {   // ¿el cubo a contiene al b?
+    return (a.fijas & b.fijas) === a.fijas && (b.valor & a.fijas) === a.valor;
+  }
+
+  /* Implicantes primos: grupos válidos (solo casillas buscadas o X) que no caben en otro
+   * más grande y que tienen al menos una casilla buscada. */
+  function implicantesPrimos(n, valores, modo) {
+    comprobarNK(n); comprobarModo(modo);
+    if (valores.length !== (1 << n)) throw new Error("Se esperaban " + (1 << n) + " valores");
+    var ob = objetivoK(valores, modo), permitido = {}, buscado = {};
+    ob.objetivo.forEach(function (k) { permitido[k] = 1; buscado[k] = 1; });
+    ob.indiferentes.forEach(function (k) { permitido[k] = 1; });
+    var impl = todosLosCubos(n).filter(function (c) {
+      return c.celdas.every(function (k) { return permitido[k]; });
+    });
+    return impl.filter(function (c) {
+      if (!c.celdas.some(function (k) { return buscado[k]; })) return false;
+      return !impl.some(function (d) { return d !== c && contiene(d, c); });
+    }).map(function (c) { return { fijas: c.fijas, valor: c.valor }; }).sort(function (a, b) { return literalesCubo(n, a) - literalesCubo(n, b) || b.valor - a.valor; });
+  }
+
+  /* Agrupaciones mínimas: el menor número de grupos y, a igualdad, el menor número total de
+   * variables (grupos lo más grandes posible). Devuelve el coste y todas las soluciones
+   * óptimas (como mucho `limite`), cada una como lista de cubos. */
+  function coberturaMinima(n, valores, modo, limite) {
+    limite = limite || 64;
+    var primos = implicantesPrimos(n, valores, modo);
+    var obj = objetivoK(valores, modo).objetivo;
+    var cubre = {};
+    obj.forEach(function (k) {
+      cubre[k] = primos.filter(function (p) { return (k & p.fijas) === p.valor; });
+    });
+    var mejor = { grupos: Infinity, literales: Infinity }, sols = [], vistas = {};
+    function buscar(elegidos, cubiertas, lits) {
+      var pendientes = obj.filter(function (k) { return !cubiertas[k]; });
+      if (!pendientes.length) {
+        var g = elegidos.length;
+        if (g < mejor.grupos || (g === mejor.grupos && lits < mejor.literales)) {
+          mejor = { grupos: g, literales: lits }; sols = []; vistas = {};
+        }
+        if (g === mejor.grupos && lits === mejor.literales) {
+          var cl = elegidos.map(claveCubo).sort().join("|");
+          if (!vistas[cl] && sols.length < limite) { vistas[cl] = 1; sols.push(elegidos.slice()); }
+        }
+        return;
+      }
+      if (elegidos.length + 1 > mejor.grupos) return;
+      var k = pendientes[0];
+      pendientes.forEach(function (q) { if (cubre[q].length < cubre[k].length) k = q; });
+      cubre[k].forEach(function (p) {
+        var nuevas = Object.assign({}, cubiertas);
+        celdasCubo(n, p).forEach(function (c) { nuevas[c] = 1; });
+        elegidos.push(p); buscar(elegidos, nuevas, lits + literalesCubo(n, p)); elegidos.pop();
+      });
+    }
+    buscar([], {}, 0);
+    sols.forEach(function (s) { s.sort(function (a, b) { return literalesCubo(n, a) - literalesCubo(n, b) || b.valor - a.valor; }); });
+    return { grupos: mejor.grupos, literales: mejor.literales, soluciones: sols };
+  }
+
+  /* Revisa la agrupación que propone el alumnado. grupos: [[índices], …].
+   * Devuelve, por grupo, si es válido y por qué no, y para el conjunto: casillas sin
+   * cubrir, grupos que sobran, la expresión que sale y si es correcta y mínima. */
+  function analizarAgrupacion(variables, valores, grupos, modo) {
+    var n = variables.length;
+    comprobarNK(n); comprobarModo(modo);
+    if (valores.length !== (1 << n)) throw new Error("Se esperaban " + (1 << n) + " valores");
+    valores = valores.map(valorK);
+    var buscado = modo === "SP" ? 1 : 0, contrario = 1 - buscado;
+    var nombre = modo === "SP" ? "unos" : "ceros";
+    var primos = implicantesPrimos(n, valores, modo);
+    var res = grupos.map(function (celdas) {
+      var r = { celdas: celdas.slice(), valido: false, avisos: [] };
+      if (!celdas.length) { r.error = "El grupo está vacío."; return r; }
+      var malas = celdas.filter(function (k) { return valores[k] === contrario; });
+      if (malas.length) {
+        r.error = "Hay " + (malas.length === 1 ? "una casilla" : malas.length + " casillas") + " con " + contrario +
+          ": en un grupo de " + nombre + " solo puede haber " + buscado + " o X.";
+        r.casillasMal = malas; return r;
+      }
+      var t = celdas.length;
+      if (t & (t - 1)) {
+        r.error = "Un grupo tiene 1, 2, 4, 8 o 16 casillas; este tiene " + t + ".";
+        return r;
+      }
+      var cubo = grupoComoCubo(n, celdas);
+      if (!cubo) {
+        r.error = "Estas casillas no forman un rectángulo de casillas vecinas. Recuerda que los bordes opuestos del mapa también son vecinos (el mapa «se enrolla»).";
+        return r;
+      }
+      r.valido = true; r.cubo = cubo;
+      r.termino = terminoCubo(variables, cubo, modo);
+      r.literales = literalesCubo(n, cubo);
+      if (!celdas.some(function (k) { return valores[k] === buscado; }))
+        r.avisos.push("Este grupo solo tiene X: no hace falta, porque no cubre ningún " + buscado + ".");
+      var mayor = primos.filter(function (p) { return contiene(p, cubo) && claveCubo(p) !== claveCubo(cubo); })
+        .sort(function (a, b) { return literalesCubo(n, a) - literalesCubo(n, b); })[0];
+      if (mayor) {
+        r.primo = false;
+        r.ampliable = celdasCubo(n, mayor);
+        r.avisos.push("Este grupo se puede agrandar hasta " + r.ampliable.length + " casillas: cuanto más grande, más corta la expresión.");
+      } else r.primo = true;
+      return r;
+    });
+    var validos = res.filter(function (r) { return r.valido; });
+    var cuenta = {};
+    validos.forEach(function (r) { r.celdas.forEach(function (k) { cuenta[k] = (cuenta[k] || 0) + 1; }); });
+    var objetivo = objetivoK(valores, modo).objetivo;
+    var sinCubrir = objetivo.filter(function (k) { return !cuenta[k]; });
+    var sobran = [];   // se marca en orden: si dos grupos se solapan del todo, sobra solo uno
+    res.forEach(function (r, i) {
+      if (!r.valido) return;
+      var otras = {};
+      res.forEach(function (q, j) {
+        if (j !== i && q.valido && sobran.indexOf(j) < 0) q.celdas.forEach(function (k) { otras[k] = 1; });
+      });
+      var propias = r.celdas.filter(function (k) { return valores[k] === buscado && !otras[k]; });
+      if (!propias.length) {
+        sobran.push(i);
+        if (!r.avisos.length || r.avisos[0].indexOf("solo tiene X") < 0)
+          r.avisos.push("Este grupo sobra: todos sus " + nombre + " ya están en otros grupos.");
+      }
+    });
+    var expr = expresionCubos(variables, validos.map(function (r) { return r.cubo; }), modo);
+    var correcta = res.length === validos.length && !sinCubrir.length;
+    if (correcta) {   // comprobación independiente: la expresión coincide en todas las filas que no son X
+      combinaciones(n).forEach(function (fila, k) {
+        if (valores[k] !== "X" && evaluar(expr, asignacion(variables, fila)) !== valores[k]) correcta = false;
+      });
+    }
+    var optimo = coberturaMinima(n, valores, modo, 1);
+    var lits = validos.reduce(function (s, r) { return s + r.literales; }, 0);
+    var minima = correcta && validos.length === optimo.grupos && lits === optimo.literales;
+    return {
+      grupos: res, sinCubrir: sinCubrir, sobran: sobran, expresion: expr,
+      correcta: correcta, minima: minima, literales: lits,
+      optimo: { grupos: optimo.grupos, literales: optimo.literales }
+    };
+  }
+
+  // ------------------------------------------------------------------ numeración
+  function aBinario(n, bits) {
+    if (!Number.isInteger(n) || n < 0) throw new Error("Solo números naturales: " + n);
+    var s = n.toString(2);
+    if (bits) { if (s.length > bits) throw new Error(n + " no cabe en " + bits + " bits"); s = ("0".repeat(bits) + s).slice(-bits); }
+    return s;
+  }
+  function deBinario(s) {
+    s = String(s).replace(/\s/g, "");
+    if (!/^[01]+$/.test(s)) throw new Error("Un número binario solo lleva ceros y unos: " + s);
+    return parseInt(s, 2);
+  }
+  /* Valor posicional: «1011» → [{bit:1, peso:8}, {bit:0, peso:4}, …] y su suma. */
+  function pasosBinarioADecimal(s) {
+    s = String(s).replace(/\s/g, ""); deBinario(s);
+    var n = s.length;
+    var pasos = s.split("").map(function (b, i) { return { bit: +b, peso: Math.pow(2, n - 1 - i), exponente: n - 1 - i }; });
+    return { pasos: pasos, total: pasos.reduce(function (t, p) { return t + p.bit * p.peso; }, 0) };
+  }
+  /* Divisiones sucesivas entre 2: [{dividendo, cociente, resto}…]; el binario se lee de abajo arriba. */
+  function pasosDecimalABinario(n) {
+    if (!Number.isInteger(n) || n < 0) throw new Error("Solo números naturales: " + n);
+    var pasos = [];
+    if (n === 0) return { pasos: [{ dividendo: 0, cociente: 0, resto: 0 }], binario: "0" };
+    while (n > 0) { pasos.push({ dividendo: n, cociente: Math.floor(n / 2), resto: n % 2 }); n = Math.floor(n / 2); }
+    return { pasos: pasos, binario: pasos.map(function (p) { return p.resto; }).reverse().join("") };
+  }
+  /* Ampliación (4º TEC): hexadecimal. */
+  function aHex(n) { if (!Number.isInteger(n) || n < 0) throw new Error("Solo números naturales: " + n); return n.toString(16).toUpperCase(); }
+  function deHex(s) { s = String(s).trim().toUpperCase(); if (!/^[0-9A-F]+$/.test(s)) throw new Error("Cifra hexadecimal no válida: " + s); return parseInt(s, 16); }
+  function binarioAHexPorGrupos(s) {
+    s = String(s).replace(/\s/g, ""); deBinario(s);
+    while (s.length % 4) s = "0" + s;
+    var g = s.match(/.{4}/g);
+    return { grupos: g, cifras: g.map(function (x) { return aHex(parseInt(x, 2)); }) };
+  }
+
+  return {
+    VERSION: "1.3.0",
+    PUERTAS: PUERTAS, ORDEN_PUERTAS: ORDEN_PUERTAS,
+    bit: bit, evaluarPuerta: evaluarPuerta, explicarPuerta: explicarPuerta,
+    combinaciones: combinaciones, tablaVerdad: tablaVerdad, comprobarTabla: comprobarTabla,
+    analizar: analizar, evaluar: evaluar, variables: variables, tablaExpresion: tablaExpresion,
+    aHTML: aHTML, aLatex: aLatex, aEntrada: aEntrada, aLectura: aLectura,
+    compararFunciones: compararFunciones,
+    validarCircuito: validarCircuito, evaluarCircuito: evaluarCircuito,
+    tablaCircuito: tablaCircuito, circuitoAExpresion: circuitoAExpresion,
+    diagnosticar: diagnosticar, disponer: disponer,
+    codificarMontaje: codificarMontaje, decodificarMontaje: decodificarMontaje,
+    aBinario: aBinario, deBinario: deBinario, pasosBinarioADecimal: pasosBinarioADecimal,
+    pasosDecimalABinario: pasosDecimalABinario, aHex: aHex, deHex: deHex,
+    binarioAHexPorGrupos: binarioAHexPorGrupos,
+    mapaKarnaugh: mapaKarnaugh, grupoComoCubo: grupoComoCubo, celdasCubo: celdasCubo,
+    terminoCubo: terminoCubo, expresionCubos: expresionCubos, implicantesPrimos: implicantesPrimos,
+    coberturaMinima: coberturaMinima, analizarAgrupacion: analizarAgrupacion,
+    _lista: lista
+  };
+});
+
+</script>
+<script>
+(function () {
+  "use strict";
+  var L = window.LogicaDigital, $ = function (id) { return document.getElementById(id); };
+  var COLORES = ["#b34700", "#1f6e43", "#0b62d6", "#8e2c7e", "#9b2c2c", "#5d5a00", "#00796b", "#22425c"];
+  function leerConfig() {
+    var fuentes = [window.name || "", (location.hash || "").slice(1), (location.search || "").slice(1)], cfg = {};
+    for (var f = fuentes.length - 1; f >= 0; f--) fuentes[f].split(/[;&]/).forEach(function (par) {
+      var i = par.indexOf("="); if (i > 0) cfg[decodeURIComponent(par.slice(0, i)).trim()] = decodeURIComponent(par.slice(i + 1)).trim(); });
+    return cfg;
+  }
+  var CFG = leerConfig();
+  function aviso(t, s) { var a = $("aviso"); a.className = "aviso" + (t ? " " + t : ""); a.innerHTML = s; }
+  function lista(xs) { return xs.length <= 1 ? xs.join("") : xs.slice(0, -1).join(", ") + " y " + xs[xs.length - 1]; }
+  function nVars(n) { return n + (n === 1 ? " variable" : " variables"); }
+  function nGrupos(n) { return n + (n === 1 ? " grupo" : " grupos"); }
+  function filas(nums) { return nums.length === 1 ? "la fila " + nums[0] : "las filas " + lista(nums.map(String)); }
+
+  // ------------------------------------------------------------------ estado
+  var E = {
+    n: CFG.vars === "3" ? 3 : 4,
+    modo: CFG.modo === "ceros" ? "PS" : "SP",
+    disp: CFG.disposicion === "vertical" ? "vertical" : "horizontal",
+    pasar: CFG.pasar === "si",
+    paso: 1, valores: [], mapaAlumno: [], grupos: [], sel: [], comprobaciones: 0, desbloqueada: false,
+    minima: null, verMinima: -1, marcas: {}, marcasMapa: null
+  };
+  if (CFG.elegir !== "si" && CFG.vars) $("zona-vars").classList.add("oculto");
+  function vars() { return ["A", "B", "C", "D"].slice(0, E.n); }
+  function numeros(txt) {
+    return (txt || "").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x !== ""; })
+      .map(Number).filter(function (k) { return Number.isInteger(k) && k >= 0 && k < (1 << E.n); });
+  }
+  function reiniciarValores(desdeConfig) {
+    E.valores = new Array(1 << E.n).fill(0);
+    if (desdeConfig) {
+      numeros(CFG.unos).forEach(function (k) { E.valores[k] = 1; });
+      numeros(CFG.x).forEach(function (k) { E.valores[k] = "X"; });
+    }
+    E.mapaAlumno = new Array(1 << E.n).fill(null);
+    E.grupos = []; E.sel = []; E.comprobaciones = 0; E.ultimaComprobada = null; E.desbloqueada = false; E.minima = null; E.verMinima = -1; E.marcas = {}; E.marcasMapa = null;
+  }
+  var buscado = function () { return E.modo === "SP" ? 1 : 0; };
+  var nombreBuscado = function () { return E.modo === "SP" ? "unos" : "ceros"; };
+  function siguiente(v, conVacio) {
+    if (conVacio) return v === null ? 0 : v === 0 ? 1 : v === 1 ? "X" : null;
+    return v === 0 ? 1 : v === 1 ? "X" : 0;
+  }
+  function textoValor(v) { return v === null ? "·" : String(v); }
+  function lecturaValor(v) { return v === null ? "sin rellenar" : v === "X" ? "X, indiferente" : "vale " + v; }
+  function combinacionTexto(k) {
+    var vs = vars();
+    return vs.map(function (v, i) { return v + " = " + ((k >> (E.n - 1 - i)) & 1); }).join(", ");
+  }
+
+  // ------------------------------------------------------------------ tabla de verdad
+  function pintarTabla(destino, editable) {
+    var vs = vars();
+    var h = '<table class="tv"><thead><tr><th scope="col"><span class="visualmente-oculto">Fila</span>nº</th>' +
+      vs.map(function (v) { return '<th scope="col">' + v + "</th>"; }).join("") + '<th scope="col">S</th></tr></thead><tbody>';
+    L.combinaciones(E.n).forEach(function (fila, k) {
+      var v = E.valores[k];
+      h += '<tr data-fila="' + k + '"><td class="num">' + k + "</td>" + fila.map(function (b) { return "<td>" + b + "</td>"; }).join("");
+      if (editable) h += '<td class="s"><button type="button" data-t="' + k + '" aria-label="S en la fila ' + k + " (" + combinacionTexto(k) + "): " +
+        lecturaValor(v) + '. Pulsa para cambiar.">' + textoValor(v) + "</button></td>";
+      else h += "<td><strong>" + textoValor(v) + "</strong></td>";
+      h += "</tr>";
+    });
+    $(destino).innerHTML = h + "</tbody></table>";
+  }
+
+  // ------------------------------------------------------------------ mapa
+  function pintarMapa(destino) {
+    var m = L.mapaKarnaugh(vars(), E.disp), en2 = destino === "mapa2";
+    var nf = m.variablesFila.join(""), nc = m.variablesColumna.join("");
+    var h = '<table class="km" role="grid" aria-label="Mapa de Karnaugh: filas ' + nf + ", columnas " + nc + '"><thead><tr><th class="esquina" scope="col">' +
+      '<span class="ec">' + nc + '</span><span class="ef">' + nf + "</span></th>" +
+      m.etiquetasColumna.map(function (e) { return '<th scope="col" aria-label="' + nc + " = " + e + '">' + e + "</th>"; }).join("") + "</tr></thead><tbody>";
+    m.indices.forEach(function (fila, r) {
+      h += '<tr><th scope="row" aria-label="' + nf + " = " + m.etiquetasFila[r] + '">' + m.etiquetasFila[r] + "</th>";
+      fila.forEach(function (k, c) {
+        var v = (E.pasar && !en2) ? E.mapaAlumno[k] : E.valores[k];
+        var cls = [v === 1 ? "uno" : v === "X" ? "x" : v === null ? "vacia" : "cero"];
+        if (en2 && E.sel.indexOf(k) >= 0) cls.push("sel");
+        if (en2 && E.marcas.falta && E.marcas.falta.indexOf(k) >= 0) cls.push("falta");
+        if (!en2 && E.marcasMapa) cls.push(E.marcasMapa[k] ? "bien" : "malc");
+        var enGrupos = [];
+        if (en2) E.grupos.forEach(function (g, i) { if (g.indexOf(k) >= 0) enGrupos.push(i + 1); });
+        var lect = "Casilla de la fila " + k + " (" + combinacionTexto(k) + "): " + lecturaValor(v) + "." +
+          (en2 ? (E.sel.indexOf(k) >= 0 ? " Marcada para el grupo." : "") + (enGrupos.length ? " Está en el grupo " + lista(enGrupos.map(String)) + "." : "") +
+            " Pulsa para " + (E.sel.indexOf(k) >= 0 ? "desmarcarla." : "marcarla.") : " Pulsa para cambiar el valor.");
+        h += '<td class="' + cls.join(" ") + '" data-k="' + k + '"><button type="button" data-m="' + k + '" data-r="' + r + '" data-c="' + c +
+          '" aria-label="' + lect + '">' + textoValor(v) + '<span class="n" aria-hidden="true">' + k + "</span></button></td>";
+      });
+      h += "</tr>";
+    });
+    h += "</tbody></table>";
+    if (en2) h += '<svg class="trazos" id="trazos" aria-hidden="true"></svg>';
+    $(destino).innerHTML = h;
+    if (en2) requestAnimationFrame(dibujarGrupos);
+  }
+
+  // Dibuja cada grupo como uno o varios rectángulos; si el grupo da la vuelta por un borde, el trozo
+  // sale abierto por ese borde (así se ve que los bordes opuestos son vecinos).
+  function tramos(lst, total) {
+    var s = lst.slice().sort(function (a, b) { return a - b; }), t = [], ini = s[0], prev = s[0];
+    for (var i = 1; i < s.length; i++) { if (s[i] === prev + 1) { prev = s[i]; continue; } t.push([ini, prev]); ini = prev = s[i]; }
+    t.push([ini, prev]);
+    var vuelta = t.length === 2 && t[0][0] === 0 && t[1][1] === total - 1;
+    return t.map(function (x) { return { a: x[0], b: x[1], abreAntes: vuelta && x[0] === 0, abreDespues: vuelta && x[1] === total - 1 }; });
+  }
+  function dibujarGrupos() {
+    var svg = $("trazos"), env = $("mapa2"); if (!svg || !env) return;
+    var tabla = env.querySelector("table.km"); if (!tabla) return;
+    var base = env.getBoundingClientRect();
+    if (base.width < 40) return;
+    svg.setAttribute("width", Math.ceil(tabla.getBoundingClientRect().width)); svg.setAttribute("height", Math.ceil(tabla.getBoundingClientRect().height));
+    var celdas = {}, R = 0, C = 0, x0 = Infinity, y0 = Infinity, x1 = 0, y1 = 0;
+    env.querySelectorAll("td[data-k]").forEach(function (td) {
+      var b = td.querySelector("button"), q = td.getBoundingClientRect();
+      var r = +b.getAttribute("data-r"), c = +b.getAttribute("data-c");
+      celdas[td.getAttribute("data-k")] = { r: r, c: c, x: q.left - base.left, y: q.top - base.top, w: q.width, h: q.height };
+      R = Math.max(R, r + 1); C = Math.max(C, c + 1);
+      x0 = Math.min(x0, q.left - base.left); y0 = Math.min(y0, q.top - base.top);
+      x1 = Math.max(x1, q.right - base.left); y1 = Math.max(y1, q.bottom - base.top);
+    });
+    var porRC = {}; Object.keys(celdas).forEach(function (k) { porRC[celdas[k].r + "," + celdas[k].c] = celdas[k]; });
+    var h = '<defs><clipPath id="recorte"><rect x="' + x0 + '" y="' + y0 + '" width="' + (x1 - x0) + '" height="' + (y1 - y0) + '"/></clipPath></defs><g clip-path="url(#recorte)">';
+    var etiquetas = "";
+    function dibuja(grupo, color, i, discontinua, rotulo) {
+      var rs = {}, cs = {};
+      grupo.forEach(function (k) { rs[celdas[k].r] = 1; cs[celdas[k].c] = 1; });
+      var tr = tramos(Object.keys(rs).map(Number), R), tc = tramos(Object.keys(cs).map(Number), C);
+      var m = 4 + (i % 4) * 3, primero = true;
+      tr.forEach(function (fr) {
+        tc.forEach(function (fc) {
+          var a = porRC[fr.a + "," + fc.a], b = porRC[fr.b + "," + fc.b];
+          var xa = fc.abreAntes ? x0 - 14 : a.x + m, xb = fc.abreDespues ? x1 + 14 : b.x + b.w - m;
+          var ya = fr.abreAntes ? y0 - 14 : a.y + m, yb = fr.abreDespues ? y1 + 14 : b.y + b.h - m;
+          h += '<rect x="' + xa + '" y="' + ya + '" width="' + (xb - xa) + '" height="' + (yb - ya) + '" rx="12" fill="' + color + '" fill-opacity="0.08" stroke="' + color +
+            '" stroke-width="3"' + (discontinua ? ' stroke-dasharray="7 5"' : "") + "/>";
+          if (primero) {
+            var ex = Math.max(xa, x0) + 2, ey = Math.max(ya, y0) + 2, an = rotulo.length > 1 ? 22 : 15;
+            etiquetas += '<rect x="' + ex + '" y="' + ey + '" width="' + an + '" height="15" rx="4" fill="#fff" stroke="' + color + '" stroke-width="2"/>' +
+              '<text x="' + (ex + an / 2) + '" y="' + (ey + 11.5) + '" text-anchor="middle" font-size="11" font-weight="700" fill="' + color + '" font-family="Verdana, DejaVu Sans, sans-serif">' + rotulo + "</text>";
+            primero = false;
+          }
+        });
+      });
+    }
+    if (E.verMinima >= 0 && E.minima) {
+      E.minima.soluciones[E.verMinima].forEach(function (cubo, i) { dibuja(L.celdasCubo(E.n, cubo), COLORES[i % COLORES.length], i, true, "M" + (i + 1)); });
+    } else {
+      E.grupos.forEach(function (g, i) { dibuja(g, COLORES[i % COLORES.length], i, false, String(i + 1)); });
+    }
+    svg.innerHTML = h + "</g>" + etiquetas;
+  }
+
+  // ------------------------------------------------------------------ correspondencia tabla ↔ mapa
+  function emparejar(k) {
+    document.querySelectorAll(".pareja").forEach(function (e) { e.classList.remove("pareja"); });
+    if (k === null) return;
+    document.querySelectorAll('tr[data-fila="' + k + '"], td[data-k="' + k + '"]').forEach(function (e) { e.classList.add("pareja"); });
+  }
+  ["paso1", "paso2"].forEach(function (id) {
+    var z = $(id);
+    function k(ev) { var e = ev.target.closest("[data-t],[data-m],tr[data-fila]"); if (!e) return null;
+      return e.getAttribute("data-t") || e.getAttribute("data-m") || e.getAttribute("data-fila"); }
+    z.addEventListener("focusin", function (ev) { var x = k(ev); if (x !== null) emparejar(x); });
+    z.addEventListener("mouseover", function (ev) { var x = k(ev); if (x !== null) emparejar(x); });
+    z.addEventListener("mouseleave", function () { emparejar(null); });
+  });
+
+  // ------------------------------------------------------------------ análisis y lista de grupos
+  function analizar() { return L.analizarAgrupacion(vars(), E.valores, E.grupos, E.modo); }
+  function pintarGrupos(res) {
+    res = res || analizar();
+    var h = "";
+    res.grupos.forEach(function (g, i) {
+      var color = COLORES[i % COLORES.length];
+      h += '<li><span class="muestra" style="border-color:' + color + ";color:" + color + '" aria-hidden="true">' + (i + 1) + "</span>" +
+        "<span><strong>Grupo " + (i + 1) + "</strong> · " + g.celdas.length + (g.celdas.length === 1 ? " casilla" : " casillas") +
+        (g.valido ? ' · <span class="expr" aria-hidden="true">' + L.aHTML(g.termino) + '</span><span class="visualmente-oculto">término: ' + L.aLectura(g.termino) + "</span>" : "") +
+        '</span><button type="button" data-quitar="' + i + '" aria-label="Quitar el grupo ' + (i + 1) + '">Quitar</button>';
+      if (!g.valido) h += '<p class="avisos err">' + g.error + "</p>";
+      else if (g.avisos.length) h += '<p class="avisos">' + g.avisos.join(" ") + "</p>";
+      h += "</li>";
+    });
+    $("lista").innerHTML = h;
+    $("sin-grupos").classList.toggle("oculto", res.grupos.length > 0);
+    var validos = res.grupos.filter(function (g) { return g.valido; });
+    if (validos.length) {
+      $("expresion").innerHTML = "S = " + L.aHTML(res.expresion);
+      $("expresion-lectura").textContent = "Con tus grupos sale S igual a " + L.aLectura(res.expresion);
+    } else { $("expresion").innerHTML = ""; $("expresion-lectura").textContent = ""; }
+    return res;
+  }
+
+  // ------------------------------------------------------------------ pintar según el paso
+  function textosAyuda() {
+    var b = buscado();
+    $("ayuda1").innerHTML = E.pasar
+      ? "La tabla ya está hecha. Pasa cada valor de S a su casilla del mapa: pulsa la casilla para elegir 0, 1 o X. Cuando la toques, se resalta su fila en la tabla. Después pulsa «Comprobar el mapa»."
+      : "Escribe la función en la tabla: pulsa cada casilla de la columna S para cambiarla (0 → 1 → X). El mapa se rellena a la vez. " +
+        "<strong>X</strong> significa que esa fila no puede darse o que da igual lo que valga: podrás meterla en un grupo si te ayuda a hacerlo más grande, pero no hace falta cubrirla.";
+    $("ayuda2").innerHTML = "Pulsa las casillas que quieres juntar (quedan marcadas con ✓) y después «Formar el grupo». Agrupa los <strong>" + nombreBuscado() +
+      "</strong>: grupos de 1, 2, 4, 8 o 16 casillas, en forma de rectángulo, lo más grandes posible y los menos posibles. Una casilla puede estar en varios grupos. Los bordes opuestos del mapa son vecinos." +
+      (b === 0 ? " En el producto de sumas, cada grupo da una suma: la variable que vale 0 va sin negar y la que vale 1, negada." :
+        " Cada grupo da un producto: la variable que vale 1 va sin negar, la que vale 0, negada, y la que cambia dentro del grupo no se pone.");
+  }
+  function pintar() {
+    document.querySelectorAll("[data-vars]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-vars") === E.n)); });
+    document.querySelectorAll("[data-modo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-modo") === E.modo)); });
+    document.querySelectorAll("[data-paso]").forEach(function (b) { b.setAttribute("aria-pressed", String(+b.getAttribute("data-paso") === E.paso)); });
+    $("paso1").classList.toggle("oculto", E.paso !== 1); $("paso2").classList.toggle("oculto", E.paso !== 2);
+    $("zona-pasar").classList.toggle("oculto", !E.pasar);
+    textosAyuda();
+    if (E.paso === 1) { pintarTabla("tabla1", !E.pasar); pintarMapa("mapa1"); }
+    else {
+      pintarMapa("mapa2"); pintarTabla("tabla2", false); pintarGrupos();
+      $("ver-minima").disabled = !E.desbloqueada;
+      $("nota-minima").classList.toggle("oculto", E.desbloqueada);
+      pintarMinima();
+    }
+  }
+  function pintarMinima() {
+    var ver = E.verMinima >= 0 && E.minima;
+    $("zona-minima").classList.toggle("oculto", !ver);
+    if (!ver) return;
+    var s = E.minima.soluciones[E.verMinima], ex = L.expresionCubos(vars(), s, E.modo);
+    $("expr-minima").innerHTML = "Mínima: S = " + L.aHTML(ex);
+    $("lect-minima").textContent = "Agrupación mínima: S igual a " + L.aLectura(ex);
+    var n = E.minima.soluciones.length;
+    $("nota-otras").textContent = "En el mapa, con trazo discontinuo (M1, M2…): " + nGrupos(E.minima.grupos) + " y " + nVars(E.minima.literales) + " en total." + (n > 1 ? " Hay " + n + " agrupaciones igual de sencillas; esta es la " + (E.verMinima + 1) + ".ª. Cualquiera de ellas vale." : "");
+    $("otra-minima").classList.toggle("oculto", n < 2);
+  }
+
+  // ------------------------------------------------------------------ eventos
+  document.querySelectorAll("[data-vars]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var n = +b.getAttribute("data-vars"); if (n === E.n) return;
+      E.n = n; reiniciarValores(false); E.paso = 1; pintar(); aviso("", "Mapa de " + n + " variables vacío. Escribe la función en la tabla.");
+    });
+  });
+  document.querySelectorAll("[data-modo]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var m = b.getAttribute("data-modo"); if (m === E.modo) return;
+      var habia = E.grupos.length;
+      E.modo = m; E.grupos = []; E.sel = []; E.comprobaciones = 0; E.ultimaComprobada = null; E.desbloqueada = false; E.minima = null; E.verMinima = -1; E.marcas = {};
+      pintar();
+      aviso("", (m === "SP" ? "Ahora se agrupan los unos y sale una suma de productos." : "Ahora se agrupan los ceros y sale un producto de sumas.") +
+        (habia ? " Tus grupos anteriores se han borrado porque eran de " + (m === "SP" ? "ceros." : "unos.") : ""));
+    });
+  });
+  document.querySelectorAll("[data-paso]").forEach(function (b) {
+    b.addEventListener("click", function () {
+      var p = +b.getAttribute("data-paso"); if (p === E.paso) return;
+      if (p === 2 && E.pasar && !E.mapaOk) { aviso("mal", "Antes de agrupar, pasa todos los valores de la tabla al mapa y compruébalo."); return; }
+      E.paso = p; E.marcasMapa = null; pintar();
+      if (p === 2) {
+        var hay = E.valores.filter(function (v) { return v === buscado(); }).length;
+        aviso("", hay ? "Hay " + hay + " " + (hay === 1 ? (buscado() ? "uno" : "cero") : nombreBuscado()) + " que cubrir. Empieza por los grupos más grandes que veas."
+          : "No hay ningún " + buscado() + " que agrupar: la expresión es directamente S = " + (buscado() ? "0" : "1") + ".");
+      } else aviso("", "");
+    });
+  });
+  $("tabla1").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-t]"); if (!b) return;
+    var k = +b.getAttribute("data-t");
+    E.valores[k] = siguiente(E.valores[k], false); E.minima = null; E.verMinima = -1; E.desbloqueada = false; E.comprobaciones = 0; E.ultimaComprobada = null; E.marcas = {};
+    pintarTabla("tabla1", true); pintarMapa("mapa1"); emparejar(k);
+    var n = document.querySelector('[data-t="' + k + '"]'); if (n) n.focus();
+    aviso("", "Fila " + k + " (" + combinacionTexto(k) + "): S " + lecturaValor(E.valores[k]) + ". Mira dónde cae en el mapa.");
+  });
+  $("mapa1").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-m]"); if (!b) return;
+    var k = +b.getAttribute("data-m");
+    if (E.pasar) E.mapaAlumno[k] = siguiente(E.mapaAlumno[k], true);
+    else { E.valores[k] = siguiente(E.valores[k], false); E.minima = null; E.verMinima = -1; E.desbloqueada = false; E.comprobaciones = 0; E.ultimaComprobada = null; E.marcas = {}; pintarTabla("tabla1", true); }
+    E.marcasMapa = null; pintarMapa("mapa1"); emparejar(k);
+    var n = document.querySelector('[data-m="' + k + '"]'); if (n) n.focus();
+  });
+  $("comprobar-mapa").addEventListener("click", function () {
+    var vacias = E.mapaAlumno.filter(function (v) { return v === null; }).length;
+    if (vacias) { aviso("mal", vacias === 1 ? "Te falta 1 casilla por rellenar." : "Te faltan " + vacias + " casillas por rellenar."); return; }
+    E.intentosMapa = (E.intentosMapa || 0) + 1;
+    var marcas = {}, malas = [];
+    E.valores.forEach(function (v, k) { marcas[k] = E.mapaAlumno[k] === v; if (!marcas[k]) malas.push(k); });
+    if (!malas.length) { E.mapaOk = true; E.marcasMapa = marcas; pintarMapa("mapa1"); aviso("ok", "¡Mapa correcto! Cada valor está en su casilla. Ya puedes pasar al paso 2."); return; }
+    if (E.intentosMapa === 1) { aviso("mal", "Hay " + malas.length + (malas.length === 1 ? " casilla mal colocada." : " casillas mal colocadas.") + " Fíjate en el número pequeño de cada casilla: es su fila de la tabla."); return; }
+    E.marcasMapa = marcas; pintarMapa("mapa1");
+    aviso("mal", "Las casillas en rojo no coinciden con su fila de la tabla. Recuerda que, en las etiquetas, el 11 va antes que el 10.");
+  });
+  $("mapa2").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-m]"); if (!b) return;
+    var k = +b.getAttribute("data-m"), i = E.sel.indexOf(k);
+    if (i >= 0) E.sel.splice(i, 1); else E.sel.push(k);
+    if (E.verMinima >= 0) { E.verMinima = -1; pintarMinima(); }
+    pintarMapa("mapa2"); emparejar(k);
+    var n = document.querySelector('[data-m="' + k + '"]'); if (n) n.focus();
+  });
+  // flechas para moverse por el mapa (los bordes dan la vuelta, como el propio mapa)
+  ["mapa1", "mapa2"].forEach(function (id) {
+    $(id).addEventListener("keydown", function (ev) {
+      var b = ev.target.closest("[data-m]"); if (!b) return;
+      var d = { ArrowUp: [-1, 0], ArrowDown: [1, 0], ArrowLeft: [0, -1], ArrowRight: [0, 1] }[ev.key]; if (!d) return;
+      var m = L.mapaKarnaugh(vars(), E.disp), R = m.indices.length, C = m.indices[0].length;
+      var r = (+b.getAttribute("data-r") + d[0] + R) % R, c = (+b.getAttribute("data-c") + d[1] + C) % C;
+      var n = $(id).querySelector('[data-r="' + r + '"][data-c="' + c + '"]'); if (n) { n.focus(); ev.preventDefault(); }
+    });
+  });
+  $("formar").addEventListener("click", function () {
+    if (!E.sel.length) { aviso("mal", "Primero marca en el mapa las casillas del grupo."); return; }
+    var prueba = L.analizarAgrupacion(vars(), E.valores, [E.sel], E.modo).grupos[0];
+    if (!prueba.valido) {
+      var extra = prueba.casillasMal ? " (" + filas(prueba.casillasMal) + ")" : "";
+      var motivo = prueba.error.replace(/\.$/, ""); motivo = motivo.charAt(0).toLowerCase() + motivo.slice(1);
+      aviso("mal", "Ese grupo no vale: " + motivo + extra + ". Corrige las casillas marcadas y vuelve a intentarlo.");
+      return;
+    }
+    var clave = E.sel.slice().sort(function (a, b) { return a - b; }).join(",");
+    if (E.grupos.some(function (g) { return g.slice().sort(function (a, b) { return a - b; }).join(",") === clave; })) { aviso("mal", "Ya tienes ese mismo grupo."); return; }
+    E.grupos.push(E.sel.slice().sort(function (a, b) { return a - b; })); E.sel = []; E.marcas = {};
+    pintarMapa("mapa2"); var res = pintarGrupos();
+    var g = res.grupos[res.grupos.length - 1];
+    aviso("", "Grupo " + res.grupos.length + " formado: " + g.celdas.length + (g.celdas.length === 1 ? " casilla, que da" : " casillas, que dan") +
+      ' <span class="expr">' + L.aHTML(g.termino) + "</span>." + (g.avisos.length ? " " + g.avisos.join(" ") : ""));
+  });
+  $("desmarcar").addEventListener("click", function () { E.sel = []; pintarMapa("mapa2"); aviso("", "Casillas desmarcadas."); });
+  $("lista").addEventListener("click", function (ev) {
+    var b = ev.target.closest("[data-quitar]"); if (!b) return;
+    var i = +b.getAttribute("data-quitar"); E.grupos.splice(i, 1); E.marcas = {};
+    pintarMapa("mapa2"); pintarGrupos(); aviso("", "Grupo " + (i + 1) + " quitado. Los demás se han renumerado.");
+  });
+  $("borrar-grupos").addEventListener("click", function () { E.grupos = []; E.sel = []; E.marcas = {}; pintarMapa("mapa2"); pintarGrupos(); aviso("", "Grupos borrados."); });
+  $("comprobar").addEventListener("click", function () {
+    if (!E.grupos.length) {
+      if (E.valores.some(function (v) { return v === buscado(); })) { aviso("mal", "Todavía no has formado ningún grupo."); return; }
+    }
+    var res = analizar(), clave = E.grupos.map(function (g) { return g.join(","); }).sort().join("|");
+    if (clave !== E.ultimaComprobada) { E.comprobaciones++; E.ultimaComprobada = clave; }
+    E.marcas = { falta: res.sinCubrir };
+    pintarMapa("mapa2"); pintarGrupos(res);
+    var b = buscado(), partes = [];
+    var malos = res.grupos.map(function (g, i) { return g.valido ? 0 : i + 1; }).filter(Boolean);
+    if (malos.length) partes.push((malos.length === 1 ? "El grupo " + malos[0] + " no vale" : "Los grupos " + lista(malos.map(String)) + " no valen") + ": mira el motivo en la lista.");
+    if (res.sinCubrir.length) partes.push("Te " + (res.sinCubrir.length === 1 ? "falta 1 " + (b ? "uno" : "cero") : "faltan " + res.sinCubrir.length + " " + nombreBuscado()) +
+      " por meter en algún grupo (" + filas(res.sinCubrir) + ", marcadas con «!»).");
+    if (res.correcta) {
+      if (res.minima) aviso("ok", "¡Correcto y mínimo! La expresión coincide con la tabla en todas las filas y no se puede simplificar más: " +
+        nGrupos(res.optimo.grupos) + " y " + nVars(res.optimo.literales) + " en total.");
+      else {
+        var pista = res.sobran.length ? "El grupo " + (res.sobran[0] + 1) + " sobra." :
+          res.grupos.some(function (g) { return g.valido && !g.primo; }) ? "Algún grupo se puede agrandar (mira los avisos de la lista)." :
+          "Prueba otra forma de agrupar: con grupos más grandes harían falta menos.";
+        aviso("mal", "La expresión es correcta (coincide con la tabla en todas las filas que no son X), pero no es la más sencilla: la mínima tiene " +
+          nGrupos(res.optimo.grupos) + " y " + nVars(res.optimo.literales) + " en total, y la tuya, " +
+          nGrupos(res.grupos.length) + " y " + nVars(res.literales) + ". " + pista);
+      }
+    } else {
+      if (res.sobran.length && !malos.length) partes.push("Además, " + (res.sobran.length === 1 ? "el grupo " + (res.sobran[0] + 1) + " sobra" : "sobran los grupos " + lista(res.sobran.map(function (i) { return String(i + 1); }))) + ".");
+      aviso("mal", partes.join(" ") || "Todavía no está completa.");
+    }
+    var antes = E.desbloqueada;
+    E.desbloqueada = res.correcta || (E.comprobaciones >= 2 && E.grupos.length > 0);
+    $("ver-minima").disabled = !E.desbloqueada; $("nota-minima").classList.toggle("oculto", E.desbloqueada);
+    if (E.desbloqueada && !antes && !res.minima) $("aviso").innerHTML += " Ya puedes ver la agrupación mínima para compararla con la tuya.";
+  });
+  $("ver-minima").addEventListener("click", function () {
+    if (!E.desbloqueada) return;
+    E.minima = L.coberturaMinima(E.n, E.valores, E.modo, 12); E.verMinima = 0;
+    E.sel = []; E.marcas = {}; pintarMapa("mapa2"); pintarMinima();
+    aviso("", "Esta es una agrupación mínima. Compárala con la tuya: ¿tienen el mismo número de grupos? ¿Son igual de grandes?");
+  });
+  $("otra-minima").addEventListener("click", function () {
+    E.verMinima = (E.verMinima + 1) % E.minima.soluciones.length; pintarMapa("mapa2"); pintarMinima();
+  });
+  $("ocultar-minima").addEventListener("click", function () { E.verMinima = -1; pintarMapa("mapa2"); pintarMinima(); aviso("", "Vuelven a verse tus grupos."); });
+  window.addEventListener("resize", function () { if (E.paso === 2) dibujarGrupos(); });
+  $("det-tabla").addEventListener("toggle", function () { if (E.paso === 2) requestAnimationFrame(dibujarGrupos); });
+
+  // ------------------------------------------------------------------ arranque
+  reiniciarValores(true);
+  if (E.pasar) E.mapaOk = false;
+  pintar();
+  aviso("", E.pasar ? "Pasa la tabla al mapa." : (CFG.unos || CFG.x) ? "La tabla ya trae una función. Mira cómo se colocan sus valores en el mapa y pasa al paso 2 para agruparlos." :
+    "Escribe una función en la tabla (por ejemplo, la de un ejercicio) y mira cómo se rellena el mapa.");
+})();
+</script>
+</body>
+</html>
