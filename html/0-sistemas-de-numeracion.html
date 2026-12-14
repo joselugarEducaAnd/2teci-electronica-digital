@@ -135,6 +135,7 @@
 <p class="formula-bloque">\[3457_{10}=3\cdot 10^{3}+4\cdot 10^{2} + 5\cdot 10^{1} + 7\cdot 10^{0}\]</p>
 <p>De forma análoga, para convertir cualquier número binario en decimal, <strong>multiplicaremos cada cifra (bit) por una</strong> <strong>potencia de 2.</strong>&nbsp;El resultado, calculado en decimal, será el número en <strong>base 10</strong>:</p>
 <p class="formula-bloque">\[\begin{matrix} \boldsymbol{10011}_{2} = 1\cdot 2^{4} + 0\cdot 2^{3}+0\cdot 2^{2} + 1\cdot 2^{1}+ 1\cdot 2^{0} = \\=1\cdot 16 + 0\cdot 8+0\cdot 4+1\cdot 2+1\cdot 1=16 + 2 + 1 = \boldsymbol{19}_{10}\end{matrix}\]</p>
+<p>La potencia de 2 por la que se multiplica cada bit es su <strong>peso</strong>. En un número de cuatro bits, el de la izquierda pesa 8 (2<sup>3</sup>) y es el <strong>bit de mayor peso</strong>; el de la derecha pesa 1 (2<sup>0</sup>) y es el de menor peso. En el 10011<sub>2</sub> de arriba, los bits que valen 1 pesan 16, 2 y 1, y por eso suman 19.</p>
 <h2>Conversión DECIMAL&nbsp;→ BINARIO</h2>
 <p>Existen varias formas de codificar un número decimal en binario. Se puede cambiar&nbsp;matemáticamente de base 10 a base 2 todo el número, que sería la <strong>codificación natural</strong>. Sin embargo, en ocasiones, dependiendo de la aplicación concreta, es mejor <strong>codificar el número cifra a cifra</strong>, en vez de hacerlo todo de golpe, en lo que se llama <strong>codificación BCD</strong>.</p>
 <div class="exe-fx exe-accordion">

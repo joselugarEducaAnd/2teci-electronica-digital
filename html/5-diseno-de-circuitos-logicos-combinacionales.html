@@ -902,6 +902,112 @@
 <li>Si se especifica que se utilicen puertas de dos entradas, tendremos que hacer las sumas y productos múltiples en varias etapas, siempre de dos en dos señales.</li>
 <li>Si nos piden que usemos solo puertas NAND o solo puertas NOR, usaremos cualquiera de los dos métodos que ya conocemos para hacerlo.</li>
 </ul>
+<p>Lo vemos con un problema completo, paso a paso:</p>
+<div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p><strong>Enunciado:</strong> una cinta transportadora lleva cajas hasta una mesa de embalaje. Su motor (M) se pone en marcha cuando un sensor detecta una caja al principio de la cinta (C) o cuando el operario mantiene pulsado el botón de avance (P), pero nunca si el sensor del final de la cinta detecta que la mesa está ocupada (F), para que no se caigan las cajas. Diseña el circuito de control.</p>
+<p><strong>1 - Planteamiento.</strong> Hay tres entradas y una salida. Con lógica positiva: C = 1 si hay una caja al principio; P = 1 si el botón está pulsado; F = 1 si la mesa está ocupada; y M = 1 si el motor funciona. Con tres variables, la tabla tiene 2<sup>3</sup> = 8 filas.</p>
+<p><strong>2 - Tabla de verdad.</strong> Se lee el enunciado condición a condición. Si F = 1, el motor no arranca nunca: M = 0 en las filas 1, 3, 5 y 7. Si F = 0, arranca cuando C = 1 o P = 1 (filas 2, 4 y 6); en la fila 0 no hay caja ni botón pulsado y M = 0.</p>
+<table class="tabla-datos">
+<thead>
+<tr>
+<th style="text-align: center;">fila</th>
+<th style="text-align: center;">C</th>
+<th style="text-align: center;">P</th>
+<th style="text-align: center;">F</th>
+<th style="text-align: center;">M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">2</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">3</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">4</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">5</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">6</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">0</td>
+<td style="text-align: center;"><strong>1</strong></td>
+</tr>
+<tr>
+<td style="text-align: center;">7</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;">1</td>
+<td style="text-align: center;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>3 - Función lógica.</strong> Hay tres unos y cinco ceros: mayoría de ceros, así que se usa la primera forma canónica, con un minitérmino por cada uno:</p>
+<p class="formula-bloque">\[\begin{matrix}M=\overline{C}\cdot P\cdot \overline{F}+C\cdot \overline{P}\cdot \overline{F}+\\+C\cdot P\cdot \overline{F}=\sum m(2,4,6)\end{matrix}\]</p>
+<p><strong>4 - Simplificación por Karnaugh.</strong> En el mapa, C va en las filas y P y F en las columnas:</p>
+<table border="1" style="height: 56px; width: 39.097%; min-width: 165px; border-collapse: collapse; margin-left: auto; margin-right: auto;">
+<tbody>
+<tr style="height: 10px;">
+<td style="width: 20.8107%; position: relative; height: 10px; background: linear-gradient(to right top, #ffffff 0%, #ffffff 49.9%, #000000 50%, #000000 51%, #ffffff 51.1%, #ffffff 100%) !important;"><strong>&nbsp; </strong>&nbsp; &nbsp; &nbsp;&nbsp;&nbsp;<strong>PF</strong> <strong>&nbsp; &nbsp; <strong>C</strong></strong></td>
+<td style="height: 10px; text-align: center; background-color: #ebf3ff;">00</td>
+<td style="height: 10px; text-align: center; background-color: #ebf3ff;">01</td>
+<td style="height: 10px; text-align: center; background-color: #ebf3ff;">11</td>
+<td style="height: 10px; text-align: center; background-color: #ebf3ff;">10</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 10px; text-align: center; background-color: #ebf3ff;">0</td>
+<td style="height: 23px; text-align: center;">0</td>
+<td style="height: 23px; text-align: center;">0</td>
+<td style="height: 23px; text-align: center;">0</td>
+<td style="height: 23px; text-align: center;">1</td>
+</tr>
+<tr style="height: 23px;">
+<td style="height: 10px; text-align: center; background-color: #ebf3ff;">1</td>
+<td style="height: 23px; text-align: center;">1</td>
+<td style="height: 23px; text-align: center;">0</td>
+<td style="height: 23px; text-align: center;">0</td>
+<td style="height: 23px; text-align: center;">1</td>
+</tr>
+</tbody>
+</table>
+<p>Salen dos grupos de dos unos. El de la columna PF = 10 (filas 2 y 6 de la tabla): C cambia, P vale 1 y F vale 0, así que da \(P\cdot \overline{F}\). El de la fila C = 1 con las columnas 00 y 10, que son contiguas porque la primera columna y la última se tocan (filas 4 y 6): P cambia, C vale 1 y F vale 0, así que da \(C\cdot \overline{F}\). La función simplificada es:</p>
+<p class="formula-bloque">\[M=P\cdot \overline{F}+C\cdot \overline{F}\]</p>
+<p><strong>5 - Circuito.</strong> Con puertas básicas, siguiendo la expresión: un inversor (NOT) para obtener \(\overline{F}\), una AND con P y \(\overline{F}\), otra AND con C y \(\overline{F}\), y una OR que suma las salidas de las dos AND: cuatro puertas. Si el problema pide el menor número de puertas, mira si puedes sacar factor común en la expresión simplificada:</p>
+<p class="formula-bloque">\[M=\overline{F}\cdot (C+P)\]</p>
+<p>Así bastan tres puertas: una OR con las entradas C y P, un inversor con la entrada F y una AND que multiplica la salida de la OR por \(\overline{F}\); la salida de la AND es M. Si aplicas la propiedad distributiva vuelve a salir \(P\cdot \overline{F}+C\cdot \overline{F}\): es la misma función con una puerta menos.</p></div>
 </div>
 </div>
 </article>

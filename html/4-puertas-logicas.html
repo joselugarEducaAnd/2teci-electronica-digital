@@ -66,7 +66,7 @@
 <li><strong>TTL (Transistor-Transistor Logic).</strong> Sustituyendo los diodos por transistores se consiguió un nivel de integración aún mayor. Esta tecnología sustituyó a la DTL y <strong>aún se usa hoy en día en muchas aplicaciones</strong>, aunque no es ya la más usada.</li>
 <li><strong>CMOS (Complementary Metal–Oxide–Semiconductor).</strong> Es la <strong>tecnología más usada hoy en día</strong> y utiliza transistores de efecto de campo en vez de bipolares, lo que permite un menor consumo, mayores integraciones y mayores velocidades de operación.</li>
 </ul>
-<p>Las puertas lógicas se fabrican de manera que se pueden combinar entre sí y utilizar las salidas de algunas como entradas de otras. Esto permite <strong>implementar cualquier función lógica que se nos pueda ocurrir usando puertas lógicas muy simples. </strong>En teoría, solo necesitaríamos una puerta para hacer cada una de las operaciones booleanas básicas: la <strong>unión (producto lógico)</strong> (Y), la <strong>disyunción (suma lógica)</strong> (O) y la <strong>negación</strong> (NO).</p>
+<p>Las puertas lógicas se fabrican de manera que se pueden combinar entre sí y utilizar las salidas de algunas como entradas de otras. Esto permite <strong>implementar cualquier función lógica que se nos pueda ocurrir usando puertas lógicas muy simples. </strong>En teoría, solo necesitaríamos una puerta para hacer cada una de las operaciones booleanas básicas: la <strong>conjunción (producto lógico)</strong> (Y), la <strong>disyunción (suma lógica)</strong> (O) y la <strong>negación</strong> (NO).</p>
 <p>En la práctica, se fabrican también otras puertas lógicas que realizan algunas funciones lógicas compuestas por varias operaciones, porque resulta más sencillo fabricarlas así con las lógicas TTL y CMOS. Además, normalmente no se fabrican puertas lógicas discretas, sino que se fabrican <strong>circuitos integrados</strong> que contienen múltiples puertas en su interior accesibles a través de diferentes terminales.</p>
 </div>
 </div>
@@ -91,8 +91,8 @@
 <li><strong>Función lógica</strong> que representan: tanto su <strong>expresión algebraica</strong> como su <strong>tabla de verdad</strong></li>
 <li><strong>Símbolo</strong>: estudiaremos dos tipos de símbolos:
 <ul>
-<li><strong>ANSI</strong> (americano o "militar"): son los símbolos tradicionales y tienen formas diversas, por lo que se distinguen muy bien unos de otros. <strong>Son los que usaremos siempre que diseñemos circuitos con puertas lógicas.</strong></li>
-<li><strong>IEC </strong>(europeo): son símbolos internacionales, aunque son todos rectangulares y son más fáciles de confundir. Tenían sentido en los 90 (cuando surgieron) porque eran mucho más fáciles de tratar por los ordenadores e impresoras de la época, pero ahora no tienen esa ventaja. Los estudiamos porque son oficiales y te los podrás encontrar en muchos sitios, por lo que <strong>debes conocerlos, pero no los usaremos en general para diseñar circuitos</strong>.</li>
+<li><strong>ANSI</strong> (por el American National Standards Institute, el organismo de normalización de Estados Unidos; también se les llama americanos o "militares"): son los símbolos tradicionales y tienen formas diversas, por lo que se distinguen muy bien unos de otros. <strong>Son los que usaremos siempre que diseñemos circuitos con puertas lógicas.</strong></li>
+<li><strong>IEC </strong>(por la International Electrotechnical Commission, la Comisión Electrotécnica Internacional; aquí los llamamos europeos): son símbolos internacionales, aunque son todos rectangulares y son más fáciles de confundir. Tenían sentido en los 90 (cuando surgieron) porque eran mucho más fáciles de tratar por los ordenadores e impresoras de la época, pero ahora no tienen esa ventaja. Los estudiamos porque son oficiales y te los podrás encontrar en muchos sitios, por lo que <strong>debes conocerlos, pero no los usaremos en general para diseñar circuitos</strong>.</li>
 </ul>
 </li>
 <li><strong>Circuitos integrados</strong> comerciales donde es posible encontrarlas.</li>
@@ -220,6 +220,7 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5g-zw0a7t1wa" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-zw0a7t1wa&quot;}">
+<p>Esta tabla reúne las siete puertas. Para cada una tienes su operación (la expresión de la salida S), sus dos símbolos y su tabla de verdad: es la que tendrás que consultar para dibujar circuitos. Fíjate en cómo se reconocen los símbolos ANSI: la NOT es un triángulo con un pequeño círculo en la punta; la AND tiene la entrada recta y la salida redondeada, como una D; la OR tiene la entrada curva y la salida en punta. Ese pequeño círculo en la salida significa que la salida está negada: la NAND es una AND con círculo y la NOR, una OR con círculo. La XOR es una OR con una segunda línea curva delante de las entradas, y la XNOR, una XOR con círculo. En los símbolos IEC todas las puertas son rectángulos y se distinguen por la marca de dentro: «1» la NOT, «&amp;» la AND, «≥1» la OR y «=1» la XOR; la negación se indica con una pequeña marca inclinada en la salida.</p>
 <table class="tabla-datos">
 <thead>
 <tr>

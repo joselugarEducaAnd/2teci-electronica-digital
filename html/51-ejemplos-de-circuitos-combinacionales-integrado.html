@@ -136,6 +136,7 @@
 <p>El esquema lógico de este decodificador sería el siguiente:</p>
 <p><img src="../content/resources/DECOD24.png" alt="" width="450" height="579" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h3>Ejemplo de aplicación: control de semáforo</h3>
+<p>En la figura, las entradas del decodificador se llaman E<sub>1</sub> y E<sub>0</sub> (son la A y la B de la tabla de arriba) y las salidas, O<sub>0</sub> a O<sub>3</sub> (las D<sub>0</sub> a D<sub>3</sub> de la tabla).</p>
 <p><img src="../content/resources/decod02.png" alt="" width="701" height="266" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Si utilizamos un decodificador de 2 a 4, conseguiremos controlar el semáforo asegurándonos de que solo estará activa una luz en cada momento. Además, el circuito de control que diseñemos sólo debe tener 2 salidas para el semáforo, por lo que será más simple que si tuviera que proporcionar las cuatro salidas por separado.</p>
 <p>Si el circuito de control envía el número 2 en binario (1 0), se encenderá la luz verde (que tiene asociado el número 2) y sólo la luz verde. Esto es porque, como hemos visto, un decodificador activa sólo una de las salidas, la salida que tiene un número igual al que se ha introducido por la entrada. Si el circuito de control envía el número 3, se activa la salida O<sub>3</sub> y se encenderá la luz azul para indicar avería (y sólo esa).</p>
@@ -178,7 +179,7 @@
 <li><strong>n</strong> entradas de control</li>
 <li><strong>1</strong> salida</li>
 </ul>
-<p>Aquí puedes ver el diseño&nbsp;de un <strong>multiplexor 4:1</strong>. Puede haber una entrada de habilitación (enabled - E): si está a “1” la salida sigue igual, si está a “0”, la salida es “0”. Esto permite sacar la salida solo en un momento determinado y sincronizarla con otro circuito (indispensable para la comunicación en serie, por ejemplo).</p>
+<p>Aquí puedes ver el diseño&nbsp;de un <strong>multiplexor 4:1</strong>. Puede haber una entrada de habilitación (en inglés, <em>enable</em>; se llama E): si está a “1” la salida sigue igual, si está a “0”, la salida es “0”. Esto permite sacar la salida solo en un momento determinado y sincronizarla con otro circuito (indispensable para la comunicación en serie, por ejemplo).</p>
 <p><img src="../content/resources/multiplex.png" alt="" width="899" height="564" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h1>Demultiplexor</h1>
 <p>Los <strong>demultiplexores</strong> realizan una función contraria a los anteriores, dirigiendo la información a la salida seleccionada mediante las entradas de control.</p>
@@ -196,7 +197,7 @@
 <p>Son circuitos que detectan las relaciones mayor (M >), menor (m &lt;) e igual (I =).</p>
 <p>Presentan dos grupos de n líneas de entrada (A y B) que son la expresión en binario de los números que queremos comparar y tres señales de salida (M, I, m).</p>
 <p><img src="../content/resources/comparador.png" alt="" width="399" height="234" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<div class="bloque bloque-actividad"><p class="bloque-titulo">Ejercicio</p><p>Diseña un circuito comparador de palabras de 3 bits.</p></div>
+<div class="bloque bloque-actividad"><p class="bloque-titulo">Ejercicio</p><p>Diseña un circuito comparador de dos números de 2 bits, A (A<sub>1</sub> A<sub>0</sub>) y B (B<sub>1</sub> B<sub>0</sub>): escribe la tabla de verdad de las tres salidas M, I y m (16 filas) y simplifica cada una por Karnaugh. Con números de 3 bits tendrías 6 entradas y 64 filas, demasiadas para hacer Karnaugh a mano.</p></div>
 </div>
 </div>
 </article>
