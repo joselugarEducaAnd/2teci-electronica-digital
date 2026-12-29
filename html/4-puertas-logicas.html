@@ -66,8 +66,13 @@
 <li><strong>TTL (Transistor-Transistor Logic).</strong> Sustituyendo los diodos por transistores se consiguió un nivel de integración aún mayor. Esta tecnología sustituyó a la DTL y <strong>aún se usa hoy en día en muchas aplicaciones</strong>, aunque no es ya la más usada.</li>
 <li><strong>CMOS (Complementary Metal–Oxide–Semiconductor).</strong> Es la <strong>tecnología más usada hoy en día</strong> y utiliza transistores de efecto de campo en vez de bipolares, lo que permite un menor consumo, mayores integraciones y mayores velocidades de operación.</li>
 </ul>
+<p>Quédate con las dos que se usan hoy: <strong>TTL</strong> y <strong>CMOS</strong>.</p>
 <p>Las puertas lógicas se fabrican de manera que se pueden combinar entre sí y utilizar las salidas de algunas como entradas de otras. Esto permite <strong>implementar cualquier función lógica que se nos pueda ocurrir usando puertas lógicas muy simples. </strong>En teoría, solo necesitaríamos una puerta para hacer cada una de las operaciones booleanas básicas: la <strong>conjunción (producto lógico)</strong> (Y), la <strong>disyunción (suma lógica)</strong> (O) y la <strong>negación</strong> (NO).</p>
 <p>En la práctica, se fabrican también otras puertas lógicas que realizan algunas funciones lógicas compuestas por varias operaciones, porque resulta más sencillo fabricarlas así con las lógicas TTL y CMOS. Además, normalmente no se fabrican puertas lógicas discretas, sino que se fabrican <strong>circuitos integrados</strong> que contienen múltiples puertas en su interior accesibles a través de diferentes terminales.</p>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/foto_dado_74ahc00.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Cuadrado de silicio con pistas y transistores en el centro y 14 contactos en el borde." src="../content/resources/foto_dado_74ahc00.jpg" style="width:100%;max-width:460px"/></a></p>
+<figcaption>Interior de un 74AHC00 visto al microscopio: en este cuadrado de silicio están las cuatro puertas NAND. Las 14 piezas moradas del borde son los contactos que van a las patillas. Foto: Barsmonster, <a href="https://commons.wikimedia.org/wiki/File:NXP-74AHC00D-HD-HQ.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>. <a href="../content/resources/foto_dado_74ahc00.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-tq3uhqer1" class="box">
@@ -81,18 +86,19 @@
 <h1>Tipos de puertas lógicas</h1>
 <p>Ya hemos visto que, en realidad, cualquier función lógica se podría construir con tres puertas lógicas, correspondientes a las operaciones lógicas básicas (suma, producto y negación). Sin embargo, en la práctica existen 8 puertas lógicas diferentes, que son las siguientes:</p>
 <ul>
-<li><strong>Puerta IF (si) o buffer:</strong> es una puerta cuya salida es la misma que la entrada. En los circuitos se utiliza como amplificador o para adaptar impedancias y permitir conectar otros dispositivos. <strong>Como no implica ninguna operación lógica, no la vamos a estudiar.</strong></li>
+<li><strong>Puerta IF (si) o buffer:</strong> es una puerta cuya salida es igual que la entrada. Sirve para reforzar la señal cuando tiene que llegar a muchos dispositivos. <strong>Como no hace ninguna operación lógica, no la vamos a estudiar.</strong></li>
 <li><strong>Puertas lógicas <span style="text-decoration: underline;">básicas</span>:</strong> son las correspondientes a las operaciones lógicas básicas. Se llaman <strong>NOT</strong> (para la negación), <strong>AND</strong> (para el producto lógico) y <strong>OR</strong> (para la suma lógica)</li>
 <li><strong>Puertas lógicas <span style="text-decoration: underline;">universales</span>:</strong> se llaman así porque permiten construir cualquier función lógica que se nos ocurra utilizando únicamente un tipo de puerta. Son las puertas <strong>NAND</strong> (producto negado) y <strong>NOR</strong> (suma negada).</li>
 <li><strong>Puertas lógicas exclusivas:</strong> se utilizan para saber si las entradas son iguales o no. Combinando varias, se pueden hacer detectores de paridad. Se usan mucho en procesamiento de señales. Son las puertas <strong>XOR</strong> (suma exclusiva) y <strong>XNOR</strong> (suma exclusiva negada)</li>
 </ul>
+<p>En los problemas de la PAU se trabaja con <strong>AND, OR, NOT, NAND y NOR</strong>. La XOR y la XNOR las verás aquí y en otros circuitos.</p>
 <p>Veremos a continuación con detalle cada una de estas puertas. Para cada una de ellas veremos la siguiente información:</p>
 <ul>
 <li><strong>Función lógica</strong> que representan: tanto su <strong>expresión algebraica</strong> como su <strong>tabla de verdad</strong></li>
 <li><strong>Símbolo</strong>: estudiaremos dos tipos de símbolos:
 <ul>
 <li><strong>ANSI</strong> (por el American National Standards Institute, el organismo de normalización de Estados Unidos; también se les llama americanos o "militares"): son los símbolos tradicionales y tienen formas diversas, por lo que se distinguen muy bien unos de otros. <strong>Son los que usaremos siempre que diseñemos circuitos con puertas lógicas.</strong></li>
-<li><strong>IEC </strong>(por la International Electrotechnical Commission, la Comisión Electrotécnica Internacional; aquí los llamamos europeos): son símbolos internacionales, aunque son todos rectangulares y son más fáciles de confundir. Tenían sentido en los 90 (cuando surgieron) porque eran mucho más fáciles de tratar por los ordenadores e impresoras de la época, pero ahora no tienen esa ventaja. Los estudiamos porque son oficiales y te los podrás encontrar en muchos sitios, por lo que <strong>debes conocerlos, pero no los usaremos en general para diseñar circuitos</strong>.</li>
+<li><strong>IEC </strong>(por la International Electrotechnical Commission, la Comisión Electrotécnica Internacional; aquí los llamamos europeos): son símbolos internacionales, aunque son todos rectangulares y son más fáciles de confundir. Tenían sentido cuando se crearon, porque eran más fáciles de dibujar con los ordenadores e impresoras de la época, pero ahora no tienen esa ventaja. Los estudiamos porque son oficiales y te los podrás encontrar en muchos sitios, por lo que <strong>debes conocerlos, pero no los usaremos en general para diseñar circuitos</strong>.</li>
 </ul>
 </li>
 <li><strong>Circuitos integrados</strong> comerciales donde es posible encontrarlas.</li>
@@ -131,14 +137,13 @@
 <h1>Puertas lógicas exclusivas</h1>
 <div class="exe-fx exe-accordion">
 <h2>Puerta XOR</h2>
-<p>Realiza una operación de&nbsp;<strong>disyunción exclusiva (o desigualdad material)</strong>&nbsp;con sus entradas. Esta operación se indica con el símbolo&nbsp;<strong>⊕</strong>, que recuerda al símbolo de la suma porque es una operación relacionada con ella. <strong>Su salida es 1 cuando sus dos entradas son diferentes y 0 cuando son iguales.</strong></p>
+<p><strong>Compara sus dos entradas: da 1 si son distintas y 0 si son iguales.</strong> Esta operación se llama suma exclusiva y se escribe con el símbolo <strong>⊕</strong>.</p>
 <p>Esta puerta solo tiene dos entradas. Si se quieren combinar varias señales con XOR, se realizan las operaciones dos a dos, tomando la salida de una puerta como una de las entradas de la siguiente. En ese caso, la salida final <strong>será 1 si el número de entradas a 1 es impar</strong> y <strong>0 si el número de entradas a 1 es par</strong>.</p>
 <div class="marco-formula"><p class="formula-bloque">\[S = A\oplus B\]</p></div>
 <p>Si te fijas en su tabla de verdad (compruébala en el simulador), podemos sacar la primera forma canónica de la función para tener la expresión algebraica de la operación XOR, que puede expresarse con las tres operaciones básicas del álgebra de Boole:</p>
 <div class="marco-formula"><p class="formula-bloque">\[\begin{matrix}S = A\oplus B =\\= A\cdot \overline{B}+\overline{A}\cdot B\end{matrix}\]</p></div>
 <h2>Puerta XNOR</h2>
-<p>Realiza una operación de&nbsp;<strong>disyunción exclusiva (o desigualdad material)</strong>&nbsp;con sus entradas y luego <strong>invierte</strong> la salida. <strong>Su salida es 0 cuando sus dos entradas son diferentes y 1 cuando son iguales,&nbsp;</strong>por lo que detecta la <strong>igualdad</strong> de las entradas.</p>
-<p>Esta puerta solo tiene dos entradas. Si se quieren combinar varias señales con XNOR, se realizan las operaciones dos a dos, tomando la salida de una puerta como una de las entradas de la siguiente. En ese caso, la salida final <strong>será 1 si el número de entradas a 1 es par</strong> y <strong>0 si el número de entradas a 1 es impar</strong>.</p>
+<p>Es una XOR con la salida negada. <strong>Compara sus dos entradas: da 1 si son iguales y 0 si son distintas.</strong> Por eso se usa para detectar igualdad.</p>
 <div class="marco-formula"><p class="formula-bloque">\[S = \overline{A\oplus B}\]</p></div>
 <p>Si te fijas en su tabla de verdad (compruébala en el simulador), podemos sacar la primera forma canónica de la función para tener la expresión algebraica de la operación XNOR, que puede expresarse con las tres operaciones básicas del álgebra de Boole:</p>
 <div class="marco-formula"><p class="formula-bloque">\[\begin{matrix}S = \overline{A\oplus B} =\\= \overline{A}\cdot \overline{B}+A\cdot B\end{matrix}\]</p></div>
@@ -208,6 +213,10 @@
 </tr>
 </tbody>
 </table>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/foto_tamanos.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Chip negro de 14 patillas con el rótulo SN74HC00N junto a una regla y, delante, otro chip mucho más pequeño con el rótulo PC74HC00T." src="../content/resources/foto_tamanos.jpg" style="width:100%;max-width:520px"/></a></p>
+<figcaption>Dos chips con cuatro puertas NAND. El grande, un SN74HC00N, es del tipo que montarás en la protoboard; el pequeño se suelda sobre la placa. Foto: Sundance Raphael, <a href="https://commons.wikimedia.org/wiki/File:Logic_ICs_in_size_comparison.JPG" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/deed.es" target="_blank" rel="noopener">CC BY-SA 3.0</a>, recortada. <a href="../content/resources/foto_tamanos.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <p>El chip de puertas NOT se llama <strong>inversor séxtuple</strong> (<em>hex inverter</em>) porque contiene seis inversores. Como ejemplo de cómo se reparten los pines, aquí tienes el esquema del circuito integrado CMOS 4081, con cuatro puertas AND de dos entradas: dos pines son la alimentación y los otros doce, las entradas (2) y la salida (1) de cada una de las cuatro puertas.</p>
 <p><img src="../content/resources/4081_Pinout.svg.png" alt="Esquema de pines del circuito integrado CMOS 4081: cuatro puertas AND de dos entradas en un encapsulado de 14 pines" width="300" height="300" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
@@ -235,8 +244,8 @@
 <tr>
 <td style="text-align: center;"><strong>NOT</strong></td>
 <td style="text-align: center;"><strong>S = <span style="text-decoration: overline;">A</span></strong></td>
-<td><img src="../content/resources/2880px-NOT_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/2880px-NOT_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la NOT: triángulo con un círculo pequeño en la punta; entrada A y salida S." src="../content/resources/2880px-NOT_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la NOT: rectángulo con un 1 y una marca inclinada en la salida." src="../content/resources/2880px-NOT_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -263,8 +272,8 @@
 <tr>
 <td style="text-align: center;"><strong>AND</strong></td>
 <td style="text-align: center;"><strong>S = A · B</strong></td>
-<td><img src="../content/resources/2880px-AND_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/AND_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la AND: forma de D, recta por las entradas A y B y redonda por la salida S." src="../content/resources/2880px-AND_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la AND: rectángulo con el signo &amp;." src="../content/resources/AND_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -304,8 +313,8 @@
 <tr>
 <td style="text-align: center;"><strong>OR</strong></td>
 <td style="text-align: center;"><strong>S = A + B</strong></td>
-<td><img src="../content/resources/2880px-OR_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/2880px-OR_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la OR: lado de las entradas curvo y salida en punta." src="../content/resources/2880px-OR_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la OR: rectángulo con el signo ≥1." src="../content/resources/2880px-OR_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -345,8 +354,8 @@
 <tr>
 <td style="text-align: center;"><strong>NAND</strong></td>
 <td style="text-align: center;"><strong>S = <span style="text-decoration: overline;">A · B</span></strong></td>
-<td><img src="../content/resources/2880px-NAND_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/2880px-NAND_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la NAND: el de la AND con un círculo pequeño en la salida." src="../content/resources/2880px-NAND_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la NAND: rectángulo con &amp; y una marca inclinada en la salida." src="../content/resources/2880px-NAND_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -386,8 +395,8 @@
 <tr>
 <td style="text-align: center;"><strong>NOR</strong></td>
 <td style="text-align: center;"><strong>S = <span style="text-decoration: overline;">A + B</span></strong></td>
-<td><img src="../content/resources/2880px-NOR_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/2880px-NOR_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la NOR: el de la OR con un círculo pequeño en la salida." src="../content/resources/2880px-NOR_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la NOR: rectángulo con ≥1 y una marca inclinada en la salida." src="../content/resources/2880px-NOR_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -427,8 +436,8 @@
 <tr>
 <td style="text-align: center;"><strong>XOR</strong></td>
 <td style="text-align: center;"><strong>S = A&nbsp;⊕ B = <span style="text-decoration: overline;">A</span> · B + A · <span style="text-decoration: overline;">B</span></strong></td>
-<td><img src="../content/resources/2880px-XOR_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/2880px-XOR_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la XOR: el de la OR con una segunda línea curva delante de las entradas." src="../content/resources/2880px-XOR_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la XOR: rectángulo con el signo =1." src="../content/resources/2880px-XOR_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -470,8 +479,8 @@
 <td style="text-align: center;">
 <p><strong>S&nbsp;= <span style="text-decoration: overline;">A&nbsp;⊕ B</span>&nbsp;= <span style="text-decoration: overline;">A</span> · <span style="text-decoration: overline;">B</span> + A · B</strong></p>
 </td>
-<td><img src="../content/resources/2880px-XNOR_ANSI.svg.png" alt="" width="150" height="75"></td>
-<td><img src="../content/resources/2880px-XNOR_IEC.svg.png" alt="" width="150" height="75"></td>
+<td><img alt="Símbolo ANSI de la XNOR: el de la XOR con un círculo pequeño en la salida." src="../content/resources/2880px-XNOR_ANSI.svg.png" width="150" height="75"></td>
+<td><img alt="Símbolo IEC de la XNOR: rectángulo con =1 y una marca inclinada en la salida." src="../content/resources/2880px-XNOR_IEC.svg.png" width="150" height="75"></td>
 <td>
 <div>
 <table class="tabla-datos">
@@ -520,24 +529,24 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5g-e0dsvylp6" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-e0dsvylp6&quot;}">
-<p>La&nbsp;lógica NAND&nbsp;hace referencia al hecho de que, debido a que la función NAND tiene una <strong>funcionalidad completa</strong>, todos los sistemas lógicos se pueden diseñar utilizando únicamente puertas NAND.</p>
+<p>Con puertas NAND se puede construir cualquier circuito. Es útil porque basta comprar un solo tipo de chip, y por eso algunos problemas de la PAU lo piden.</p>
 <p>En efecto, podemos construir las tres operaciones lógicas básicas (NOT, AND y OR) solo con puertas NAND. Por lo tanto, cualquier función lógica (que es siempre una combinación de NOT, AND y OR) se puede implementar utilizando solo puertas NAND.</p>
 <p>Vamos a ver aquí cómo podemos construir las puertas lógicas básicas solo con puertas NAND:</p>
 <div class="exe-fx exe-tabs">
 <h2>Puerta NOT</h2>
 <p>Queremos obtener la función lógica S = <span style="text-decoration: overline;">A</span>. Si utilizamos la ley de <strong>idempotencia del producto (A = A · A)</strong>, podemos decir que S = <span style="text-decoration: overline;">A</span> =&nbsp;<span style="text-decoration: overline;">A · A</span>, por lo que la operación lógica NOT es igual que el NAND de una señal consigo misma.</p>
 <p>La puerta NOT, por tanto, se puede implementar simplemente metiendo la señal que queremos negar por las dos entradas de una puerta NAND:</p>
-<p><img src="../content/resources/NAND-NOT.png" width="399" height="142" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Una NOT hecha con una NAND: la señal entra por las dos entradas unidas." src="../content/resources/NAND-NOT.png" width="399" height="142" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Puerta AND</h2>
 <p>En esta ocasión, queremos obtener la función S = A · B. Ahora podemos aplicar la ley de la <strong>involución (<span style="text-decoration: overline; text-decoration-style: double;">A</span> = A)</strong>, por lo que podemos decir que S = A · B = <span style="text-decoration: overline; text-decoration-style: double;">A · B</span>&nbsp;, es decir, que la operación lógica AND equivale a hacer un NAND y después invertirlo.</p>
 <p>Así, podemos hacer una puerta AND usando simplemente una NAND y negando su salida metiéndola en ambas entradas de otra NAND como hemos visto en el anterior caso:</p>
-<p><img src="../content/resources/NAND-AND.png" alt="" width="402" height="96" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Una AND hecha con dos NAND: la salida de la primera va a las dos entradas unidas de la segunda." src="../content/resources/NAND-AND.png" width="402" height="96" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Puerta OR</h2>
 <p>Ahora hay que lograr la función lógica S = A + B. En esta ocasión tenemos que cambiar el operador suma por el producto (para usar puertas NAND), por lo que aplicaremos la <strong>ley de Morgan para el producto (<span style="text-decoration: overline;">A · B</span> = <span style="text-decoration: overline;">A</span> + <span style="text-decoration: overline;">B</span>)</strong> pero <strong>a las señales previamente negadas</strong>: así conseguiremos obtener la suma de las señales A y B y no de sus negadas.</p>
 <p>Por lo tanto, podemos implementar la puerta OR negando las señales por separado (como ya sabemos hacer con puertas NAND) y luego haciendo el NAND de esas señales negadas:</p>
-<p><img src="../content/resources/NAND-OR.png" alt="" width="401" height="159" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Una OR hecha con tres NAND: cada señal pasa por una NAND con las entradas unidas y las dos salidas van a una tercera NAND." src="../content/resources/NAND-OR.png" width="401" height="159" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
-<p>En general, siempre podremos manipular algebraicamente la expresión de cualquier función lógica para dejarla sola con operaciones NAND pero puede llegar a ser muy complicado. Puede ser más sencillo implementar las operaciones de la función con estas puertas equivalentes y simplificar luego el circuito (por ejemplo, si se quedan dos inversiones seguidas que dejarían la señal como estaba).</p>
+<p>En general, siempre podremos manipular algebraicamente la expresión de cualquier función lógica para dejarla solo con operaciones NAND pero puede llegar a ser muy complicado. Puede ser más sencillo implementar las operaciones de la función con estas puertas equivalentes y simplificar luego el circuito (por ejemplo, si se quedan dos inversiones seguidas que dejarían la señal como estaba).</p>
 <p>Vemos un ejemplo resuelto de cómo se haría de las dos formas:</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p>implementar la función lógica \(S = A\cdot B+\overline{C}\) empleando únicamente puertas NAND</p></div>
 <p><strong>1ª forma:</strong> manipulamos la expresión booleana para expresarla mediante operaciones NAND.</p>
@@ -546,14 +555,14 @@
 <p>Ahora aplicamos la ley de Morgan de la suma:</p>
 <p class="formula-bloque">\[\begin{matrix}S = A\cdot B+\overline{C}=\overline{\overline{A\cdot B+\overline{C}}}=\\=\overline{\overline{A\cdot B}\cdot C}\end{matrix}\]</p>
 <p>Ahora tenemos la expresión formada únicamente por puertas NAND. Primero se realiza el NAND de <strong>A</strong> y <strong>B</strong>, obteniéndose el término <strong><span style="text-decoration: overline;">A·B</span></strong>, y luego se hace el NAND de ese término con la señal <strong>C</strong>, obteniendo la expresión final de la función lógica. Por lo tanto, el circuito con puertas NAND será:</p>
-<p><img src="../content/resources/NAND-res01.png" alt="" width="400" height="132" style="display: block; margin-left: auto; margin-right: auto;">2ª forma: diseñamos el circuito con las puertas lógicas básicas (AND, OR, NOT) y las sustituimos luego por sus equivalentes con puertas NAND.</p>
+<p><img alt="Circuito con dos NAND: A y B entran en la primera; su salida y C entran en la segunda, que da S." src="../content/resources/NAND-res01.png" width="400" height="132" style="display: block; margin-left: auto; margin-right: auto;">2ª forma: diseñamos el circuito con las puertas lógicas básicas (AND, OR, NOT) y las sustituimos luego por sus equivalentes con puertas NAND.</p>
 <p>El circuito con puertas básicas sería:</p>
-<p><img src="../content/resources/NAND-res02.png" alt="" width="449" height="137" style="display: block; margin-left: auto; margin-right: auto;">Sustituimos cada puerta por su equivalente con puertas NAND:</p>
-<p><img src="../content/resources/NAND-res03.png" alt="" width="600" height="232" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Circuito con puertas básicas: A y B entran en una AND, C pasa por una NOT y las dos salidas van a una OR, que da S." src="../content/resources/NAND-res02.png" width="449" height="137" style="display: block; margin-left: auto; margin-right: auto;">Sustituimos cada puerta por su equivalente con puertas NAND:</p>
+<p><img alt="El mismo circuito con seis NAND, en tres recuadros: dos hacen de AND, una de NOT y tres de OR." src="../content/resources/NAND-res03.png" width="600" height="232" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Vemos que quedan algunas parejas de puertas equivalentes a NOT seguidas, que negarían dos veces consecutivas la señal, dejándola igual. Pueden, por lo tanto, eliminarse del diseño y no afectará en nada:</p>
-<p><img src="../content/resources/NAND-res04.png" alt="" width="600" height="230" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="El circuito anterior con dos parejas de NAND tachadas y el rótulo «doble negación»; solo quedan dos puertas." src="../content/resources/NAND-res04.png" width="600" height="230" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Por lo que nos queda exactamente el mismo circuito que diseñamos de la primera forma (como no podía ser de otra manera):</p>
-<p><img src="../content/resources/NAND-res01.png" alt="" width="400" height="132" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Circuito con dos NAND: A y B entran en la primera; su salida y C entran en la segunda, que da S." src="../content/resources/NAND-res01.png" width="400" height="132" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-kvawind5l" class="box">
@@ -564,24 +573,24 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5g-9ijxoj2ny" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-9ijxoj2ny&quot;}">
-<p>Al igual que ocurre con la función NAND, la función NOR también tiene una <strong>funcionalidad completa</strong>, por lo que todos los sistemas lógicos se pueden diseñar utilizando únicamente puertas NOR.</p>
+<p>Con las puertas NOR pasa lo mismo que con las NAND: también se puede construir con ellas cualquier circuito.</p>
 <p>En efecto, podemos construir las tres operaciones lógicas básicas (NOT, AND y OR) solo con puertas NOR. Por lo tanto, cualquier función lógica (que es siempre una combinación de NOT, AND y OR) se puede implementar utilizando solo puertas NOR.</p>
 <p>Vamos a ver aquí cómo podemos construir las puertas lógicas básicas solo con puertas NOR:</p>
 <div class="exe-fx exe-tabs">
 <h2>Puerta NOT</h2>
 <p>Queremos obtener la función lógica S = <span style="text-decoration: overline;">A</span>. Si utilizamos la ley de <strong>idempotencia de la suma (A = A + A)</strong>, podemos decir que S = <span style="text-decoration: overline;">A</span> =&nbsp;<span style="text-decoration: overline;">A + A</span>, por lo que la operación lógica NOT es igual que el NOR de una señal consigo misma.</p>
 <p>La puerta NOT, por tanto, se puede implementar simplemente metiendo la señal que queremos negar por las dos entradas de una puerta NOR:</p>
-<p><img src="../content/resources/NOR-NOT.png" width="399" height="138" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Una NOT hecha con una NOR: la señal entra por las dos entradas unidas." src="../content/resources/NOR-NOT.png" width="399" height="138" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Puerta AND</h2>
 <p>Ahora hay que lograr la función lógica S = A · B. En esta ocasión tenemos que cambiar el operador producto por la suma (para usar puertas NOR), por lo que aplicaremos la <strong>ley de Morgan para la suma (<span style="text-decoration: overline;">A + B</span> = <span style="text-decoration: overline;">A</span> · <span style="text-decoration: overline;">B</span>)</strong> pero <strong>a las señales previamente negadas</strong>: así conseguiremos obtener el producto de las señales A y B y no de sus negadas.</p>
 <p>Por lo tanto, podemos implementar la puerta AND negando las señales por separado (como ya sabemos hacer con puertas NOR) y luego haciendo el NOR de esas señales negadas:</p>
-<p><img src="../content/resources/NOR-AND.png" width="399" height="148" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Una AND hecha con tres NOR: cada señal pasa por una NOR con las entradas unidas y las dos salidas van a una tercera NOR." src="../content/resources/NOR-AND.png" width="399" height="148" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Puerta OR</h2>
 <p>En esta ocasión, queremos obtener la función S = A + B. Ahora podemos aplicar la ley de la <strong>involución (<span style="text-decoration: overline; text-decoration-style: double;">A</span> = A)</strong>, por lo que podemos decir que S = A + B = <span style="text-decoration: overline; text-decoration-style: double;">A + B</span>&nbsp;, es decir, que la operación lógica OR equivale a hacer un NOR y después invertirlo.</p>
 <p>Así, podemos hacer una puerta OR usando simplemente una NOR y negando su salida metiéndola en ambas entradas de otra NOR como hemos visto en el anterior caso:</p>
-<p><img src="../content/resources/NOR-OR.png" width="398" height="97" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Una OR hecha con dos NOR: la salida de la primera va a las dos entradas unidas de la segunda." src="../content/resources/NOR-OR.png" width="398" height="97" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
-<p>En general, siempre podremos manipular algebraicamente la expresión de cualquier función lógica para dejarla sola con operaciones NOR pero puede llegar a ser muy complicado. Puede ser más sencillo implementar las operaciones de la función con estas puertas equivalentes y simplificar luego el circuito (por ejemplo, si se quedan dos inversiones seguidas que dejarían la señal como estaba).</p>
+<p>En general, siempre podremos manipular algebraicamente la expresión de cualquier función lógica para dejarla solo con operaciones NOR pero puede llegar a ser muy complicado. Puede ser más sencillo implementar las operaciones de la función con estas puertas equivalentes y simplificar luego el circuito (por ejemplo, si se quedan dos inversiones seguidas que dejarían la señal como estaba).</p>
 <p>Vemos un ejemplo resuelto de cómo se haría de las dos formas:</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p>implementar la función lógica \(S = A\cdot B+\overline{C}\) empleando únicamente puertas NOR</p></div>
 <p><strong>1ª forma:</strong> manipulamos la expresión booleana para expresarla mediante operaciones NOR.</p>
@@ -592,10 +601,10 @@
 <p>Por último, negamos de nuevo dos veces la expresión:</p>
 <p class="formula-bloque">\[S = \overline{\overline{A}+\overline{B}}+\overline{C}=\overline{\overline{\overline{\overline{A}+\overline{B}}+\overline{C}}}\]</p>
 <p>Ahora tenemos la expresión formada únicamente por puertas NOR, aunque es bastante más compleja que la que obtuvimos con puertas NAND. Primero hay que obtener las señales A, B y C negadas, lo que hacemos simplemente metiéndolas en ambas entradas de una puerta NOR. A continuación, se realiza el NOR de&nbsp;<strong><span style="text-decoration: overline;">A</span></strong>&nbsp;y&nbsp;<strong><span style="text-decoration: overline;">B</span></strong>,&nbsp;y luego se hace el NOR de esa señal con la señal&nbsp;<strong><span style="text-decoration: overline;">C</span>.</strong>&nbsp;Para obtener la expresión final de la función lógica, hay que negar la señal una vez más, con una última puerta NOR. Por lo tanto, el circuito con puertas NOR será:</p>
-<p><img src="../content/resources/NOR-res01.png" width="599" height="231" style="display: block; margin-left: auto; margin-right: auto;"><strong>2ª forma:</strong> diseñamos el circuito con las puertas lógicas básicas (AND, OR, NOT) y las sustituimos luego por sus equivalentes con puertas NOR.</p>
+<p><img alt="Circuito con seis NOR: tres niegan A, B y C; la cuarta recibe A negada y B negada; la quinta, esa salida y C negada; la sexta niega el resultado y da S." src="../content/resources/NOR-res01.png" width="599" height="231" style="display: block; margin-left: auto; margin-right: auto;"><strong>2ª forma:</strong> diseñamos el circuito con las puertas lógicas básicas (AND, OR, NOT) y las sustituimos luego por sus equivalentes con puertas NOR.</p>
 <p>El circuito con puertas básicas sería:</p>
-<p><img src="../content/resources/NAND-res02.png" alt="" width="449" height="137" style="display: block; margin-left: auto; margin-right: auto;">Sustituimos cada puerta por su equivalente con puertas NOR:</p>
-<p><img src="../content/resources/NOR-res02.png" width="601" height="288" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Circuito con puertas básicas: A y B entran en una AND, C pasa por una NOT y las dos salidas van a una OR, que da S." src="../content/resources/NAND-res02.png" width="449" height="137" style="display: block; margin-left: auto; margin-right: auto;">Sustituimos cada puerta por su equivalente con puertas NOR:</p>
+<p><img alt="El mismo circuito de seis NOR en tres recuadros: tres hacen de AND, una de NOT y dos de OR." src="../content/resources/NOR-res02.png" width="601" height="288" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p><span style="font-size: 12pt;">Ahora no podemos simplificar nada, por lo que el circuito quedaría tal cual. Podemos comprobar que es exactamente el mismo circuito que diseñamos de la primera forma, como esperábamos.</span></p>
 </div>
 </div>

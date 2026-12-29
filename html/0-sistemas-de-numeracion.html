@@ -113,6 +113,10 @@
 <p>Por tanto, el sistema hexadecimal se utiliza como un <strong>sistema de compromiso, fácil de leer y entender por un humano pero, a la vez, directamente traducible en binario para una máquina</strong>.</p>
 <p>Los dígitos del sistema hexadecimal del 0 al 9 valen exactamente lo mismo que los del sistema decimal y los que son letras tienen los siguientes valores: <strong>A = 10, B = 11, C = 12, D = 13, E = 14 y F = 15</strong>.</p>
 </div>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/foto_etiqueta_mac.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Etiqueta con dos códigos de barras. Debajo se lee LAN MAC ADDRESS 00098c006963 y WLAN MAC ADDRESS 0014a541616b." src="../content/resources/foto_etiqueta_mac.jpg" style="width:100%;max-width:420px"/></a></p>
+<figcaption>Etiqueta de un router. Cada dirección MAC tiene doce cifras hexadecimales, es decir, 48 bits: en una hay una c y en la otra, una a y una b. Foto: Raimond Spekking, <a href="https://commons.wikimedia.org/wiki/File:UMTS_Router_Surf@home_II,_o2-0017.jpg" target="_blank" rel="noopener">Wikimedia Commons</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0</a>, recortada. <a href="../content/resources/foto_etiqueta_mac.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <p>A continuación, aprenderemos a representar cualquier número en cualquiera de estos sistemas de numeración.</p>
 <div id="ta64adbf5-7600-e9b9-f57a-43a50b246637" class="exe-tooltip-text">
 <p>Originalmente el byte fue elegido para ser un submúltiplo del tamaño de palabra de un ordenador, <strong>desde cinco a doce bits.</strong> La popularidad de la arquitectura IBM S/360 que empezó en los años 1960 y la explosión de las microcomputadoras basadas en microprocesadores de 8 bits en los años 1980 ha hecho obsoleta la utilización de otra cantidad que no sean <strong>8 bits.</strong></p>
@@ -141,25 +145,26 @@
 <div class="exe-fx exe-accordion">
 <h2>Código binario natural</h2>
 <br>
-<p>Es la conversión directa del número mediante un <strong>cambio de base matemático</strong>. La forma de convertir cualquier número decimal en binario es <strong>dividir</strong><span style="font-size: 1.05em;">&nbsp;el número en decimal </span><span style="font-size: 1.05em;"><strong>entre 2</strong></span><span style="font-size: 1.05em;"> hasta que el <strong>último </strong></span><span style="font-size: 1.05em;"><strong>cociente sea inferior a 2</strong></span><span style="font-size: 1.05em;">&nbsp;(será 1 si el número es impar o 0 si es par).</span></p>
-<p><img src="../content/resources/d2b-1.jpeg" width="200" height="150" style="display: block; margin-left: auto; margin-right: auto;"></p>
-<p>El número binario se construye tomando <strong>primero el último cociente</strong> y luego <strong>añadiendo los restos en el orden inverso en que se han ido obteniendo</strong>:</p>
-<p><img src="../content/resources/d2b-2.jpeg" width="230" height="271" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>Es la conversión directa del número mediante un <strong>cambio de base matemático</strong>. Divide el número entre 2, y el cociente otra vez entre 2, hasta que <strong>el cociente sea 1</strong>. Apunta todos los restos.</p>
+<p><img alt="Divisiones sucesivas de 19 entre 2: los cocientes son 9, 4, 2 y 1, y los restos, 1, 1, 0 y 0." src="../content/resources/d2b-1.jpeg" width="200" height="150" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>El número binario empieza por ese último 1 y sigue con los restos, <strong>del último al primero</strong>:</p>
+<p><img alt="Las mismas divisiones de 19 entre 2, con flechas que recogen el último cociente, 1, y los restos del último al primero, 0, 0, 1, 1: sale 10011 en base 2." src="../content/resources/d2b-2.jpeg" width="230" height="271" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Códigos BCD (decimal codificado en binario)</h2>
+<p><strong>Para leer.</strong> El BCD natural es el que usan muchos displays de cifras; el Aiken y el exceso tres enseñan que una misma cifra se puede codificar de varias formas.</p>
 <p>Consisten en <strong>codificar cada cifra del número por separado, utilizando 4 bits para cada una</strong> (con 3 bits no tendríamos suficiente para las 10 cifras decimales, porque sólo podríamos codificar 2<sup>3</sup> = 8 cifras).</p>
 <p>Esa codificación puede hacerse cambiando directamente de base&nbsp;la cifra, pero también se pueden cambiar las ponderaciones de cada bit para obtener diferentes codificaciones. Las más utilizadas son:</p>
 <h3>Código BCD natural (8421)</h3>
 <p>Se usan las <strong>ponderaciones naturales de cada bit</strong> (2<sup>3</sup> = <strong>8</strong>, 2<sup>2</sup> = <strong>4</strong>, 2<sup>1</sup> = <strong>2</strong> y 2<sup>0</sup> = <strong>1</strong>), por lo que es simplemente cambiar de base cada cifra como vimos en el código binario natural:</p>
-<p style="text-align: center;"><strong>19</strong><sub>10</sub> = 1(0001)&nbsp; 9(1001) = <strong>0001 1001</strong><sub>2</sub>&nbsp; &nbsp;(porque 1 = 0·8 + 0·4 + 0·2 + 1·1 y 9 = 1·8 + 0·4 + 0·2 + 1·1)</p>
+<p style="text-align: center;"><strong>19</strong><sub>10</sub> = 1(0001)&nbsp; 9(1001) = <strong>0001 1001</strong><sub>BCD</sub>&nbsp; &nbsp;(porque 1 = 0·8 + 0·4 + 0·2 + 1·1 y 9 = 1·8 + 0·4 + 0·2 + 1·1)</p>
 <h3>Código Aiken (2421)</h3>
-<p>Se usan unas ponderaciones diferentes para cada bit (en este caso, 2, 4, 2 y 1), siempre <strong>empezando a asignar pesos&nbsp;por la derecha</strong>, por lo que se codificaría de esta manera:</p>
-<p style="text-align: center;"><strong>19</strong><sub>10</sub> = 1(0001)&nbsp; 9(1111) = <strong>0001 1111</strong><sub>2</sub>&nbsp; &nbsp;(porque 1 = 0·2 + 0·4 + 0·2 + 1·1 y 9 = 1·2 + 1·4 + 1·2 + 1·1)</p>
-<p style="text-align: left;">Como ves, este código se utiliza para que la menor cifra posible (el 0) se codifique con todos los bits a cero y la mayor cifra posible (el 9), se codifique con todos los bits a 1. Además, las cifras del 0 al 9 codificadas en código Aiken son simétricas entre sí, lo que hace que este código sea muy eficiente para realizar <strong>operaciones de resta y división</strong>.</p>
-<p style="text-align: left;">Es importante que tengas en cuenta que <strong>hay que empezar a asignar pesos siempre por la derecha</strong>, por lo que la cifra "5" no sería nunca el 0101 (que podría ser si empezamos a asignar por la izquierda), sino que debe ser el 1011.</p>
+<p>Se usan unas ponderaciones diferentes para cada bit (en este caso, 2, 4, 2 y 1), por lo que se codificaría de esta manera:</p>
+<p style="text-align: center;"><strong>19</strong><sub>10</sub> = 1(0001)&nbsp; 9(1111) = <strong>0001 1111</strong><sub>Aiken</sub>&nbsp; &nbsp;(porque 1 = 0·2 + 0·4 + 0·2 + 1·1 y 9 = 1·2 + 1·4 + 1·2 + 1·1)</p>
+<p>Como hay dos bits que pesan 2, algunas cifras se podrían escribir de dos maneras. La regla es esta: <strong>del 0 al 4, el primer bit es 0; del 5 al 9, el primer bit es 1.</strong> Por eso el 5 es 1011 y no 0101, y el 4 es 0100 y no 1010.</p>
+<p>Este código tiene una ventaja: si en el código de una cifra cambias los ceros por unos y los unos por ceros, sale el de la que le falta para 9. Por ejemplo, 2 es 0010 y 7 es 1101. Eso simplifica los circuitos que restan.</p>
 <h3 style="text-align: left;">Código exceso tres</h3>
 <p style="text-align: left;">El&nbsp;<b>código exceso 3</b>&nbsp;es un código en donde <strong>la ponderación no existe</strong> (no hay “pesos” como en el código BCD natural y el código Aiken). En su lugar, simplemente se toma la cifra a codificar, <strong>se le suma tres</strong>, y se codifica en binario natural:</p>
-<p style="text-align: center;"><strong>19</strong><sub>10</sub> = (1+3)(0100) (9+3)(1100) = <strong>0100 1100</strong><sub>2</sub>&nbsp;(porque 4 = 0·8 + 1·4 + 0·2 + 0·1 y 12 = 1·8 + 1·4 + 0·2 + 0·1)</p>
-<p style="text-align: left;">Con esta codificación se consigue lo mismo que con el código Aiken: una <strong>simetría</strong> entre las cifras que lo hace muy eficiente para operaciones de resta y división.</p>
+<p style="text-align: center;"><strong>19</strong><sub>10</sub> = (1+3)(0100) (9+3)(1100) = <strong>0100 1100</strong><sub>exc-3</sub>&nbsp;(porque 4 = 0·8 + 1·4 + 0·2 + 0·1 y 12 = 1·8 + 1·4 + 0·2 + 0·1)</p>
+<p>Aquí pasa lo mismo que en el código Aiken: 2 es 0101 y 7 es 1010, justo al revés.</p>
 </div>
 <p>En esta tabla puedes ver una comparativa entre los diferentes tipos de codificación para todas las cifras decimales (del 0 al 9):</p>
 <table class="tabla-datos">
@@ -390,7 +395,7 @@
 <h1>Conversión DECIMAL → HEXADECIMAL</h1>
 <p>Se va dividiendo el número decimal entre 16 hasta que se obtenga un cociente menor de 16. A continuación, se toma <strong>el último cociente</strong> y los diferentes<strong> restos en orden inverso al que se han obtenido</strong>. Si alguno de esos valores es mayor que 9, se le asigna la cifra hexadecimal correspondiente.</p>
 <p>Lo vemos con un ejemplo, que sería convertir el número&nbsp;<strong>58529<sub>10</sub></strong> a hexadecimal:</p>
-<p><img src="../content/resources/d2h-2.jpeg" width="300" height="348" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Divisiones sucesivas de 58529 entre 16: restos 1, 10 y 4, y último cociente 14. Leídos del último al primero, 14, 4, 10 y 1 dan E4A1 en base 16." src="../content/resources/d2h-2.jpeg" width="300" height="348" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
 </div>
 </article><article id="block-mtpmhm5f-bgi118qs6" class="box">
@@ -401,7 +406,8 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5f-wmrtt3wct" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5f-wmrtt3wct&quot;}">
-<div class="bloque bloque-actividad"><p>Completa la siguiente tabla con los valores de los números A, B y C en las diferentes bases:</p>
+<div class="bloque bloque-actividad"><p>Practicas los seis cambios de base. Hazlo en el cuaderno, con las operaciones. Para comprobarlo, pasa cada resultado otra vez a decimal: tiene que salirte el mismo número.</p>
+<p>Completa la siguiente tabla con los valores de los números A, B y C en las diferentes bases:</p>
 <table class="tabla-datos">
 <thead>
 <tr>
@@ -431,7 +437,11 @@
 <td style="text-align: center;">1011001101</td>
 </tr>
 </tbody>
-</table></div>
+</table>
+<div class="exe-fx exe-accordion">
+<h2>Comprueba tus resultados</h2>
+<div class="tabla-desplazable" tabindex="0" role="region" aria-label="Tabla: desplaza horizontalmente si es necesario"><table class="tabla-datos"><thead><tr><th>Número</th><th>Decimal</th><th>Hexadecimal</th><th>Binario</th></tr></thead><tbody><tr><td>A</td><td>237</td><td>ED</td><td>11101101</td></tr><tr><td>B</td><td>502</td><td>1F6</td><td>111110110</td></tr><tr><td>C</td><td>717</td><td>2CD</td><td>1011001101</td></tr></tbody></table></div>
+</div></div>
 </div>
 </div>
 </article>

@@ -72,7 +72,11 @@
 <div class="box-content">
 <div id="idevice-mtpmhm5g-q8ntcey5a" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-q8ntcey5a&quot;}">
 <div class="bloque bloque-actividad"><p>La tarea consiste en diseñar un circuito lógico que reciba como entrada <strong>un número del 0 al 15 codificado en binario</strong> (con 4 bits) y genere 7 salidas que puedan conectarse a un <strong>display de 7 segmentos</strong> para que se muestre en el display <strong>la cifra hexadecimal</strong> correspondiente a dicho número.</p>
-<p><strong>Se hace en equipo:</strong> el equipo entrega un solo proyecto y, además, cada persona entrega su propia memoria técnica (paso 8). Para hacerlo correctamente necesitáis lo siguiente:</p>
+<p><strong>Se hace en equipo:</strong> el equipo entrega un solo proyecto y, además, cada persona entrega su propia memoria técnica (punto 8).</p>
+<p><strong>Qué vais a hacer y para qué.</strong> Vais a diseñar el circuito que dibuja una cifra en un display, como el de una calculadora. Es el mismo método de los problemas (tabla de verdad, Karnaugh y circuito), pero siete veces, una por segmento. Al final lo veréis funcionar.</p>
+<div class="tabla-desplazable" tabindex="0" role="region" aria-label="Tabla: desplaza horizontalmente si es necesario"><table class="tabla-datos"><thead><tr><th>Cuándo</th><th>Qué hacéis</th><th>Quién</th></tr></thead><tbody><tr><td>Sesión 6, al final</td><td>Os repartís los siete segmentos y empezáis las tablas</td><td>Equipo</td></tr><tr><td>Sesión 7, primera parte</td><td>Cada persona termina sus tablas y sus mapas y los comprueba en el banco de pruebas</td><td>Cada uno, los suyos</td></tr><tr><td>Sesión 7, segunda parte</td><td>Montáis el circuito. Antes de apagar, hacéis la <strong>entrega intermedia</strong></td><td>Equipo</td></tr><tr><td>Sesión 8, primera parte</td><td>Probáis las 16 cifras y corregís</td><td>Equipo</td></tr><tr><td>Sesión 8, segunda parte</td><td>Escribes la <strong>memoria</strong> y el equipo hace la <strong>entrega final</strong></td><td>Tú y el equipo</td></tr></tbody></table></div>
+<p><strong>Cuentan dos notas:</strong> el proyecto, igual para todo el equipo, y la memoria, que es solo tuya.</p>
+<p>Estos son los datos (puntos 1 a 3) y los pasos (puntos 4 a 8):</p>
 <p>1 - Diseñaremos el circuito con puertas lógicas en <strong>CircuitJS</strong>, partiendo del <a href="https://www.falstad.com/circuit/circuitjs.html?lang=es&amp;whiteBackground=true&amp;conventionalCurrent=true&amp;ctz=CQAgzCAMB0l3BWK0AsBGATGMCME48B2DANjwA4M0IFIQlb6BTAWjTQCgAZesEkNiToI+AtORQgMUEADMAhgBsAzk3pRu9CWKFbJbbdLoKVapJE0kw0wXSs3xko3KWr1FniXJ1bILz8cpGRM3cw4AD3oMQjEiehQkNjxJSTR+AEEI+kJEtDiEPAgklJA0kAAhLJIsWJiSdFiSsoBhKsI0Wr9yPEaQVP4AEQ40BBiifhY8fjRIKYE5uhi6C0jybx06dkIA0b7SyQBlNABeeQAdZQOMY4AjC4OwY4Bje5RjgBN7hGOme5Jj2T3QjHADmHCAA" target="_blank" rel="noopener">circuito base de la tarea</a>. Ábrelo siempre desde este enlace: ya trae las entradas y el display.</p>
 <p>2 - Las entradas (<strong>A</strong>, <strong>B</strong>, <strong>C</strong> y <strong>D</strong>) son cuatro entradas lógicas: cada una vale 0 o 1 y cambia al hacer clic sobre su número. <strong>A</strong> es el bit de mayor peso (8) y <strong>D</strong>, el de menor (1). Por ejemplo, para el número 5 (0101 en binario): A = 0, B = 1, C = 0 y D = 1. En esta tarea las variables son A, B, C y D, en mayúscula; las letras a–g son los segmentos del display, no variables. Escribid cada salida (S1, S2, …, S7) en función de A, B, C y D.</p>
 <p><img src="../content/resources/dec7seg_circuito_base.png" alt="Circuito base en CircuitJS: a la izquierda, las entradas A, B, C y D, todas a 0; a la derecha, el display de 7 segmentos con sus entradas a, b, c, d, e, f y g sin conectar." width="640" style="display: block; margin-left: auto; margin-right: auto; max-width: 100%; height: auto;"></p>
@@ -82,28 +86,28 @@
 <table border="0" style="width: 44.5914%; margin-left: auto; margin-right: auto; height: 80px;">
 <tbody>
 <tr style="height: 80px;">
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-00.png" width="50" height="71" style="display: block; margin-left: auto; margin-right: auto;"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-01.png" alt="" width="50" height="73"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-02.png" alt="" width="50" height="72"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-03.png" alt="" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 0: encendidos los segmentos 1, 2, 3, 4, 5 y 6." src="../content/resources/7seg-00.png" width="50" height="71" style="display: block; margin-left: auto; margin-right: auto;"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 1: encendidos los segmentos 2 y 3." src="../content/resources/7seg-01.png" width="50" height="73"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 2: encendidos los segmentos 1, 2, 4, 5 y 7." src="../content/resources/7seg-02.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 3: encendidos los segmentos 1, 2, 3, 4 y 7." src="../content/resources/7seg-03.png" width="50" height="72"></td>
 </tr>
 <tr style="height: 80px;">
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-04.png" width="50" height="73" style="display: block; margin-left: auto; margin-right: auto;"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-05.png" width="50" height="72"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-06.png" width="50" height="71"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-07.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 4: encendidos los segmentos 2, 3, 6 y 7." src="../content/resources/7seg-04.png" width="50" height="73" style="display: block; margin-left: auto; margin-right: auto;"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 5: encendidos los segmentos 1, 3, 4, 6 y 7." src="../content/resources/7seg-05.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 6: encendidos los segmentos 1, 3, 4, 5, 6 y 7." src="../content/resources/7seg-06.png" width="50" height="71"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 7: encendidos los segmentos 1, 2 y 3." src="../content/resources/7seg-07.png" width="50" height="72"></td>
 </tr>
 <tr style="height: 80px;">
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-08.png" width="50" height="74" style="display: block; margin-left: auto; margin-right: auto;"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-09.png" width="50" height="72"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-10.png" width="50" height="72"></td>
-<td style="width: 25%; text-align: center; height: 80px;"><img src="../content/resources/7seg-11.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 8: encendidos los segmentos 1, 2, 3, 4, 5, 6 y 7." src="../content/resources/7seg-08.png" width="50" height="74" style="display: block; margin-left: auto; margin-right: auto;"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra 9: encendidos los segmentos 1, 2, 3, 4, 6 y 7." src="../content/resources/7seg-09.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra A: encendidos los segmentos 1, 2, 3, 5, 6 y 7." src="../content/resources/7seg-10.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center; height: 80px;"><img alt="Cifra b: encendidos los segmentos 3, 4, 5, 6 y 7." src="../content/resources/7seg-11.png" width="50" height="72"></td>
 </tr>
 <tr>
-<td style="width: 25%; text-align: center;"><img src="../content/resources/7seg-12.png" alt="" width="50" height="73"></td>
-<td style="width: 25%; text-align: center;"><img src="../content/resources/seg7-13.png" alt="" width="50" height="72"></td>
-<td style="width: 25%; text-align: center;"><img src="../content/resources/7seg-14.png" alt="" width="50" height="72"></td>
-<td style="width: 25%; text-align: center;"><img src="../content/resources/7seg-15.png" alt="" width="50" height="72"></td>
+<td style="width: 25%; text-align: center;"><img alt="Cifra C: encendidos los segmentos 1, 4, 5 y 6." src="../content/resources/7seg-12.png" width="50" height="73"></td>
+<td style="width: 25%; text-align: center;"><img alt="Cifra d: encendidos los segmentos 2, 3, 4, 5 y 7." src="../content/resources/seg7-13.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center;"><img alt="Cifra E: encendidos los segmentos 1, 4, 5, 6 y 7." src="../content/resources/7seg-14.png" width="50" height="72"></td>
+<td style="width: 25%; text-align: center;"><img alt="Cifra F: encendidos los segmentos 1, 5, 6 y 7." src="../content/resources/7seg-15.png" width="50" height="72"></td>
 </tr>
 </tbody>
 </table>
@@ -112,8 +116,9 @@
 <div class="bloque bloque-teoria"><p class="bloque-titulo">Banco de pruebas del decodificador</p>
 <p>Antes de montar el circuito, comprobad aquí el trabajo de los pasos 4 y 5. El banco <strong>no os da la solución</strong>: dibuja en un display lo que habéis puesto vosotros, al lado de cómo debe verse cada cifra.</p>
 <ul>
-<li><strong>Mis filas de la tabla:</strong> copiad las filas de vuestra tabla (de S1 a S7 en cada cifra) y pulsad «Comprobar mis filas». Podéis comprobar solo las filas que ya tengáis hechas.</li>
-<li><strong>Mis 7 expresiones:</strong> escribid las expresiones que os han salido con Karnaugh y pulsad «Probar las 16 cifras». Veréis lo que mostraría vuestro circuito con cada cifra. Si una cifra sale mal, comparad los dos displays: el segmento que sobra o que falta os dice qué salida (S1 a S7) tenéis que revisar.</li>
+<li><strong>Nuestras filas de la tabla:</strong> copiad las filas de vuestra tabla (de S1 a S7 en cada cifra) y pulsad «Comprobar nuestras filas». Podéis comprobar solo las filas que ya tengáis hechas.</li>
+<li><strong>Nuestras 7 expresiones:</strong> escribid las expresiones que os han salido con Karnaugh y pulsad «Probar las 16 cifras». Veréis lo que mostraría vuestro circuito con cada cifra. Si una cifra sale mal, comparad los dos displays: el segmento que sobra o que falta os dice qué salida (S1 a S7) tenéis que revisar.</li>
+<li><strong>Si solo tienes tus segmentos:</strong> rellena sus columnas o escribe sus expresiones y pulsa las cifras una a una. Compara solo tus segmentos con los del display «Debe verse». Los botones «Comprobar nuestras filas» y «Probar las 16 cifras» necesitan las siete salidas: usadlos cuando juntéis el trabajo de todos.</li>
 </ul>
 <p>El banco no guarda nada: lo que escribáis se pierde al cerrar la página o al apagar el ordenador. Lo que se entrega es vuestro documento <strong>decodificador.pdf</strong>.</p>
 <style>.sda06-sim{width:100%;max-width:100%;border:0;height:960px;display:block}</style>
@@ -121,10 +126,18 @@
 <iframe class="sda06-sim" src="../content/resources/banco_dec7seg.html" name="modo=tabla" title="Banco de pruebas del decodificador de 7 segmentos" width="100%" loading="lazy" style="height:1100px"></iframe>
 <p><a href="#" onclick="var f=this.closest('.bloque').querySelector('iframe'); window.open(f.src+(f.name?'#'+f.name:''),'_blank','noopener'); return false;" rel="noopener">Abrir el banco de pruebas en una pestaña nueva</a></p>
 </div>
-<p>6 - Montar el circuito con las puertas lógicas correspondientes (menú <em>Dibujar → Puertas lógicas, entrada y salida</em>: Inversor, Puerta AND, Puerta OR…), simulando y comprobando el correcto funcionamiento para los 16 casos posibles. Si abajo a la derecha aparece el aviso «conexiones incorrectas», queda algún cable por conectar. Que no aparezca no basta: el simulador no avisa de las entradas del display ni de las de las puertas que queden sueltas. Antes de entregar, comprobad que no queda ningún punto sin cable y probad los 16 casos. <strong>No se pueden usar</strong> los componentes «Añadir decodificador de 7 segmentos», «Añadir ROM» ni «Insertar lógica personalizada»: harían el trabajo por vosotros.</p>
+<p>6 - Montar el circuito con las puertas lógicas correspondientes (menú <em>Dibujar → Puertas lógicas, entrada y salida</em>: Inversor, Puerta AND, Puerta OR…), simulando y comprobando el correcto funcionamiento para los 16 casos posibles. Si abajo a la derecha aparece el aviso «conexiones incorrectas», queda algún cable por conectar. Aunque no salga el aviso, puede quedar algo suelto: el simulador no avisa si falta un cable en el display o en la entrada de una puerta. Repasadlos vosotros y probad los 16 casos antes de entregar. <strong>No se pueden usar</strong> los componentes «Añadir decodificador de 7 segmentos», «Añadir ROM» ni «Insertar lógica personalizada»: harían el trabajo por vosotros.</p>
 <p>7 - Entregar en la tarea «Proyecto · Decodificador para display de 7 segmentos» de Moodle tres cosas: el documento <strong>decodificador.pdf</strong>; el <strong>enlace</strong> del circuito (<em>Archivo → Exportar como enlace… → Copiar al portapapeles</em>), pegado en el texto en línea de la tarea; y el <strong>archivo</strong> del circuito (<em>Archivo → Guardar como…</em>, dejando el nombre que propone el simulador, y OK). El enlace de un circuito grande es muy largo: cópialo entero con el botón. Basta con que lo entregue una persona del equipo: la entrega queda hecha para todo el equipo. No pongáis vuestros nombres ni en el archivo ni dentro del circuito.</p>
 <p><strong>Entrega intermedia, obligatoria:</strong> al final de la primera sesión de montaje, entregad ya el enlace y el archivo, antes de apagar el ordenador, porque al reiniciarlo se borra lo que quede en él. En la sesión siguiente, abrid el enlace de vuestra entrega; si no abre, descargad el archivo de la entrega y usad <em>Archivo → Abrir archivo…</em>. Al terminar, sustituid el enlace y el archivo por los nuevos.</p>
-<p>8 - <strong>Memoria técnica, individual.</strong> Además del proyecto del equipo, cada persona escribe su propia memoria técnica de una página: cómo planificó el equipo el trabajo y qué papel tuviste, qué decisiones de diseño tomasteis, qué resultados obtuvisteis y qué mejorarías. Escríbela sobre la <a href="https://docs.google.com/document/d/1B6wJEiTkP05EBfWHtOTTkeUqfUzqvCPHalI_M1zndeQ/copy" target="_blank" rel="noopener noreferrer">plantilla de la memoria</a> (al abrir el enlace se crea tu propia copia), descárgala en PDF y entrégala en la tarea «Memoria · Decodificador para display de 7 segmentos» de Moodle.</p></div>
+<p>8 - <strong>Memoria técnica, individual.</strong> Una página, sobre la <a href="https://docs.google.com/document/d/1B6wJEiTkP05EBfWHtOTTkeUqfUzqvCPHalI_M1zndeQ/copy" target="_blank" rel="noopener noreferrer">plantilla de la memoria</a>, con estos cuatro apartados:</p>
+<ol>
+<li><strong>Planificación:</strong> cuál fue tu papel, cómo os repartisteis el trabajo (qué hizo cada persona, no solo tú) y en qué orden.</li>
+<li><strong>Decisiones de diseño:</strong> cómo resolvisteis las siete salidas y <strong>por qué así</strong>. Por ejemplo, por qué agrupasteis de esa manera en un mapa.</li>
+<li><strong>Resultados:</strong> qué cifras salen bien y cuáles no, qué falló y cómo lo arreglasteis, con una <strong>imagen del circuito</strong> que se pueda leer. Menciónala en el texto y llama a las salidas igual que en ella.</li>
+<li><strong>Mejora:</strong> una sola, concreta y que se pueda hacer. «Que funcione mejor» no vale.</li>
+</ol>
+<p>Está bien si alguien que no estuvo en tu equipo la entiende sin preguntarte nada. No pongas nombres de compañeros: di «una persona del equipo». Toma notas y guarda la imagen mientras trabajas: en la última clase del proyecto tendrás unos 15 minutos para escribirla.</p>
+<p>Al abrir el enlace de la plantilla se crea tu propia copia. Descárgala en PDF y entrégala en la tarea «Memoria · Decodificador para display de 7 segmentos» de Moodle.</p></div>
 </div>
 </div>
 </article>

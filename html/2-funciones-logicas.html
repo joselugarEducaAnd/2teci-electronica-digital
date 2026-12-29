@@ -60,6 +60,10 @@
 <div id="idevice-mtpmhm5f-27khgyfs2" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5f-27khgyfs2&quot;}">
 <style class="chrome-sda">.exe-content{--chrome:#6b3d94;--chrome-osc:#522975;--chrome-tinte:#f4eff8;--chrome-linea:#d9c9e5}</style><p>Una función lógica es un conjunto de&nbsp;<strong>operaciones booleanas</strong>&nbsp;que se aplican sobre una serie de <strong>variables booleanas</strong> y que dan como resultado un <strong>valor booleano</strong> (verdadero o falso).</p>
 <p>Las funciones lógicas se pueden representar de dos formas distintas: mediante una expresión algebraica o mediante una tabla de verdad.</p>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/frase_expresion_tabla.svg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Un microondas y tres recuadros: la frase; la expresión S = P · T; y la tabla de verdad, con un solo 1, en la fila P = 1 y T = 1." src="../content/resources/frase_expresion_tabla.svg" style="width:100%;max-width:860px"/></a></p>
+<figcaption>De la frase a la función: el microondas calienta si la puerta está cerrada y el temporizador está en marcha. La expresión y la tabla son las dos formas de escribirla. <a href="../content/resources/frase_expresion_tabla.svg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <div class="exe-fx exe-accordion">
 <h2>Expresión algebraica</h2>
 <p>Como ya hemos visto que las operaciones booleanas se representan mediante los símbolos <strong>·</strong>, <strong>+</strong> y&nbsp;<strong><span style="text-decoration: overline;">A</span></strong>, podemos expresar algebraicamente cualquier combinación de operaciones que se nos ocurra. Por ejemplo, esta podría ser una función lógica:</p>
@@ -142,55 +146,14 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5f-ci1enaxnp" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5f-ci1enaxnp&quot;}">
-<p>Como todas las funciones lógicas que se nos ocurran sólo pueden dar los mismos dos resultados (o <strong>verdadero</strong> o <strong>falso</strong>), es fácil ver que habrá muchas funciones lógicas equivalentes entre sí. De entre todas esas funciones lógicas existen <strong>dos</strong> que tienen una estructura algebraica especial y que se denominan formas canónicas de las funciones lógicas. Tienen las siguientes características:</p>
+<p>Una misma tabla de verdad se puede escribir con muchas expresiones. Dos de ellas son especiales porque se copian directamente de la tabla: las <strong>formas canónicas</strong>. Las usarás en casi todos los problemas, justo antes de simplificar. Son estas:</p>
 <p><strong>Primera forma canónica:</strong>&nbsp;la expresión algebraica de la función es una <strong>suma</strong> de <strong>productos lógicos</strong> en los que <strong>intervienen todas las variables de la función</strong>&nbsp;(ya sea de forma directa o negada). A cada uno de esos productos lógicos que contienen todas las variables se le denomina <strong>minitérmino (minterm)</strong>.</p>
-<p><strong>Segunda forma canónica:</strong>&nbsp;la expresión algebraica de la función es un <strong>producto</strong> de <strong>sumas lógicas</strong> en los que <strong>intervienen todas las variables de la función&nbsp;</strong>(ya sea de forma directa o negada). A cada una de esas sumas lógicas que contienen todas las variables se le denomina <strong>maxitérmino (maxterm)</strong>.</p>
+<p><strong>Segunda forma canónica:</strong>&nbsp;la expresión algebraica de la función es un <strong>producto</strong> de <strong>sumas lógicas</strong> en las que <strong>intervienen todas las variables de la función&nbsp;</strong>(ya sea de forma directa o negada). A cada una de esas sumas lógicas que contienen todas las variables se le denomina <strong>maxitérmino (maxterm)</strong>.</p>
 <h1>Obtención de las formas canónicas de una función lógica</h1>
-<p>Podemos obtener las formas canónicas de una función lógica cualquiera tanto a partir de su expresión algebraica como a partir de su tabla de verdad.</p>
+<p>Podemos obtener las formas canónicas de una función a partir de su tabla de verdad, que es lo que harás casi siempre, o a partir de su expresión algebraica.</p>
 <div class="exe-fx exe-accordion">
-<h2>A partir de su forma algebraica</h2>
-<p>Podremos aplicar las propiedades que hemos visto para el álgebra de Boole a la expresión de la función lógica hasta obtener todos los minitérminos (o maxitérminos). Lo vemos con el ejemplo de la función lógica que ya pusimos antes:</p>
-<p class="formula-bloque">\[S=A\cdot (\overline{B}+ \overline{C})+\overline{A\cdot B}\cdot C\]</p>
-<p>Vamos a ir aplicando axiomas y leyes poco a poco hasta obtener una suma de minitérminos (primera forma canónica).</p>
-<p><strong>Primer paso:</strong></p>
-<ul>
-<li>Aplicamos la propiedad distributiva en el primer término:</li>
-</ul>
-<p class="formula-bloque">\[A\cdot (\overline{B}+ \overline{C}) = A\cdot \overline{B} + A\cdot \overline{C}\]</p>
-<ul>
-<li>Aplicamos la ley de Morgan del producto en el segundo término:</li>
-</ul>
-<p class="formula-bloque">\[\overline{A\cdot B}\cdot C=(\overline{A}+\overline{B})\cdot C\]</p>
-<p>La función quedaría así:</p>
-<p class="formula-bloque">\[\begin{matrix}S=A\cdot \overline{B} + A\cdot \overline{C}+\\+(\overline{A}+\overline{B})\cdot C\end{matrix}\]</p>
-<p>Segundo paso:</p>
-<ul>
-<li>Aplicamos la propiedad distributiva del producto al tercer término de la función:</li>
-</ul>
-<p class="formula-bloque">\[(\overline{A}+\overline{B})\cdot C=\overline{A}\cdot C+\overline{B}\cdot C\]</p>
-<p>La función queda ahora así:</p>
-<p class="formula-bloque">\[\begin{matrix}S=A\cdot \overline{B} + A\cdot \overline{C}+\\+\overline{A}\cdot C+\overline{B}\cdot C\end{matrix}\]</p>
-<p><strong>Tercer paso:</strong></p>
-<p>Hasta ahora ya hemos conseguido tener una <strong>suma de productos</strong>, estamos cerca de la primera forma canónica pero necesitamos que, en los productos, <strong>aparezcan las tres variables lógicas</strong>, no solo dos. Para añadir en cada producto la variable que falta, podemos aprovechar la ley del <strong>elemento</strong> <strong>complementario de la suma</strong> (<strong>A + <span style="text-decoration: overline;">A</span> = 1</strong>). En efecto, podemos multiplicar cualquiera de los productos que tenemos por una expresión que valga 1 (por lo que no afecta al resultado) pero que añada la variable lógica que nos falte.&nbsp;</p>
-<ul>
-<li>Multiplicamos el primer término por&nbsp;<strong>C +&nbsp;<span style="text-decoration: overline;">C</span></strong>&nbsp;y aplicamos la propiedad <strong>distributiva</strong>&nbsp;y la <strong>conmutativa</strong>:</li>
-</ul>
-<p class="formula-bloque">\[\begin{matrix}A\cdot \overline{B} = A\cdot \overline{B}\cdot (C+\overline{C})=\\=A\cdot \overline{B}\cdot C+A\cdot \overline{B}\cdot \overline{C}\end{matrix}\]</p>
-<ul>
-<li>Multiplicamos el segundo y el tercer término por&nbsp;<strong>B +&nbsp;<span style="text-decoration: overline;">B</span></strong> y aplicamos la propiedad&nbsp;<strong>distributiva</strong>&nbsp;y la <strong>conmutativa</strong>:</li>
-</ul>
-<p class="formula-bloque">\[\begin{matrix}A\cdot \overline{C}=A\cdot \overline{C}\cdot(B+\overline{B})=\\=A\cdot B\cdot \overline{C}+A\cdot \overline{B}\cdot \overline{C}\\[6pt] \overline{A}\cdot C=\overline{A}\cdot C \cdot(B+\overline{B})=\\=\overline{A}\cdot B\cdot C + \overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
-<ul>
-<li>Multiplicamos el cuarto término por&nbsp;<strong>A +&nbsp;<span style="text-decoration: overline;">A</span></strong> y aplicamos la propiedad&nbsp;<strong>distributiva</strong>&nbsp;y la <strong>conmutativa</strong>:</li>
-</ul>
-<p class="formula-bloque">\[\begin{matrix}\overline{B}\cdot C = \overline{B}\cdot C\cdot (A+\overline{A})=\\=A\cdot \overline{B}\cdot C+\overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
-<p>La función lógica tendrá ya por lo tanto forma de <strong>suma de minitérminos</strong>.</p>
-<p class="formula-bloque">\[\begin{matrix}S=A\cdot \overline{B}\cdot C+A\cdot \overline{B}\cdot \overline{C} +\\+ A\cdot B\cdot \overline{C}+A\cdot \overline{B}\cdot \overline{C}+\\+\overline{A}\cdot B\cdot C + \overline{A}\cdot \overline{B}\cdot C+\\+A\cdot \overline{B}\cdot C+\overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
-<p>Eso sí, si te fijas, <strong>algunos minitérminos están repetidos</strong>. Se pueden eliminar los duplicados sin problemas aprovechando la idempotencia de la suma (A + A = A), por lo que ya podemos escribir directamente la <strong>primera forma canónica de esta función</strong>:</p>
-<p class="formula-bloque">\[\begin{matrix}1^{a}FC: \ \ S=A\cdot \overline{B}\cdot C+\\+A\cdot \overline{B}\cdot \overline{C} + A\cdot B\cdot \overline{C}+\\+\overline{A}\cdot B\cdot C + \overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
-<p>Para conseguir la segunda forma canónica a partir de la expresión algebraica, tendríamos que haber actuado de forma análoga, aplicado propiedades del álgebra de Boole pero ahora buscando obtener <strong>sumas de maxitérminos.</strong> Este proceso es intuitivamente más complicado y <strong>no os recomiendo intentarlo.</strong> En su lugar, es más sencillo obtener la <strong>tabla de verdad</strong> de la función lógica a partir de la primera forma canónica y, a partir de la tabla, será sencillo escribir directamente la segunda forma canónica.</p>
 <h2>A partir de su tabla de verdad</h2>
-<p>Obtener las formas canónicas de una función a partir de su tabla de verdad es un proceso mucho más automático y sencillo que hacerlo a partir de su expresión algebraica. Tan solo hay que seguir una serie de pasos ordenados que, además, son los mismos para las dos formas canónicas pero utilizando la dualidad entre ellas:</p>
+<p>Obtener las formas canónicas de una función a partir de su tabla de verdad es un proceso automático y sencillo. Tan solo hay que seguir una serie de pasos ordenados que, además, son los mismos para las dos formas canónicas pero utilizando la dualidad entre ellas:</p>
 <table class="tabla-datos">
 <thead>
 <tr>
@@ -454,6 +417,47 @@
 <p class="formula-bloque">\[\begin{matrix}2^{a}FC: \ \ S=(A+ B+ C)\cdot\\\cdot(A+ \overline{B}+ C) \cdot (\overline{A}+ \overline{B}+ \overline{C})\end{matrix}\]</p>
 <p>Los maxitérminos se denotan por <strong>M<sub>i</sub></strong>, donde i es el <strong>índice de la fila</strong> de la tabla de verdad a la que corresponden. Así, la forma canónica anterior puede expresarse, de forma mucho más compacta, así:</p>
 <p class="formula-bloque">\[\begin{matrix}2^{a}FC: \ \ S= M_{0}\cdot M_{2}\cdot\\\cdot M_{7}=\prod M(0,2,7)\end{matrix}\]</p>
+<h2>A partir de su forma algebraica</h2>
+<p>También puedes llegar a la primera forma canónica sin hacer la tabla, aplicando las leyes de Boole. Lo vemos con la función del principio de la página:</p>
+<p class="formula-bloque">\[S=A\cdot (\overline{B}+ \overline{C})+\overline{A\cdot B}\cdot C\]</p>
+<p>Vamos a ir aplicando axiomas y leyes poco a poco hasta obtener una suma de minitérminos (primera forma canónica).</p>
+<p><strong>Primer paso:</strong></p>
+<ul>
+<li>Aplicamos la propiedad distributiva en el primer término:</li>
+</ul>
+<p class="formula-bloque">\[A\cdot (\overline{B}+ \overline{C}) = A\cdot \overline{B} + A\cdot \overline{C}\]</p>
+<ul>
+<li>Aplicamos la ley de Morgan del producto en el segundo término:</li>
+</ul>
+<p class="formula-bloque">\[\overline{A\cdot B}\cdot C=(\overline{A}+\overline{B})\cdot C\]</p>
+<p>La función quedaría así:</p>
+<p class="formula-bloque">\[\begin{matrix}S=A\cdot \overline{B} + A\cdot \overline{C}+\\+(\overline{A}+\overline{B})\cdot C\end{matrix}\]</p>
+<p>Segundo paso:</p>
+<ul>
+<li>Aplicamos la propiedad distributiva del producto al tercer término de la función:</li>
+</ul>
+<p class="formula-bloque">\[(\overline{A}+\overline{B})\cdot C=\overline{A}\cdot C+\overline{B}\cdot C\]</p>
+<p>La función queda ahora así:</p>
+<p class="formula-bloque">\[\begin{matrix}S=A\cdot \overline{B} + A\cdot \overline{C}+\\+\overline{A}\cdot C+\overline{B}\cdot C\end{matrix}\]</p>
+<p><strong>Tercer paso:</strong></p>
+<p>Hasta ahora ya hemos conseguido tener una <strong>suma de productos</strong>, estamos cerca de la primera forma canónica pero necesitamos que, en los productos, <strong>aparezcan las tres variables lógicas</strong>, no solo dos. Para añadir en cada producto la variable que falta, podemos aprovechar la ley del <strong>elemento</strong> <strong>complementario de la suma</strong> (<strong>A + <span style="text-decoration: overline;">A</span> = 1</strong>). En efecto, podemos multiplicar cualquiera de los productos que tenemos por una expresión que valga 1 (por lo que no afecta al resultado) pero que añada la variable lógica que nos falte.&nbsp;</p>
+<ul>
+<li>Multiplicamos el primer término por&nbsp;<strong>C +&nbsp;<span style="text-decoration: overline;">C</span></strong>&nbsp;y aplicamos la propiedad <strong>distributiva</strong>&nbsp;y la <strong>conmutativa</strong>:</li>
+</ul>
+<p class="formula-bloque">\[\begin{matrix}A\cdot \overline{B} = A\cdot \overline{B}\cdot (C+\overline{C})=\\=A\cdot \overline{B}\cdot C+A\cdot \overline{B}\cdot \overline{C}\end{matrix}\]</p>
+<ul>
+<li>Multiplicamos el segundo y el tercer término por&nbsp;<strong>B +&nbsp;<span style="text-decoration: overline;">B</span></strong> y aplicamos la propiedad&nbsp;<strong>distributiva</strong>&nbsp;y la <strong>conmutativa</strong>:</li>
+</ul>
+<p class="formula-bloque">\[\begin{matrix}A\cdot \overline{C}=A\cdot \overline{C}\cdot(B+\overline{B})=\\=A\cdot B\cdot \overline{C}+A\cdot \overline{B}\cdot \overline{C}\\[6pt] \overline{A}\cdot C=\overline{A}\cdot C \cdot(B+\overline{B})=\\=\overline{A}\cdot B\cdot C + \overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
+<ul>
+<li>Multiplicamos el cuarto término por&nbsp;<strong>A +&nbsp;<span style="text-decoration: overline;">A</span></strong> y aplicamos la propiedad&nbsp;<strong>distributiva</strong>&nbsp;y la <strong>conmutativa</strong>:</li>
+</ul>
+<p class="formula-bloque">\[\begin{matrix}\overline{B}\cdot C = \overline{B}\cdot C\cdot (A+\overline{A})=\\=A\cdot \overline{B}\cdot C+\overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
+<p>La función lógica tendrá ya por lo tanto forma de <strong>suma de minitérminos</strong>.</p>
+<p class="formula-bloque">\[\begin{matrix}S=A\cdot \overline{B}\cdot C+A\cdot \overline{B}\cdot \overline{C} +\\+ A\cdot B\cdot \overline{C}+A\cdot \overline{B}\cdot \overline{C}+\\+\overline{A}\cdot B\cdot C + \overline{A}\cdot \overline{B}\cdot C+\\+A\cdot \overline{B}\cdot C+\overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
+<p>Eso sí, si te fijas, <strong>algunos minitérminos están repetidos</strong>. Se pueden eliminar los duplicados sin problemas aprovechando la idempotencia de la suma (A + A = A), por lo que ya podemos escribir directamente la <strong>primera forma canónica de esta función</strong>:</p>
+<p class="formula-bloque">\[\begin{matrix}1^{a}FC: \ \ S=A\cdot \overline{B}\cdot C+\\+A\cdot \overline{B}\cdot \overline{C} + A\cdot B\cdot \overline{C}+\\+\overline{A}\cdot B\cdot C + \overline{A}\cdot \overline{B}\cdot C\end{matrix}\]</p>
+<p>Para la segunda forma canónica habría que hacer lo mismo buscando un <strong>producto de maxitérminos</strong>. Es un camino largo y es fácil equivocarse. No lo uses: saca la segunda forma canónica de la tabla de verdad.</p>
 </div>
 </div>
 </div>
@@ -482,7 +486,14 @@
 <li>Obtener la primera forma canónica aplicando las propiedades del álgebra de Boole.</li>
 <li>Escribir la tabla de verdad correspondiente a esta función lógica.</li>
 <li>Obtener la segunda forma canónica de la función.</li>
-</ol></div>
+</ol>
+<p><strong>Cómo sabes si está bien.</strong> Junta los números de fila de la primera forma y los de la segunda: tienen que salir los 16, del 0 al 15, sin repetir ninguno.</p>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 1</h2>
+<p>Primera forma canónica: S = ∑m(2, 4, 6, 10, 12, 13, 14, 15).</p>
+<p>Segunda forma canónica: S = ∏M(0, 1, 3, 5, 7, 8, 9, 11).</p>
+<p>En la tabla, S vale 1 en las filas de la primera y 0 en las de la segunda.</p>
+</div></div>
 <div class="bloque bloque-actividad"><p class="bloque-titulo">Ejercicio 2</p><p>Dada la siguiente tabla de verdad:</p>
 <table class="tabla-datos">
 <thead>
@@ -609,7 +620,13 @@
 </tr>
 </tbody>
 </table>
-<p>Escribir la primera y la segunda formas canónicas de la función lógica correspondiente a esa tabla.</p></div>
+<p>Escribir la primera y la segunda formas canónicas de la función lógica correspondiente a esa tabla.</p>
+<p><strong>Cómo sabes si está bien.</strong> Junta los números de fila de la primera forma y los de la segunda: tienen que salir los 16, del 0 al 15, sin repetir ninguno.</p>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 2</h2>
+<p>Primera forma canónica: S = ∑m(2, 5, 6, 7, 10, 11, 12, 14).</p>
+<p>Segunda forma canónica: S = ∏M(0, 1, 3, 4, 8, 9, 13, 15).</p>
+</div></div>
 </div>
 </div>
 </article>

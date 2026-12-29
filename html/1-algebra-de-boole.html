@@ -63,7 +63,7 @@
 <li><strong>Lógica positiva:</strong> se asocia el número <strong>1</strong> a un valor <strong>alto</strong> de tensión y el <strong>0</strong> a un valor <strong>bajo</strong>.</li>
 <li><strong>Lógica negativa:</strong> se asocia el número <strong>1</strong> a un valor <strong>bajo</strong> de tensión y el <strong>0</strong> a un valor <strong>alto</strong>.</li>
 </ul>
-<p>En realidad, los niveles altos y bajos no se definen por un único valor de voltaje, sino por una franja o zona en la que podemos considerar que tenemos un valor alto o bajo. Por ejemplo, en el caso de los circuitos TTL (transistor-transistor logic), si se aplica una tensión que varía entre 2,4 V y 5 V se interpreta como un nivel <strong>alto</strong>, mientras que, si se aplica una tensión de entre 0 V y 0,8 V se interpreta como un nivel <strong>bajo</strong>.</p>
+<p>En realidad, los niveles altos y bajos no se definen por un único valor de voltaje, sino por una franja o zona en la que podemos considerar que tenemos un valor alto o bajo. Por ejemplo, en el caso de los circuitos TTL (transistor-transistor logic), si se aplica una tensión que varía entre 2 V y 5 V se interpreta como un nivel <strong>alto</strong>, mientras que, si se aplica una tensión de entre 0 V y 0,8 V se interpreta como un nivel <strong>bajo</strong>.</p>
 <h1>Operaciones booleanas</h1>
 <p>A dichas variables booleanas se les pueden aplicar una serie de <strong>operaciones del álgebra de Boole</strong>, que dan como resultado otras variables también booleanas. Las tres operaciones básicas que se pueden utilizar en el álgebra de Boole son las siguientes:</p>
 <ul>
@@ -83,6 +83,10 @@
 </li>
 <li><strong>Negación lógica (no):</strong> esta operación se aplica sobre una variable lógica y cambia su valor al contrario. Es decir, si la variable era verdadera la cambia a falsa y si era falsa la cambia a verdadera. Esta operación no tiene equivalente en el álgebra numérica habitual y se representa mediante una barra horizontal sobre la variable que se va a negar (<strong><span style="text-decoration: overline;">A</span></strong>).</li>
 </ul>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/boole_interruptores.svg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Tres circuitos con una lámpara. Dos pulsadores en serie: se enciende si pulsas A y B. Dos en paralelo: se enciende si pulsas A, B o los dos. Uno normalmente cerrado: está encendida y se apaga al pulsar A." src="../content/resources/boole_interruptores.svg" style="width:100%;max-width:860px"/></a></p>
+<figcaption>Producto, suma y negación con pulsadores, dibujados sin pulsar. Pulsado vale 1; lámpara encendida vale 1. <a href="../content/resources/boole_interruptores.svg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 </div>
 </div>
 </article><article id="block-mtpmhm5f-3wc4vrizy" class="box">
@@ -93,8 +97,8 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5f-d1kxqibi1" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5f-d1kxqibi1&quot;}">
-<p>Para definir el álgebra de Boole se parte de una serie de axiomas necesarios, a partir de los cuales se pueden deducir ciertos teoremas. Tenemos que conocer tanto los axiomas como los teoremas para poder operar correctamente y, sobre todo, simplificar las funciones lógicas.</p>
-<p>Como existe un principio llamado <strong>principio de dualidad,</strong> que dice que&nbsp;a toda relación o ley lógica le corresponderá su <strong>dual</strong>, formada mediante el <strong>intercambio de los operadores&nbsp;suma</strong>&nbsp;con los de&nbsp;<strong>producto</strong>, y del <strong>elemento 1</strong> con el <strong>0</strong>. Por lo tanto, podemos estudiar los axiomas y los teoremas en paralelo para la suma y para el producto lógico, pues son análogos aplicando la dualidad entre unos y otros.</p>
+<p>Estas son las reglas para operar con ceros y unos. Las usarás para acortar expresiones: cuanto más corta es la expresión, menos puertas necesita el circuito. No hace falta que las demuestres; sí que las reconozcas y las apliques.</p>
+<p>Cada ley tiene una pareja. Se obtiene cambiando las sumas por productos, los productos por sumas, los 0 por 1 y los 1 por 0. Por ejemplo, la pareja de A + 0 = A es A · 1 = A. Esto se llama <strong>principio de dualidad</strong>. Por eso la tabla tiene dos columnas: si sabes una, sabes la otra.</p>
 <h1>Axiomas</h1>
 <table class="tabla-datos">
 <thead>

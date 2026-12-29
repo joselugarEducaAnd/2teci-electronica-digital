@@ -57,17 +57,9 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5g-vzzk302m5" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-vzzk302m5&quot;}">
-<style class="chrome-sda">.exe-content{--chrome:#6b3d94;--chrome-osc:#522975;--chrome-tinte:#f4eff8;--chrome-linea:#d9c9e5}</style><p>Son aquellos circuitos que se construyen con las <strong>puertas lógicas</strong> descritas anteriormente. Se les llama <strong>combinacionales</strong> porque <strong>la salida depende únicamente de las distintas combinaciones entre las entradas y no de estados anteriores ni del tiempo.</strong></p>
-<p>El <strong>diseño</strong> de circuitos combinacionales implica varios pasos que se centran en definir la función de salida deseada y luego implementar esa función utilizando <strong>componentes lógicos</strong>. Los pasos típicos en el diseño de circuitos combinacionales son los siguientes:</p>
-<ul>
-<li><strong>Requisitos del sistema:</strong>&nbsp;comprender completamente los requisitos del sistema y las especificaciones de entrada/salida. Esto implica identificar las <strong>señales de entrada</strong>, las <strong>señales de salida</strong> y las <strong>relaciones lógicas</strong> entre ellas. Esta etapa es crucial y será posiblemente la parte más complicada a la hora de resolver los problemas de circuitos combinacionales. Es importante entender perfectamente los enunciados y ser metódicos para tener en cuenta todas las posibilidades.</li>
-<li><strong>Tabla de verdad:</strong> crear una tabla de verdad que muestre todas las posibles combinaciones de entrada junto con los valores de salida correspondientes. Si se ha realizado correctamente el paso anterior, esto será una simple formalidad.</li>
-<li><strong>Expresión algebraica booleana:</strong>&nbsp;utilizando la tabla de verdad, desarrollar una expresión booleana que describa la función de salida en términos de las señales de entrada. Esto suele implicar <strong>simplificar la expresión booleana utilizando técnicas como el álgebra booleana o mapas de Karnaugh. </strong>Lo más normal será usar el método de Karnaugh, pues ya contaremos con la tabla de verdad del problema.</li>
-<li><strong>Diagrama del circuito lógico:</strong>&nbsp;utilizar la <strong>expresión booleana simplificada</strong> para diseñar un diagrama de circuito lógico que represente la función de salida deseada. Esto implica seleccionar y conectar componentes lógicos como puertas AND, OR, NOT, XOR, etc., según sea necesario para implementar la función lógica. En el caso de resolución de problemas en este curso, normalmente podremos diseñarlo todo usando solo las puertas lógicas básicas (AND, OR y NOT) siguiendo simplemente el orden de operaciones que nos dicte la expresión algebraica, aunque es posible que tengamos que usar solo puertas NAND (o solo puertas NOR) <strong>si el problema nos lo indica</strong>.</li>
-<li><strong>Simulación y verificación:</strong>&nbsp;utilizar herramientas de simulación para verificar el diseño del circuito combinacional y asegurarse de que produce los resultados esperados para todas las combinaciones de entrada posibles. Haremos algunas prácticas en las que simularemos nuestros circuitos una vez diseñados usando diferentes herramientas.</li>
-<li><strong>Implementación física:</strong> una vez que el diseño ha sido simulado y verificado, se procede a la implementación física del circuito combinacional utilizando componentes electrónicos reales, como transistores, resistencias, circuitos integrados con puertas lógicas, etc. Esto puede implicar <strong>diseñar una placa de circuito impreso (PCB)</strong> o integrar el diseño en un chip de silicio, según sea necesario. Nosotros en el instituto podríamos diseñar y construir una PCB, pues es una tecnología que puede realizarse de forma "artesanal", pero no implementar un diseño en chip de silicio, para lo que se necesitan grandes instalaciones industriales.</li>
-</ul>
-<p>Ya sabemos hacer muchas de las fases del diseño de circuitos combinacionales. En lo que queda completaremos lo que necesitamos para resolver completamente problemas de circuitos.</p>
+<style class="chrome-sda">.exe-content{--chrome:#6b3d94;--chrome-osc:#522975;--chrome-tinte:#f4eff8;--chrome-linea:#d9c9e5}</style><p>Un <strong>circuito combinacional</strong> está hecho con puertas lógicas y su salida depende únicamente de las entradas de ese momento: no recuerda nada.</p>
+<p>Diseñarlo es recorrer siempre el mismo camino: entender el enunciado, hacer la tabla de verdad, simplificar, dibujar el circuito y comprobarlo. Lo más difícil suele ser lo primero: leer bien el enunciado y no olvidar ningún caso. Lo harás con un caso completo al final de esta página.</p>
+<p>Antes verás el camino contrario: sacar la función y la tabla de verdad de un circuito ya dibujado.</p>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-97om0nzjl" class="box">
@@ -81,9 +73,9 @@
 <p>Dado un circuito combinacional, podemos obtener su función lógica directamente siguiendo las salidas de cada puerta. Para hacer el proceso lo más metódico posible y evitar en la medida de lo posible errores, identificaremos la salida de cada puerta lógica con una <strong>variable booleana X<sub>i</sub> </strong>e iremos dándoles valores por orden hasta obtener la expresión final de la salida S.</p>
 <p>Vamos a resolver un ejemplo para comprender mejor la metodología.</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p>Dado el siguiente circuito combinacional:</p>
-<p><img src="../content/resources/EjCirc1-01.png" alt="" width="601" height="215" style="display: block; margin-left: auto; margin-right: auto;">Obtener la expresión algebraica de su función lógica.</p></div>
+<p><img alt="Circuito con entradas A, B y C. A y B entran en una AND. B, además, pasa por una NOT y entra directa en una OR junto con C negada. La salida de la OR y B negada entran en otra AND. Las salidas de las dos AND van a una OR, que da S." src="../content/resources/EjCirc1-01.png" width="601" height="215" style="display: block; margin-left: auto; margin-right: auto;">Obtener la expresión algebraica de su función lógica.</p></div>
 <p>Primero asignamos una variable booleana X<sub>i</sub> a la salida de cada puerta lógica del circuito (la salida de la última puerta ya es "S", por lo que no hace falta asignarle ninguna X<sub>i</sub>):</p>
-<p><img src="../content/resources/EjerCirc1-02.png" alt="" width="601" height="204" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="El mismo circuito con un nombre en cada salida: X1, la primera AND; X2, B negada; X3, C negada; X4, la OR de B y X3; X5, la AND de X2 y X4." src="../content/resources/EjerCirc1-02.png" width="601" height="204" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Escribimos la expresión lógica de cada X<sub>i</sub> según las entradas de sus puertas:</p>
 <ul>
 <li>X<sub>1</sub> = A · B</li>
@@ -109,9 +101,9 @@
 <p>Sin embargo, hay una forma más sencilla de obtener la tabla de verdad directamente, utilizando las variables lógicas intermedias X<sub>i</sub> que ya utilizamos en la sección anterior. Como cada X<sub>i</sub> tiene una expresión muy simple, es sencillo y rápido ir calculando sus valores para cada fila de la tabla de verdad. Una vez se tengan todas calculadas, será igual de sencillo calcular la salida "S".</p>
 <p>Como antes, lo veremos más claro con un ejemplo. Utilizaremos el mismo circuito de antes.</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p>Dado el siguiente circuito combinacional:</p>
-<p><img src="../content/resources/EjCirc1-01.png" alt="" width="601" height="215" style="display: block; margin-left: auto; margin-right: auto;">Obtener su tabla de verdad.</p></div>
+<p><img alt="Circuito con entradas A, B y C. A y B entran en una AND. B, además, pasa por una NOT y entra directa en una OR junto con C negada. La salida de la OR y B negada entran en otra AND. Las salidas de las dos AND van a una OR, que da S." src="../content/resources/EjCirc1-01.png" width="601" height="215" style="display: block; margin-left: auto; margin-right: auto;">Obtener su tabla de verdad.</p></div>
 <p>Como hicimos antes, asignamos una variable booleana X<sub>i</sub> a la salida de cada puerta lógica del circuito:</p>
-<p><img src="../content/resources/EjerCirc1-02.png" alt="" width="601" height="204" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="El mismo circuito con un nombre en cada salida: X1, la primera AND; X2, B negada; X3, C negada; X4, la OR de B y X3; X5, la AND de X2 y X4." src="../content/resources/EjerCirc1-02.png" width="601" height="204" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Escribimos la tabla de verdad, incluyendo una columna para cada una de las X<sub>i</sub>:</p>
 <table class="tabla-datos">
 <thead>
@@ -221,7 +213,7 @@
 <p>Rellenamos la tabla <strong>columna a columna</strong>, cada X<sub>i</sub> a partir de las columnas que ya tenemos (despliega cada paso para ver la tabla en ese momento):</p>
 <div class="exe-fx exe-accordion">
 <h2>Paso 1 · X<sub>1</sub> = A · B</h2>
-<p>Vamos rellenando cada columna evaluando la expresión que corresponda para todas las filas. Por ejemplo, como <strong>X<sub>1</sub> = A · B</strong>, podemos rellenar rápidamente su columna fijándonos únicamente en las valores de <strong>A</strong> y <strong>B</strong> y <strong>multiplicándolos</strong> (0 · 0 = 0 · 1 = 1 · 0 = 0, 1 · 1 = 1):</p>
+<p>Vamos rellenando cada columna evaluando la expresión que corresponda para todas las filas. Por ejemplo, como <strong>X<sub>1</sub> = A · B</strong>, podemos rellenar rápidamente su columna fijándonos únicamente en los valores de <strong>A</strong> y <strong>B</strong> y <strong>multiplicándolos</strong> (0 · 0 = 0 · 1 = 1 · 0 = 0, 1 · 1 = 1):</p>
 <table class="tabla-datos">
 <thead>
 <tr>
@@ -904,6 +896,10 @@
 </ul>
 <p>Lo vemos con un problema completo, paso a paso:</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p><strong>Enunciado:</strong> una cinta transportadora lleva cajas hasta una mesa de embalaje. Su motor (M) se pone en marcha cuando un sensor detecta una caja al principio de la cinta (C) o cuando el operario mantiene pulsado el botón de avance (P), pero nunca si el sensor del final de la cinta detecta que la mesa está ocupada (F), para que no se caigan las cajas. Diseña el circuito de control.</p>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/cinta_embalaje.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Cinta transportadora con una caja de cartón al principio, un sensor en cada extremo, un botón verde en un poste y el motor debajo; al final hay una mesa de embalaje vacía." src="../content/resources/cinta_embalaje.jpg" style="width:100%;max-width:680px"/></a></p>
+<figcaption>La cinta del ejemplo: sensor al principio (C), sensor junto a la mesa (F), botón de avance (P) y motor (M). Imagen generada con IA (Gemini), retocada y revisada por mí. <a href="../content/resources/cinta_embalaje.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
 <p><strong>1 - Planteamiento.</strong> Hay tres entradas y una salida. Con lógica positiva: C = 1 si hay una caja al principio; P = 1 si el botón está pulsado; F = 1 si la mesa está ocupada; y M = 1 si el motor funciona. Con tres variables, la tabla tiene 2<sup>3</sup> = 8 filas.</p>
 <p><strong>2 - Tabla de verdad.</strong> Se lee el enunciado condición a condición. Si F = 1, el motor no arranca nunca: M = 0 en las filas 1, 3, 5 y 7. Si F = 0, arranca cuando C = 1 o P = 1 (filas 2, 4 y 6); en la fila 0 no hay caja ni botón pulsado y M = 0.</p>
 <table class="tabla-datos">

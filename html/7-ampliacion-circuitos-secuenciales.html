@@ -162,13 +162,13 @@
 </li>
 </ul>
 <p>Si representamos una señal de reloj frente al tiempo, podemos identificar los diferentes niveles y flancos en esta imagen:</p>
-<p><img src="../content/resources/senal-reloj.jpeg" width="651" height="222" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Señal de reloj: onda cuadrada con el nivel alto (1), el nivel bajo (0), el flanco de subida, de 0 a 1, y el de bajada, de 1 a 0." src="../content/resources/senal-reloj.jpeg" width="651" height="222" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h1>Biestables asíncronos</h1>
 <div class="exe-fx exe-accordion">
 <h2>Biestable R-S</h2>
 <p>Es un circuito que puede construirse con dos puertas NOR o con dos puertas NAND cuyas salidas se realimentan de una a otra. El de la figura es el de puertas NOR. Funciona igual que el que has montado con NAND, pero sus entradas actúan cuando valen 1: por eso aquí el reposo es R = S = 0 y la combinación que no se usa es R = S = 1.</p>
 <p>En el circuito tenemos dos entradas <strong>S</strong><strong> (set)</strong> y <strong>R</strong> <strong>(reset)</strong>, y dos salidas: <strong>Q</strong> y su contraria, <strong><span style="text-decoration: overline;">Q</span></strong>.</p>
-<p><img src="../content/resources/biest-rs.png" alt="" width="831" height="242" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Biestable R-S con dos NOR cruzadas, su símbolo y su tabla: R = 0 y S = 0, memoria; S = 1, pasa a 1; R = 1, pasa a 0; las dos a 1, incoherente." src="../content/resources/biest-rs.png" width="831" height="242" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>En la tabla, Q<sub>t</sub> es el valor que toma la salida Q al aplicar las entradas, y Q<sub>t-1</sub>, el valor que tenía <strong>antes</strong>.</p>
 <p>El funcionamiento es el siguiente:</p>
 <ul>
@@ -188,14 +188,14 @@
 <li>Cuando el biestable no está habilitado <strong>(E = 0)</strong> mantiene (<strong>memoriza</strong>) su valor anterior, aunque cambie la entrada D.</li>
 </ul>
 <p>Está construido a partir de un latch R-S, pero nos permite eliminar la posibilidad de alcanzar el estado prohibido de los biestables R-S.</p>
-<p><img src="../content/resources/biest-d-nivel.png" alt="" width="800" height="217" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Biestable D por nivel: D y D negada llegan, a través de dos AND con E, a la S y a la R de un biestable R-S. Tabla: con E = 0, memoria; con E = 1, la salida copia D." src="../content/resources/biest-d-nivel.png" width="800" height="217" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Si la entrada E del biestable la conectamos a la señal del reloj (clock - CLK), funcionará de forma síncrona:</p>
 <ul>
 <li>Cuando el reloj valga "1", el biestable tomará el valor que tenga puesto en ese momento en la entrada D.</li>
 <li>Cuando el reloj valga "0", el biestable mantendrá su último valor, sea cual sea el valor de D.</li>
 </ul>
 <p>Podemos representar un cronograma de ejemplo para ver cómo iría cambiando cada señal según el momento:</p>
-<p><img src="../content/resources/crono-d.png" alt="" width="300" height="231" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Cronograma de E, D y Q. Mientras E vale 1, Q copia D; mientras E vale 0, Q no cambia aunque cambie D." src="../content/resources/crono-d.png" width="300" height="231" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
 <h1>Biestables síncronos por flanco (flip-flops)</h1>
 <div class="exe-fx exe-accordion">
@@ -203,14 +203,14 @@
 <p>En un biestable tipo D activado por flanco, <strong>el valor presente en la entrada D&nbsp;se copia en la salida cuando el reloj hace un flanco ascendente o descendente</strong> (según el tipo de flip-flop) y <strong>se mantiene hasta el siguiente flanco</strong> (independientemente de lo que haga la señal de entrada).</p>
 <p>Es el elemento básico de memorización de 1 bit.</p>
 <p>Se puede construir un flip-flop tipo D a partir de dos biestables tipo D síncronos por nivel, como el que acabas de ver.</p>
-<p><img src="../content/resources/biest-d-sinc.png" width="852" height="221" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Biestable D por flanco de subida: dos biestables D por nivel en fila; el reloj llega negado al primero y directo al segundo. Tabla: en el flanco de subida, Q toma el valor de D." src="../content/resources/biest-d-sinc.png" width="852" height="221" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Aquí tienes un cronograma de ejemplo de funcionamiento de este biestable:</p>
-<p><img src="../content/resources/crono-d-sinc.png" width="649" height="202" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Cronograma de CLK, D y Q. Q solo cambia en los flancos de subida, cuando toma el valor de D; los cambios de D entre dos flancos no le afectan." src="../content/resources/crono-d-sinc.png" width="649" height="202" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Cuando se produce un flanco de subida, a la salida Q se copia el dato que tenemos en la entrada D y el resto del tiempo se mantiene el dato que teníamos almacenado (por eso se considera la unidad básica de memoria)</p>
 <h2>Biestable tipo J-K</h2>
 <p>Tiene un funcionamiento similar al RS, pero la entrada K actúa para el borrado (Reset) y la J para la puesta a 1 (Set). La única diferencia es que se elimina la condición "prohibida" en la que tenemos R y S puestos a 1. En el caso de este biestable, cuando J = K = 1, se produce un <strong>volteo</strong>, es decir, en el siguiente ciclo de reloj el flip-flop <strong>cambia a su estado opuesto.</strong> Esto se llama&nbsp;<strong>basculación (toggle)</strong> y es un efecto muy útil en los contadores y en otros circuitos secuenciales.</p>
 <p>Este biestable puede construirse a partir de un tipo D síncrono por flanco, añadiéndole el circuito lógico correspondiente:</p>
-<p><img src="../content/resources/biest-jk.png" width="905" height="248" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Biestable J-K hecho con un biestable D, tres NAND y una NOT, su símbolo y su tabla: 00, memoria; 01, pasa a 0; 10, pasa a 1; 11, cambia al valor contrario." src="../content/resources/biest-jk.png" width="905" height="248" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Si escribimos la tabla de verdad de la señal "D" en función de las entradas J y K y de la salida Q en el estado anterior, podemos obtener la función lógica y entender el circuito lógico que hemos dibujado en la figura anterior:</p>
 <table class="tabla-datos">
 <thead>
@@ -277,16 +277,16 @@
 <p>Y, manipulando esa expresión, podemos obtener la expresión para implementar con puertas NAND:</p>
 <p class="formula-bloque">\[D=(J+ \overline{J})\cdot \overline{K}\cdot Q+J\cdot (K+ \overline{K})\cdot \overline{Q}=\overline{K}\cdot Q+J\cdot \overline{Q}=\overline{\overline{\overline{K}\cdot Q}\cdot \overline{J\cdot \overline{Q}}}\]</p>
 <p>Aquí puedes ver un cronograma de ejemplo de funcionamiento de este biestable J-K:</p>
-<p><img src="../content/resources/crono-jk.png" alt="" width="837" height="240" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Cronograma de CLK, J, K y Q. En cada flanco de subida, Q se mantiene, se pone a 1, se pone a 0 o cambia, según J y K." src="../content/resources/crono-jk.png" width="837" height="240" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Biestable tipo T</h2>
 <p>Es, simplemente, un biestable J-K con sus dos entradas unidas (es decir, T = J = K). Por lo tanto, su funcionamiento es el siguiente:</p>
 <ul>
 <li>Si <strong>T = 0</strong>, su valor no cambia con el pulso de reloj, por lo que se comporta como una <strong>memoria</strong>.</li>
 <li>Si <strong>T = 1</strong>, su valor <strong>bascula</strong> con el pulso de reloj.</li>
 </ul>
-<p><img src="../content/resources/biest-t.png" alt="" width="822" height="203" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Biestable T: un J-K con J y K unidas a la entrada T. Tabla: en el flanco de subida, con T = 0 mantiene su valor y con T = 1 cambia al contrario." src="../content/resources/biest-t.png" width="822" height="203" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Aquí tienes un cronograma de ejemplo de funcionamiento:</p>
-<p><img src="../content/resources/crono-t.png" alt="" width="562" height="188" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Cronograma de CLK, T y Q. Mientras T vale 1, Q cambia en cada flanco de subida, tres veces en total; con T = 0 no cambia." src="../content/resources/crono-t.png" width="562" height="188" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Pese a su funcionamiento tan simple, es un biestable muy útil para construir contadores y divisores de frecuencia.</p>
 </div>
 </div>
@@ -309,46 +309,47 @@
 <div class="exe-fx exe-accordion">
 <h2>Contador asíncrono</h2>
 <p>En un contador asíncrono, los flip-flops no cambian de estado al mismo tiempo, dado que no comparten la misma señal de reloj.</p>
-<p><img src="../content/resources/contador-asinc.png" alt="" width="401" height="140" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Contador asíncrono con tres biestables J-K con J = K = 1. El reloj solo llega al primero; la salida negada de cada uno es el reloj del siguiente. Salidas Q0, Q1 y Q2." src="../content/resources/contador-asinc.png" width="401" height="140" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>La señal de reloj solamente está conectada al primer biestable; el segundo biestable se dispara mediante la señal \(\overline{Q_{0}}\) del primer biestable; y así sucesivamente.</p>
 <p>La transición se produce durante el flanco de subida, y en cada transición se produce un pequeño retardo, que se va acumulando según se propaga la señal. Este retardo acumulativo hace que se limite la velocidad y puede dar lugar a problemas, por lo que no es un contador muy utilizado.</p>
-<p><img src="../content/resources/crono-cont-asinc.png" alt="" width="684" height="232" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Cronograma del contador asíncrono durante ocho pulsos: Q0 cambia en cada pulso, Q1 cada dos y Q2 cada cuatro. Cuenta de 0 a 7 y vuelve a 0." src="../content/resources/crono-cont-asinc.png" width="684" height="232" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <h2>Contador síncrono</h2>
 <p>En un contador síncrono, todos los flip-flops tienen la misma señal de reloj, por lo que se genera la secuencia deseada al ritmo de los flancos activos del reloj.</p>
-<p><img src="../content/resources/cont-sinc.png" alt="" width="383" height="140" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Contador síncrono con tres biestables J-K y el mismo reloj para todos. El primero tiene J = K = 1; el segundo, J = K = Q0; el tercero, J = K = Q0 · Q1, con una puerta AND." src="../content/resources/cont-sinc.png" width="383" height="140" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Los contadores son uno de los sistemas más empleados. Sirven para contar tiempo, como divisor de frecuencia o para generar secuencias de control.</p>
-<p><img src="../content/resources/crono-cont-sinc.png" alt="" width="677" height="236" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Cronograma del contador síncrono durante ocho pulsos: Q0, Q1 y Q2 cuentan de 0 a 7 y vuelven a 0." src="../content/resources/crono-cont-sinc.png" width="677" height="236" style="display: block; margin-left: auto; margin-right: auto;"></p>
 </div>
 <h1>REGISTROS DE DESPLAZAMIENTO</h1>
-<p>Un&nbsp;registro de desplazamiento&nbsp;es un&nbsp;circuito digital&nbsp;secuencial consistente en una serie de&nbsp;biestables, generalmente de tipo D, conectados en cascada, que basculan de forma sincrónica con la misma señal de reloj.</p>
+<p>Un <strong>registro de desplazamiento</strong> es una fila de biestables con el mismo reloj. En cada pulso, cada uno copia el bit que guardaba el anterior, y el número entero se mueve un lugar.</p>
 <p>Según las conexiones entre los biestables, se tiene un desplazamiento a la izquierda (equivale a multiplicar por 2) o a la derecha (equivale a dividir entre 2) de la información almacenada. Existen registros de desplazamiento <strong>bidireccionales</strong>, que pueden funcionar en ambos sentidos. Los registros <strong>universales</strong>, además de bidireccionales, permiten la carga <strong>en paralelo</strong>&nbsp;(todos los bits de golpe).</p>
 <p>Dependiendo del tipo de entradas y salidas, los registros de desplazamiento se clasifican como:</p>
 <ul>
-<li><strong>Serie-Serie:</strong> sólo la entrada del primer flip-flop y la salida del último son accesibles externamente. Se emplean como líneas de <strong>retardo</strong> digitales y en tareas de <strong>sincronización</strong>.</li>
+<li><strong>Serie-Serie:</strong> sólo la entrada del primer flip-flop y la salida del último son accesibles externamente. Se usan para <strong>retrasar</strong> una señal un número exacto de pulsos.</li>
 <li><strong>Paralelo-Serie:</strong> son accesibles las entradas de todos los flip-flops, pero solo la salida del último. Normalmente también existe una entrada serie, que sólo altera el contenido del primer flip-flop, pudiendo funcionar como los del grupo anterior. Este tipo y el siguiente se emplean para <strong>convertir datos serie en paralelo y viceversa.</strong></li>
 <li><strong>Serie-Paralelo:</strong> son accesibles las salidas de todos los flip-flops, pero solo la entrada del primero. Este tipo y el anterior se emplean para <strong>convertir datos serie en paralelo y viceversa</strong>.</li>
 <li><strong>Paralelo-Paralelo:</strong> tanto las entradas como las salidas son accesibles. Se usan para <strong>cálculos aritméticos</strong>.</li>
 </ul>
-<p><img src="../content/resources/tipos-registros.png" alt="" width="900" height="256" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Los cuatro tipos de registro según entren y salgan los datos: paralelo/paralelo, paralelo/serie, serie/paralelo y serie/serie." src="../content/resources/tipos-registros.png" width="900" height="256" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>A continuación vemos las formas típicas de construir registros de desplazamiento:</p>
 <div class="exe-fx exe-accordion">
 <h2>Registros con entrada serie y salida serie (SISO)</h2>
-<p>A continuación se muestra un registro de desplazamiento con entrada y salida en serie de 5 bits formado con&nbsp;biestables&nbsp;maestro esclavo RS:</p>
-<p><img src="../content/resources/Registro_serie_serie.svg" alt="" width="897" height="217" style="display: block; margin-left: auto; margin-right: auto;">Observamos que la entrada del registro está conectada directamente a la entrada S y negada a la entrada R del primer biestable. Con esto se consigue que, cuando en la entrada haya un 1, el primer biestable contendrá un 1 (SET) y los demás un 0. Con la siguiente señal de reloj el bit almacenado en el primer biestable se desplazará al siguiente, (porque la salida Q está conectada a la S del siguiente biestable y lo pone también en SET) y así uno tras otro hasta la salida en serie.</p>
+<p>En la figura hay cinco biestables R-S con reloj:</p>
+<p><img alt="Cinco biestables R-S en fila con el mismo reloj. La entrada llega a la S del primero y, negada, a su R; las salidas de cada uno van a las entradas del siguiente. La salida se toma del último." src="../content/resources/Registro_serie_serie.svg" width="897" height="217" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p>La entrada llega directa a la S del primero y negada a su R. Así, en cada pulso, el primer biestable copia lo que haya en la entrada. En ese mismo pulso, cada uno de los demás copia lo que guardaba el anterior, porque la Q de uno va a la S del siguiente. Un 1 que entra en el primer pulso llega a la salida en el quinto.</p>
 <h2>Registros con entrada serie y salida paralelo (SIPO)</h2>
 <p>La estructura de un registro serie paralelo es muy similar a la de un registro con entrada y salidas en serie:</p>
-<p><img src="../content/resources/Registro_serie_paralelo.svg" alt="" width="820" height="280" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="El mismo registro de cinco biestables, con una salida en cada uno: QA, QB, QC, QD y QE." src="../content/resources/Registro_serie_paralelo.svg" width="820" height="280" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>La única diferencia con el SISO es que se le añade una salida a cada una de las salidas Q del biestable: de esta manera se pueden obtener todos los datos a la vez. Por otro lado, también se puede obtener una salida en serie de cualquier salida Q o <span style="text-decoration: overline;">Q</span>.</p>
 <p>Habitualmente se suele añadir una entrada de puesta a cero asíncrona (CLEAR) cuya función es inicializar el registro.</p>
 <h2>Registros con entrada paralelo y salida serie</h2>
 <p>Se muestra un esquema de un registro con entrada paralelo y salida serie y carga asíncrona:</p>
-<p><img src="../content/resources/Registro_paralelo_serie.svg" alt="" width="843" height="535" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="Registro de cinco biestables con entradas en paralelo A a E. Dos puertas NAND por biestable activan su puesta a 1 (PR) o a 0 (CL) cuando la señal Desplazamiento/Carga vale 0." src="../content/resources/Registro_paralelo_serie.svg" width="843" height="535" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>El funcionamiento es el siguiente: cuando en la entrada de selección <strong>"Desplazamiento/<span style="text-decoration: overline;">Carga</span> (D/<span style="text-decoration: overline;">C</span>)"</strong>, hay un 0 se realiza la carga. Con el inversor este cero se convierte en un 1 y por lo tanto las puertas&nbsp;NAND&nbsp;que hay arriba y debajo de los biestables se convierten en inversores.</p>
 <p>A continuación se introducen los datos: en el bit que haya un 1, se activa el Preset, y en el que haya un cero, se activa el Clear.</p>
 <p>Para el desplazamiento se coloca un 1 en D/<span style="text-decoration: overline;">C</span> de esta manera se consigue que nunca se activan las entradas ni PR ni CL, ya que <strong>de las puertas&nbsp;NAND&nbsp;siempre saldrá un 1</strong>. El desplazamiento se realiza como en un registro serie-serie.</p>
 <h2>Registro de entrada y salida en paralelo (PIPO)</h2>
 <p>En esta imagen se puede ver un registro de entrada y salida paralelo a partir de biestables D con entrada de habilitación:</p>
-<p><img src="../content/resources/Registro_paralelo_paralelo.svg" alt="" width="482" height="405" style="display: block; margin-left: auto; margin-right: auto;">La entrada de datos es cada una de las entradas D del biestable; las entradas de habilitación se unen a una entrada de habilitación global, de manera que cuando se activa, permite que se lean los datos. Hay otra entrada (Control Salida) que, al activarse, permite que se lean las salidas. Aquí hemos utilizado puertas AND, aunque también podríamos haber utilizado puertas OR y un inversor, o también buffers con entradas de alta impedancia.</p>
+<p><img alt="Dos biestables D con entradas A y B y una entrada común, Habilitar. Cada salida pasa por una AND con Control Salida y da Q1 y Q2." src="../content/resources/Registro_paralelo_paralelo.svg" width="482" height="405" style="display: block; margin-left: auto; margin-right: auto;">La entrada de datos es cada una de las entradas D del biestable; las entradas de habilitación se unen a una entrada de habilitación global, de manera que cuando se activa, permite que se lean los datos. Hay otra entrada (Control Salida) que, al activarse, permite que se lean las salidas. Aquí se hace con puertas AND: si Control Salida vale 0, las dos salidas valen 0.</p>
 </div>
 </div>
 </div>

@@ -75,7 +75,7 @@
 <p class="formula-bloque">\[S = \overline{(B+C)\cdot(A\cdot \overline{B}\cdot C)}\]</p>
 <p>Para empezar, podríamos aplicar la <strong>ley de Morgan del producto</strong> para eliminar la negación que afecta a toda la función:</p>
 <p class="formula-bloque">\[\begin{matrix}S = \overline{(B+C)\cdot(A\cdot \overline{B}\cdot C)}=\\=\overline{(B+C)}+\overline{(A\cdot \overline{B}\cdot C)}\end{matrix}\]</p>
-<p>A continuación, aplicamos la <strong>ley de Morgan de la suma</strong> a los dos términos negados que nos han quedado:</p>
+<p>A continuación, aplicamos la <strong>ley de Morgan de la suma</strong> al primer término y la <strong>del producto</strong> al segundo:</p>
 <p class="formula-bloque">\[\overline{(B+C)}=\overline{B}\cdot \overline{C}\]</p>
 <p class="formula-bloque">\[\overline{(A\cdot \overline{B}\cdot C)} = \overline{A}+B+\overline{C}\]</p>
 <p>Así, la función valdría ahora lo siguiente:</p>
@@ -97,7 +97,14 @@
 <p class="formula-bloque">\[\begin{matrix}S_{1} = A\cdot B + A\cdot (B+C)+\\+B\cdot (B+C)\end{matrix}\]</p>
 <p class="formula-bloque">\[\begin{matrix}S_{2} = \overline{A}\cdot B\cdot C+A\cdot B\cdot C+\\+ B\cdot \overline{C}\end{matrix}\]</p>
 <p class="formula-bloque">\[S_{3} = \overline{(A+B)\cdot \overline{(A\cdot \overline{B}+C)}}\]</p>
-<p class="formula-bloque">\[S_{4} = \overline{A\cdot (\overline{B}+C)+\overline{B}\cdot \overline{D}+A\cdot (\overline{C}+\overline{D})\cdot \overline{B}}\cdot \overline{(C+B)\cdot A}\]</p></div>
+<p class="formula-bloque">\[S_{4} = \overline{A\cdot (\overline{B}+C)+\overline{B}\cdot \overline{D}+A\cdot (\overline{C}+\overline{D})\cdot \overline{B}}\cdot \overline{(C+B)\cdot A}\]</p>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 1</h2>
+<p>S<sub>1</sub> = B + A · C</p>
+<p>S<sub>2</sub> = B</p>
+<p>S<sub>3</sub> = <span style="text-decoration: overline;">B</span> + C</p>
+<p>S<sub>4</sub> = <span style="text-decoration: overline;">A</span> · (B + D)</p>
+</div></div>
 <div class="bloque bloque-actividad"><p class="bloque-titulo">Ejercicio 2</p><p>Escribe la función lógica más simplificada que puedas, que cumpla esta tabla de verdad:</p>
 <table class="tabla-datos">
 <thead>
@@ -223,7 +230,13 @@
 <td style="text-align: center;"><strong>0</strong></td>
 </tr>
 </tbody>
-</table></div>
+</table>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 2</h2>
+<p>S = <span style="text-decoration: overline;">A</span> · <span style="text-decoration: overline;">C</span> + <span style="text-decoration: overline;">B</span> · C + B · <span style="text-decoration: overline;">D</span></p>
+<p>Si te ha salido otra expresión, comprueba que da la misma tabla y que tiene tres términos de dos variables.</p>
+</div></div>
+
 </div>
 </div>
 </article><article id="block-mtpmhm5g-6pyn5biz1" class="box">
@@ -525,7 +538,7 @@
 <p>A partir de este momento, iniciamos el proceso de simplificación propiamente dicho. Como ahora el método es distinto si vamos a buscar sumas de productos o productos de sumas, vamos a ver las dos formas de hacerlo:</p>
 <div class="exe-fx exe-tabs">
 <h2>Para obtener sumas de productos lógicos</h2>
-<p>Buscamos en el mapa de Karnaugh <strong>grupos de&nbsp;unos (1) contiguos</strong>&nbsp;lo más grandes posibles, con las siguiente consideraciones:</p>
+<p>Buscamos en el mapa de Karnaugh <strong>grupos de&nbsp;unos (1) contiguos</strong>&nbsp;lo más grandes posibles, con las siguientes consideraciones:</p>
 <ol>
 <li>Los grupos deben estar compuestos por una <strong>cantidad de unos que sea potencia de 2</strong>. Es decir, podemos encontrar grupos de 1, 2, 4, 8, etc., pero nunca de 6 o de 10 por ejemplo.</li>
 <li>Los unos se consideran contiguos si están en celdas unidas en vertical o en horizontal, nunca en diagonal. Por lo tanto, <strong>los grupos siempre tienen que tener forma rectangular</strong>. No puede haber grupos con forma de "L", ni en diagonal.</li>
@@ -540,11 +553,11 @@
 <li>El siguiente grupo más numeroso sería de 2<sup>3</sup> = 8 unos. En este caso vemos que no hay ninguno.</li>
 <li><span style="font-size: 1.05em;">A continuación, buscamos </span><strong>grupos de 4 elementos</strong><span style="font-size: 1.05em;"> y, en este caso, sí que <strong>encontramos dos grupos de 4</strong>. Uno está en las casillas centrales del mapa, señalado en rojo, y otro se forma por los unos de las esquinas, señalado en azul (se cumplen las consideraciones números 4 y 5 de los grupos).</span><span style="font-size: 1.05em;"></span></li>
 </ul>
-<p style="padding-left: 30px;"><span style="font-size: 1.05em;"><img src="../content/resources/Karnaugh_1-1.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></span></p>
+<p style="padding-left: 30px;"><span style="font-size: 1.05em;"><img alt="Mapa de Karnaugh con AB en las columnas y CD en las filas. Dos grupos de cuatro unos: en rojo, las cuatro casillas centrales; en azul, las cuatro esquinas. Queda sin agrupar el 1 de AB = 10 y CD = 11." src="../content/resources/Karnaugh_1-1.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></span></p>
 <ul>
-<li>Por último, como aún nos queda un uno sin agrupar, tenemos que buscar grupos de 2 elementos que lo contengan y, efectivamente, hay uno, señalado aquí en verde (podíamos haber agrupado el uno con el que tiene debajo o con el de su izquierda, que es el que hemos tomado. Aunque el resultado será una función diferente, estará igual de simplificada):</li>
+<li>Por último, como aún nos queda un uno sin agrupar, tenemos que buscar grupos de 2 elementos que lo contengan y, efectivamente, hay uno, señalado aquí en verde (podíamos haber agrupado el uno con el que tiene debajo o con el de su izquierda, que es el que hemos tomado. Aunque la expresión será diferente, la función es la misma y está igual de simplificada):</li>
 </ul>
-<p><img src="../content/resources/Karnaugh_1-2.png" alt="" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="El mismo mapa con un tercer grupo, en verde: los dos unos de la fila CD = 11 en las columnas AB = 11 y 10." src="../content/resources/Karnaugh_1-2.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <p>Como ya hemos agrupado todos los unos, ya hemos terminado esta fase. Ahora solo queda asignar a cada uno de los grupos una expresión algebraica, siguiendo un método análogo al de la primera forma canónica.</p>
 <p>Estudiamos el valor de las variables dentro de cada grupo y escribimos un <strong>producto de variables para cada grupo</strong>, siguiendo estas reglas:</p>
 <ul>
@@ -580,7 +593,7 @@
 <p>Lo único que nos falta ya es <strong>sumar las expresiones de cada grupo</strong> y ya tenemos la expresión de la <strong>función lógica simplificada</strong>:</p>
 <p class="formula-bloque" style="text-align: center;"><strong>S =&nbsp;B·D +&nbsp;<span style="text-decoration: overline;">B</span>·<span style="text-decoration: overline;">D</span>&nbsp;+&nbsp;A·C·D</strong></p>
 <h2>Para obtener productos de sumas lógicas</h2>
-<p>Buscamos en el mapa de Karnaugh <strong>grupos de&nbsp;ceros (0) contiguos</strong>&nbsp;lo más grandes posibles, con las siguiente consideraciones:</p>
+<p>Buscamos en el mapa de Karnaugh <strong>grupos de&nbsp;ceros (0) contiguos</strong>&nbsp;lo más grandes posibles, con las siguientes consideraciones:</p>
 <ol>
 <li>Los grupos deben estar compuestos por una <strong>cantidad de ceros que sea potencia de 2</strong>. Es decir, podemos encontrar grupos de 1, 2, 4, 8, etc., pero nunca de 6 o de 10 por ejemplo.</li>
 <li>Los ceros se consideran contiguos si están en celdas unidas en vertical o en horizontal, nunca en diagonal. Por lo tanto, <strong>los grupos siempre tienen que tener forma rectangular</strong>. No puede haber grupos con forma de "L", ni en diagonal.</li>
@@ -595,11 +608,11 @@
 <li>El siguiente grupo más numeroso sería de 2<sup>3</sup> = 8 ceros. En este caso vemos que no hay ninguno.</li>
 <li>El siguiente grupo más numeroso sería de 2<sup>2</sup> = 4 ceros. Hay un grupo que cumple la consideración 4 y que se indica marcado en rojo:</li>
 </ul>
-<p><img src="../content/resources/Karnaugh2-1.png" alt="" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><img alt="El mismo mapa, agrupando ceros. En rojo, un grupo de cuatro: columnas AB = 01 y 11, en las filas CD = 00 y 10, que se tocan por los bordes de arriba y de abajo." src="../content/resources/Karnaugh2-1.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></p>
 <ul>
 <li><span style="font-size: 1.05em;">A continuación, buscamos </span><strong>grupos de 2 elementos</strong><span style="font-size: 1.05em;"> y, en este caso,&nbsp;<strong>encontramos dos grupos de 2</strong>. Uno de ellos se identifican directamente (marcado en azul) y el otro (marcado en verde) está entre la primera y la última columna (la consideración número 5 para hacer grupos):</span><span style="font-size: 1.05em;"></span></li>
 </ul>
-<p style="padding-left: 30px;"><span style="font-size: 1.05em;"><img src="../content/resources/Karnaugh2-2.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></span></p>
+<p style="padding-left: 30px;"><span style="font-size: 1.05em;"><img alt="El mapa de los ceros con dos grupos más. En azul, la columna AB = 00 en las filas CD = 01 y 11. En verde, la fila CD = 01 en las columnas AB = 00 y 10, que se tocan por los lados." src="../content/resources/Karnaugh2-2.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></span></p>
 
 <p>Como ya hemos agrupado todos los ceros, ya hemos terminado esta fase. Ahora solo queda asignar a cada uno de los grupos una expresión algebraica, siguiendo un método análogo al de la <strong>segunda forma canónica</strong>.</p>
 <p>Estudiamos el valor de las variables dentro de cada grupo y escribimos una&nbsp;<strong>suma de variables para cada grupo</strong>, siguiendo estas reglas:</p>
@@ -664,7 +677,11 @@
 <p class="formula-bloque">\[\begin{matrix}S_{2} = \overline{A}\cdot B\cdot C+A\cdot B\cdot C+\\+ B\cdot \overline{C}\end{matrix}\]</p>
 <p style="padding-left: 90px;">a) Manipularla algebraicamente para ponerla en primera forma canónica</p>
 <p style="padding-left: 90px;">b) Escribir su tabla de verdad</p>
-<p style="padding-left: 90px;">c) Obtener la función simplificada aplicando el método de Karnaugh</p></div>
+<p style="padding-left: 90px;">c) Obtener la función simplificada aplicando el método de Karnaugh</p>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 1</h2>
+<p>S<sub>2</sub> = ∑m(2, 3, 6, 7): los cuatro unos forman un solo grupo y queda S<sub>2</sub> = B.</p>
+</div></div>
 <div class="bloque bloque-actividad"><p class="bloque-titulo">Ejercicio 2</p><p>Dada la siguiente tabla de verdad:</p>
 <table class="tabla-datos">
 <thead>
@@ -792,7 +809,13 @@
 </tbody>
 </table>
 <p style="padding-left: 90px;">a) Escribir la primera y segunda forma canónica de la función lógica correspondiente</p>
-<p style="padding-left: 90px;">b) Obtener la función lógica simplificada mediante el método de Karnaugh</p></div>
+<p style="padding-left: 90px;">b) Obtener la función lógica simplificada mediante el método de Karnaugh</p>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 2</h2>
+<p>S = ∑m(0, 1, 2, 8, 9, 10, 12, 13) = ∏M(3, 4, 5, 6, 7, 11, 14, 15).</p>
+<p>Simplificada: S = A · <span style="text-decoration: overline;">C</span> + <span style="text-decoration: overline;">B</span> · <span style="text-decoration: overline;">C</span> + <span style="text-decoration: overline;">B</span> · <span style="text-decoration: overline;">D</span></p>
+</div></div>
+
 </div>
 </div>
 </article><article id="block-mtpmhm5g-ohh7xzgjk" class="box">
@@ -804,14 +827,14 @@
 <div class="box-content">
 <div id="idevice-mtpmhm5g-t7xhd1mwi" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-t7xhd1mwi&quot;}">
 <p>En ocasiones, tendremos algunos estados que serán <strong>imposibles</strong>. Es decir, que <strong>no se podrán dar en el mundo real</strong>. Imagina, por ejemplo, que tienes dos sensores de humedad en un depósito, que generan un "1" si detectan humedad y un "0" si no la detectan. Si los sensores A y B están colocados de esta forma en el depósito:</p>
-<p><img src="../content/resources/deposito.jpeg" width="200" height="226" style="display: block; margin-left: auto; margin-right: auto;"><strong>Será imposible que el sensor B detecte humedad y el sensor A no la detecte.</strong> Como nunca se dará esa combinación de entradas, nos da igual si la salida de nuestro circuito de control es un 0 o un 1. Esto podemos utilizarlo a nuestro favor para hacer circuitos más simplificados.&nbsp;</p>
+<p><img alt="Depósito con dos sensores en la pared: A abajo y B arriba. El líquido cubre el sensor A y no llega al B." src="../content/resources/deposito.jpeg" width="200" height="226" style="display: block; margin-left: auto; margin-right: auto;"><strong>Será imposible que el sensor B detecte humedad y el sensor A no la detecte.</strong> Como nunca se dará esa combinación de entradas, nos da igual si la salida de nuestro circuito de control es un 0 o un 1. Esto podemos utilizarlo a nuestro favor para hacer circuitos más simplificados.&nbsp;</p>
 <p>Lo que haremos será indicar la salida de estos estados imposibles como una "<strong>X</strong>" en la tabla de verdad. Cuando dibujemos el mapa de Karnaugh y vayamos buscando grupos, decidiremos entonces si cada X es un 0 o un 1. En caso de que estemos aplicando el método de Karnaugh en la primera forma (suma de productos), podemos tener dos escenarios:</p>
 <ul>
 <li>Si una "X" está rodeada por "1", podemos considerarla como un "1" y esto nos permitirá completar grupos más grandes (que generan expresiones más simples)</li>
 <li>Si una "X" está rodeada por "0", podemos considerarla como un "0" y así no tendremos que gastar un grupo más para rodearla, con lo que tendremos un producto menos en la expresión final.</li>
 </ul>
 <p>Análogamente podemos asignar los valores si hacemos el método de Karnaugh buscando productos de sumas. Sea como sea, los estados imposibles permiten siempre simplificar mucho la función lógica si se asignan cuidadosamente los valores.</p>
-<p>Es importante que estemos muy seguros de que nunca se va a dar un estado para considerarlo imposible. Si puede ocurrir, por ejemplo, que se de un error en las lecturas y se pueda dar ese estado, entonces tendremos que decidir si generar un 1 o un 0 en ese caso y no dejarlo al "azar" diseñando con una "X".</p>
+<p>Es importante que estemos muy seguros de que nunca se va a dar un estado para considerarlo imposible. Si puede ocurrir, por ejemplo, que se dé un error en las lecturas y se pueda dar ese estado, entonces tendremos que decidir si generar un 1 o un 0 en ese caso y no dejarlo al "azar" diseñando con una "X".</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p>Simplificar mediante el método de Karnaugh la función lógica cuya tabla de verdad se incluye:</p>
 <table class="tabla-datos">
 <thead>
@@ -1022,7 +1045,7 @@
 </tbody>
 </table>
 <p>Los grupos serán:</p>
-<p><img src="../content/resources/imp01.png" width="275" height="230" style="display: block; margin-left: auto; margin-right: auto;">Y, por lo tanto, la función queda muy simplificada:</p>
+<p><img alt="Mapa de Karnaugh con AB en las filas y CD en las columnas. La X de la casilla 0000 se toma como 0 y las otras cinco, como 1. Dos grupos de ocho: en azul, las filas AB = 01 y 11; en rojo, las columnas CD = 01 y 11." src="../content/resources/imp01.png" width="275" height="230" style="display: block; margin-left: auto; margin-right: auto;">Y, por lo tanto, la función queda muy simplificada:</p>
 <p class="formula-bloque" style="text-align: center;"><strong>S = <strong>B</strong> + <span style="color: #ff0000;">D</span></strong></p>
 </div>
 </div>

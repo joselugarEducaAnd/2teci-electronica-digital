@@ -12,7 +12,8 @@
 <script>document.querySelector("html").classList.add("js");</script><script src="../libs/jquery/jquery.min.js"> </script><script src="../libs/common_i18n.js"> </script><script src="../libs/common.js"> </script><script src="../libs/exe_export.js"> </script><script src="../libs/bootstrap/bootstrap.bundle.min.js"> </script><link rel="stylesheet" href="../libs/bootstrap/bootstrap.min.css">
 <script src="../idevices/text/text.js"></script><link rel="stylesheet" href="../idevices/text/text.css">
 <script src="../idevices/file-attachment/file-attachment.js"></script><link rel="stylesheet" href="../idevices/file-attachment/file-attachment.css">
-<link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
+<script src="../libs/exe_effects/exe_effects.js"> </script>
+<link rel="stylesheet" href="../libs/exe_effects/exe_effects.css"><link rel="stylesheet" href="../content/css/base.css"><script src="../theme/style.js"> </script><script src="../theme/zzz-majuelo.js"> </script><link rel="stylesheet" href="../theme/style.css"><link rel="stylesheet" href="../theme/zzz-majuelo.css">
 <script src="../libs/exe_math/tex-mml-svg.js"> </script>
 </head>
 <body class="exe-export exe-web-site">
@@ -49,6 +50,21 @@
 <div class="package-header"><p class="package-title">Electrónica digital</p></div>
 <div class="page-header"><h1 class="page-title">6. Ejercicios finales</h1></div>
 </header><div id="page-content-page-mtpmhm5f-6n1pjyva6" class="page-content">
+<article id="block-mtpmhm5g-t333intro" class="box">
+<header class="box-head no-icon">
+<h1 class="box-title">Antes de empezar</h1>
+<button class="box-toggle box-toggle-on" title="Toggle content">
+<span>Toggle content</span>
+</button></header>
+<div class="box-content">
+<div id="idevice-mtpmhm5g-t333intro" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-t333intro&quot;}">
+<p><strong>Para qué es esta página.</strong> El problema de electrónica digital de la PAU se resuelve casi siempre igual: enunciado, tabla de verdad, Karnaugh y circuito. Aquí lo practicas entero. En clase resolveremos uno juntos, paso a paso, y después harás otros tú. No se entregan.</p>
+<p><strong>Por dónde empezar.</strong> 1 y 2: enunciado corto. 4, 5 y 8: hay que traducir un enunciado largo. 3: al revés, del circuito a la función. 6 y 7: para repasar.</p>
+<p><strong>Cómo sabes si está bien.</strong> Primero compara tu tabla con la solución: si la tabla está mal, lo demás también. Tu expresión puede ser distinta de la mía y estar bien: compruébalo con la web de mapas de Karnaugh de la <a href="../html/52-herramientas-de-simulacion.html">página 5.2</a>.</p>
+
+</div>
+</div>
+</article>
 <article id="block-mtpmhm5g-7fgy1mgtw" class="box">
 <header class="box-head no-icon">
 <h1 class="box-title">Ejercicio 1</h1>
@@ -61,7 +77,12 @@
 <ol style="list-style-type: lower-alpha;">
 <li>Obtener la <strong>tabla de verdad</strong> y su función lógica <strong>canónica</strong>.</li>
 <li>Obtener la función lógica <strong>simplificada</strong><span style="font-size: 1.05em;"> y dibujar su </span><strong>circuito</strong><span style="font-size: 1.05em;"> con puertas lógicas.</span></li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 1</h2>
+<p>Tabla de verdad: con A como bit de mayor peso, S = 1 en las filas 2, 3, 5, 7, 11 y 13. S = ∑m(2, 3, 5, 7, 11, 13).</p>
+<p>Simplificada: S = <span style="text-decoration: overline;">A</span> · <span style="text-decoration: overline;">B</span> · C + <span style="text-decoration: overline;">A</span> · B · D + <span style="text-decoration: overline;">B</span> · C · D + B · <span style="text-decoration: overline;">C</span> · D. También vale con <span style="text-decoration: overline;">A</span> · C · D en lugar de <span style="text-decoration: overline;">A</span> · B · D.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-nx9hedavy" class="box">
@@ -76,7 +97,14 @@
 <ol style="list-style-type: lower-alpha;">
 <li>La tabla de verdad.</li>
 <li>Un esquema del circuito lógico usando puertas <strong>NAND de 2 entradas</strong><span style="font-size: 1.05em;"> y otro esquema utilizando puertas </span><strong>NOR de 2 entradas</strong><span style="font-size: 1.05em;">.</span></li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 2</h2>
+<p>Tabla de verdad: S = 1 solo cuando P<sub>1</sub> = P<sub>2</sub> = D = 1.</p>
+<p>S = P<sub>1</sub> · P<sub>2</sub> · D.</p>
+<p>Con NAND de dos entradas, cuatro puertas: NAND de P<sub>1</sub> y P<sub>2</sub>; otra NAND la niega; NAND de ese resultado y D; y otra NAND la niega.</p>
+<p>Con NOR de dos entradas, seis puertas: tres niegan P<sub>1</sub>, P<sub>2</sub> y D; la cuarta es la NOR de P<sub>1</sub> y P<sub>2</sub> negadas y da P<sub>1</sub> · P<sub>2</sub>; la quinta la niega; y la sexta es la NOR de esa salida y D negada.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-mdvj4e718" class="box">
@@ -89,9 +117,14 @@
 <div id="idevice-mtpmhm5g-3cua7oust" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-3cua7oust&quot;}">
 <div class="bloque bloque-actividad"><p>Para el circuito digital de la figura, se pide:</p>
 <ol style="list-style-type: lower-alpha;">
-<li><img src="../content/resources/ejercicio-final-3.png" alt="" width="700" height="164" style="display: block; margin-left: auto; margin-right: auto;">Determinar la función lógica S que representa y su tabla de verdad.</li>
+<li><img alt="Circuito con entradas A, B y C. B y C entran en una AND. A y la salida de esa AND entran en una OR. La salida de la OR sigue dos caminos: uno pasa por una NOT; el otro entra en una segunda AND junto con la negación de la primera AND. Los dos caminos se unen en una OR final, que da S." src="../content/resources/ejercicio-final-3.png" width="700" height="164" style="display: block; margin-left: auto; margin-right: auto;">Determinar la función lógica S que representa y su tabla de verdad.</li>
 <li>Simplificar la función y diseñar el circuito correspondiente con el menor número de puertas lógicas.</li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 3</h2>
+<p>Tabla de verdad: con A como bit de mayor peso, S = 1 en todas las filas menos la 3 y la 7.</p>
+<p>S = <span style="text-decoration: overline;">B</span> + <span style="text-decoration: overline;">C</span> = <span style="text-decoration: overline;">B · C</span>. Basta una puerta NAND con las entradas B y C: la entrada A no influye.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-puxbasfkd" class="box">
@@ -112,7 +145,12 @@
 <ol style="list-style-type: lower-alpha;">
 <li>La tabla de verdad.</li>
 <li>Simplificar por el método de Karnaugh y obtener el esquema del circuito con puertas lógicas.</li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 4</h2>
+<p>Tabla de verdad: con el orden C, F, A, P, L = 1 en las filas 2, 3, 4, 6, 7, 8, 10, 11, 12, 14 y 15.</p>
+<p>L = A + C · <span style="text-decoration: overline;">P</span> + F · <span style="text-decoration: overline;">P</span>. Con menos puertas: L = A + <span style="text-decoration: overline;">P</span> · (C + F).</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-63xie4jzz" class="box">
@@ -127,7 +165,14 @@
 <ol style="list-style-type: lower-alpha;">
 <li>Obtener la tabla de verdad y las funciones lógicas de MA y de MC.</li>
 <li>Simplificar por Karnaugh las funciones e implementarlas con puertas lógicas.</li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 5</h2>
+<p>Tabla de verdad: con el orden P<sub>A</sub>, P<sub>C</sub>, F<sub>A</sub>, F<sub>C</sub>, M<sub>A</sub> = 1 en las filas 8 y 9, y M<sub>C</sub> = 1 en las filas 4 y 6.</p>
+<p>M<sub>A</sub> = P<sub>A</sub> · <span style="text-decoration: overline;">P<sub>C</sub></span> · <span style="text-decoration: overline;">F<sub>A</sub></span></p>
+<p>M<sub>C</sub> = <span style="text-decoration: overline;">P<sub>A</sub></span> · P<sub>C</sub> · <span style="text-decoration: overline;">F<sub>C</sub></span></p>
+<p>Los dos finales de carrera no pueden estar activados a la vez. Si marcas esos casos con X, el resultado es el mismo.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-2eo0is0ig" class="box">
@@ -148,7 +193,12 @@
 <ol style="list-style-type: lower-alpha;">
 <li>Obtenga la tabla de verdad de dicho sistema y la función lógica correspondiente.</li>
 <li>Simplifique mediante Karnaugh y obtenga su circuito con puertas lógicas.</li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 6</h2>
+<p>Tabla de verdad: con el orden T, P, N, M, S = 1 en las filas 4, 5, 8, 9, 12, 13, 14 y 15.</p>
+<p>S = T · P + T · <span style="text-decoration: overline;">N</span> + P · <span style="text-decoration: overline;">N</span>. El peso (M) no influye.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-pfg15lgcg" class="box">
@@ -159,11 +209,16 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5g-wacadyo3y" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-wacadyo3y&quot;}">
-<div class="bloque bloque-actividad"><p>Diseñar un circuito digital con cuatro entradas y una salida. La salida es 1 cuando la entrada es <strong>múltiplo de cuatro</strong>&nbsp;y 0 en caso contrario.</p>
+<div class="bloque bloque-actividad"><p>Diseñar un circuito digital con cuatro entradas y una salida. La salida es 1 cuando la entrada es <strong>múltiplo de cuatro</strong> (el 0 también lo es) y 0 en caso contrario.</p>
 <ol style="list-style-type: lower-alpha;">
 <li>Obtener la tabla de verdad y la función lógica correspondiente.</li>
 <li>Simplificar por Karnaugh la función del apartado anterior y diseñar el circuito utilizando <strong>únicamente puertas NAND</strong>.</li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 7</h2>
+<p>Tabla de verdad: con A como bit de mayor peso, S = 1 en las filas 0, 4, 8 y 12.</p>
+<p>S = <span style="text-decoration: overline;">C</span> · <span style="text-decoration: overline;">D</span>. Con NAND, cuatro puertas: dos niegan C y D; la tercera es la NAND de las dos negadas; y la cuarta niega el resultado.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-1gyh6uy28" class="box">
@@ -174,11 +229,21 @@
 </button></header>
 <div class="box-content">
 <div id="idevice-mtpmhm5g-ycxllbr1q" class="idevice_node text" data-idevice-path="../idevices/text/" data-idevice-type="text" data-idevice-component-type="json" data-idevice-json-data="{&quot;ideviceId&quot;:&quot;idevice-mtpmhm5g-ycxllbr1q&quot;}">
-<div class="bloque bloque-actividad"><p>El sistema de seguridad de una prensa, para que el operario tenga las manos ocupadas, consta de dos pulsadores (A y B) para la mano derecha y dos pulsadores (C y D) para la mano izquierda. La prensa funcionará siempre que el operario accione alguno de los dos pulsadores “A” o “B” y alguno de los pulsadores “C” o “D”. Con cada mano solo se puede activar un pulsador a la vez. Se pide:</p>
+<div class="bloque bloque-actividad"><p>El sistema de seguridad de una prensa, para que el operario tenga las manos ocupadas, consta de dos pulsadores (A y B) para la mano derecha y dos pulsadores (C y D) para la mano izquierda. La prensa funcionará siempre que el operario accione alguno de los dos pulsadores “A” o “B” y alguno de los pulsadores “C” o “D”. Cada mano solo llega a sus dos pulsadores, que están separados más de un palmo: <strong>una mano no puede pulsar los dos a la vez</strong>. Por eso, los casos con A y B pulsados a la vez, o con C y D, no se pueden dar: márcalos con X.</p>
+<figure class="figure" style="display:block;text-align:center;margin:1em auto">
+<p><a href="../content/resources/prensa_dos_manos.jpg" target="_blank" rel="noopener" title="Ampliar la imagen"><img alt="Prensa de taller con un tablero de mando delante y cuatro pulsadores negros en fila, muy separados entre sí." src="../content/resources/prensa_dos_manos.jpg" style="width:100%;max-width:600px"/></a></p>
+<figcaption>Una prensa con dos pulsadores para cada mano. Mientras las dos manos están en los pulsadores, ninguna está debajo de la prensa. Imagen generada con IA (Gemini), retocada y revisada por mí. <a href="../content/resources/prensa_dos_manos.jpg" target="_blank" rel="noopener" title="Ampliar la imagen">Ampliar</a></figcaption>
+</figure>
+<p>Se pide:</p>
 <ol style="list-style-type: lower-alpha;">
 <li>Expresar el funcionamiento de la prensa mediante su tabla de verdad.</li>
 <li>Simplificar la función anterior mediante Karnaugh e implementar el resultado obtenido con puertas básicas de dos entradas.</li>
-</ol></div>
+</ol>
+<div class="exe-fx exe-accordion">
+<h2>Solución del ejercicio 8</h2>
+<p>Tabla de verdad: con el orden A, B, C, D, S = 1 en las filas 5, 6, 9 y 10; S = X en las filas 3, 7, 11, 12, 13, 14 y 15; y S = 0 en las demás.</p>
+<p>Agrupando unos: S = A · C + A · D + B · C + B · D. Agrupando ceros o sacando factor común: S = (A + B) · (C + D), que solo necesita tres puertas de dos entradas.</p>
+</div></div>
 </div>
 </div>
 </article><article id="block-mtpmhm5g-tqn6qn380" class="box">
@@ -191,8 +256,8 @@
 <span>Toggle content</span>
 </button></header>
 <div class="box-content">
-<div id="idevice-mtpmhm5g-3ag81wt95" class="idevice_node file-attachment" data-idevice-path="../idevices/file-attachment/" data-idevice-type="file-attachment" data-idevice-component-type="json" data-idevice-json-data="{&quot;intro&quot;:&quot;&lt;p&gt;Aquí tenéis una recopilación de todos los ejercicios que se han propuesto en las pruebas de acceso a la universidad a lo largo de los años, para que tengáis variedad.&lt;/p&gt;&quot;,&quot;showDescriptions&quot;:true,&quot;attachments&quot;:[{&quot;url&quot;:&quot;../content/resources/PAU ELECTRONICA DIGITAL.pdf&quot;,&quot;filename&quot;:&quot;PAU ELECTRONICA DIGITAL.pdf&quot;,&quot;mimeType&quot;:&quot;&quot;,&quot;size&quot;:0,&quot;title&quot;:&quot;PAU ELECTRÓNICA DIGITAL.pdf&quot;,&quot;description&quot;:&quot;&quot;}]}" data-idevice-template="file-attachment.html">
-<div class="fileAttachment-IDevice"><div class="fileAttachment-intro"><p>Aquí tenéis una recopilación de todos los ejercicios que se han propuesto en las pruebas de acceso a la universidad a lo largo de los años, para que tengáis variedad.</p></div><ul class="fileAttachment-list"><li class="fileAttachment-item fileAttachment-item--file"><a class="fileAttachment-link" href="../content/resources/PAU ELECTRONICA DIGITAL.pdf" download="PAU ELECTRONICA DIGITAL.pdf"><span class="fileAttachment-text"><span class="fileAttachment-title">PAU ELECTRÓNICA DIGITAL.pdf</span><span class="fileAttachment-meta">PAU ELECTRONICA DIGITAL.pdf</span></span></a></li></ul></div>
+<div id="idevice-mtpmhm5g-3ag81wt95" class="idevice_node file-attachment" data-idevice-path="../idevices/file-attachment/" data-idevice-type="file-attachment" data-idevice-component-type="json" data-idevice-json-data="{&quot;intro&quot;:&quot;&lt;p&gt;Aquí tienes 214 problemas de la PAU para practicar más, ordenados por año: los últimos son de 2026. Los que ponen «Tipo 2026» son modelos de examen, no exámenes. No tienen solución: compruébalos con la web de mapas de Karnaugh de la página 5.2.&lt;/p&gt;&quot;,&quot;showDescriptions&quot;:true,&quot;attachments&quot;:[{&quot;url&quot;:&quot;../content/resources/PAU ELECTRONICA DIGITAL.pdf&quot;,&quot;filename&quot;:&quot;PAU ELECTRONICA DIGITAL.pdf&quot;,&quot;mimeType&quot;:&quot;&quot;,&quot;size&quot;:0,&quot;title&quot;:&quot;PAU ELECTRÓNICA DIGITAL.pdf&quot;,&quot;description&quot;:&quot;&quot;}]}" data-idevice-template="file-attachment.html">
+<div class="fileAttachment-IDevice"><div class="fileAttachment-intro"><p>Aquí tienes 214 problemas de la PAU para practicar más, ordenados por año: los últimos son de 2026. Los que ponen «Tipo 2026» son modelos de examen, no exámenes. No tienen solución: compruébalos con la web de mapas de Karnaugh de la página 5.2.</p></div><ul class="fileAttachment-list"><li class="fileAttachment-item fileAttachment-item--file"><a class="fileAttachment-link" href="../content/resources/PAU ELECTRONICA DIGITAL.pdf" download="PAU ELECTRONICA DIGITAL.pdf"><span class="fileAttachment-text"><span class="fileAttachment-title">PAU ELECTRÓNICA DIGITAL.pdf</span><span class="fileAttachment-meta">PAU ELECTRONICA DIGITAL.pdf</span></span></a></li></ul></div>
 </div>
 </div>
 </article>
