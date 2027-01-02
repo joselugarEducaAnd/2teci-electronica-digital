@@ -558,6 +558,7 @@
 <li>Por último, como aún nos queda un uno sin agrupar, tenemos que buscar grupos de 2 elementos que lo contengan y, efectivamente, hay uno, señalado aquí en verde (podíamos haber agrupado el uno con el que tiene debajo o con el de su izquierda, que es el que hemos tomado. Aunque la expresión será diferente, la función es la misma y está igual de simplificada):</li>
 </ul>
 <p><img alt="El mismo mapa con un tercer grupo, en verde: los dos unos de la fila CD = 11 en las columnas AB = 11 y 10." src="../content/resources/Karnaugh_1-2.png" width="300" height="247" style="display: block; margin-left: auto; margin-right: auto;"></p>
+<p><strong>Cómo sabes que no te sobran grupos.</strong> Haz cada grupo lo más grande posible. Empieza por los unos que solo caben en uno de esos grupos: ese grupo es obligatorio. Después cubre los que queden con los menos grupos posibles; si dudas, prueba más de una forma. Al acabar, repasa cada grupo: si todos sus unos están ya en otros grupos, bórralo. Con los ceros se hace igual.</p>
 <p>Como ya hemos agrupado todos los unos, ya hemos terminado esta fase. Ahora solo queda asignar a cada uno de los grupos una expresión algebraica, siguiendo un método análogo al de la primera forma canónica.</p>
 <p>Estudiamos el valor de las variables dentro de cada grupo y escribimos un <strong>producto de variables para cada grupo</strong>, siguiendo estas reglas:</p>
 <ul>
@@ -650,7 +651,7 @@
 <p>Lo único que nos falta ya es <strong>multiplicar las expresiones de cada grupo</strong> y ya tenemos la expresión de la <strong>función lógica simplificada</strong>:</p>
 <p class="formula-bloque" style="text-align: center;"><strong>S = (<span style="text-decoration: overline;">B</span>+D)·(A+B+<span style="text-decoration: overline;">D</span>)·(B+C+<span style="text-decoration: overline;">D</span>)</strong></p>
 </div>
-<p>Como ves, por cualquiera de los dos métodos obtenemos una función simplificada. No es necesario aplicar los dos métodos, se elegirá el que nos resulte más sencillo, aunque normalmente siempre se utiliza el primer método si no se dice lo contrario por ser quizás algo más intuitivo.</p>
+<p>Como ves, por cualquiera de los dos métodos obtenemos una función simplificada. No es necesario aplicar los dos métodos, se elegirá el que nos resulte más sencillo (suele ser el que necesita menos grupos), aunque normalmente siempre se utiliza el primer método si no se dice lo contrario por ser quizás algo más intuitivo.</p>
 <div class="bloque bloque-teoria"><p class="bloque-titulo">Laboratorio de Karnaugh</p>
 <p>Aquí puedes repetir paso a paso el ejemplo resuelto de arriba. Se trabaja en dos pasos:</p>
 <ol>
@@ -830,11 +831,11 @@
 <p><img alt="Depósito con dos sensores en la pared: A abajo y B arriba. El líquido cubre el sensor A y no llega al B." src="../content/resources/deposito.jpeg" width="200" height="226" style="display: block; margin-left: auto; margin-right: auto;"><strong>Será imposible que el sensor B detecte humedad y el sensor A no la detecte.</strong> Como nunca se dará esa combinación de entradas, nos da igual si la salida de nuestro circuito de control es un 0 o un 1. Esto podemos utilizarlo a nuestro favor para hacer circuitos más simplificados.&nbsp;</p>
 <p>Lo que haremos será indicar la salida de estos estados imposibles como una "<strong>X</strong>" en la tabla de verdad. Cuando dibujemos el mapa de Karnaugh y vayamos buscando grupos, decidiremos entonces si cada X es un 0 o un 1. En caso de que estemos aplicando el método de Karnaugh en la primera forma (suma de productos), podemos tener dos escenarios:</p>
 <ul>
-<li>Si una "X" está rodeada por "1", podemos considerarla como un "1" y esto nos permitirá completar grupos más grandes (que generan expresiones más simples)</li>
-<li>Si una "X" está rodeada por "0", podemos considerarla como un "0" y así no tendremos que gastar un grupo más para rodearla, con lo que tendremos un producto menos en la expresión final.</li>
+<li>Si una "X" permite hacer más grande un grupo que necesitas, la consideramos como un "1" (los grupos más grandes generan expresiones más simples).</li>
+<li>Si no te ahorra nada, la consideramos como un "0" y así no tendremos que gastar un grupo más para rodearla, con lo que tendremos un producto menos en la expresión final.</li>
 </ul>
-<p>Análogamente podemos asignar los valores si hacemos el método de Karnaugh buscando productos de sumas. Sea como sea, los estados imposibles permiten siempre simplificar mucho la función lógica si se asignan cuidadosamente los valores.</p>
-<p>Es importante que estemos muy seguros de que nunca se va a dar un estado para considerarlo imposible. Si puede ocurrir, por ejemplo, que se dé un error en las lecturas y se pueda dar ese estado, entonces tendremos que decidir si generar un 1 o un 0 en ese caso y no dejarlo al "azar" diseñando con una "X".</p>
+<p>Análogamente podemos asignar los valores si hacemos el método de Karnaugh buscando productos de sumas. Sea como sea, los estados imposibles permiten muchas veces simplificar más la función lógica si se asignan cuidadosamente los valores.</p>
+<p>Es importante que estemos muy seguros de que nunca se va a dar un estado para considerarlo imposible. Si puede ocurrir, por ejemplo, que se dé un error en las lecturas y se pueda dar ese estado, entonces tendremos que decidir si generar un 1 o un 0 en ese caso y no dejarlo al "azar" diseñando con una "X". Elige el valor con el que no pase nada malo: por ejemplo, que la máquina se quede parada. Y escribe por qué lo has elegido.</p>
 <div class="bloque bloque-resuelto"><p class="bloque-titulo">Ejemplo resuelto</p><p>Simplificar mediante el método de Karnaugh la función lógica cuya tabla de verdad se incluye:</p>
 <table class="tabla-datos">
 <thead>

@@ -884,7 +884,7 @@
 <p><strong>2 - Tabla de verdad</strong></p>
 <p>Escribiremos la tabla de verdad y completaremos los unos y ceros de la salida.</p>
 <p><strong>3 - Función lógica</strong></p>
-<p>Si nos lo pide el problema, obtendremos la función lógica correspondiente a partir de la tabla, usando la forma canónica más simple. Si hay mayoría de "1" en la salida se utilizará la 2ª FC y si hay mayoría de "0", la 1ª FC.</p>
+<p>Si nos lo pide el problema, obtendremos la función lógica correspondiente a partir de la tabla, usando la forma canónica más simple. Si hay mayoría de "1" en la salida se utilizará la 2ª FC y si hay mayoría de "0", la 1ª FC. Si hay los mismos, usa la que prefieras.</p>
 <p><strong>4 - Simplificación de la función lógica</strong></p>
 <p>Este paso lo haremos normalmente mediante el método de Karnaugh, pues ya tendremos la tabla de verdad del sistema.</p>
 <p><strong>5 - Esquema del circuito lógico</strong></p>
@@ -1003,7 +1003,7 @@
 <p class="formula-bloque">\[M=P\cdot \overline{F}+C\cdot \overline{F}\]</p>
 <p><strong>5 - Circuito.</strong> Con puertas básicas, siguiendo la expresión: un inversor (NOT) para obtener \(\overline{F}\), una AND con P y \(\overline{F}\), otra AND con C y \(\overline{F}\), y una OR que suma las salidas de las dos AND: cuatro puertas. Si el problema pide el menor número de puertas, mira si puedes sacar factor común en la expresión simplificada:</p>
 <p class="formula-bloque">\[M=\overline{F}\cdot (C+P)\]</p>
-<p>Así bastan tres puertas: una OR con las entradas C y P, un inversor con la entrada F y una AND que multiplica la salida de la OR por \(\overline{F}\); la salida de la AND es M. Si aplicas la propiedad distributiva vuelve a salir \(P\cdot \overline{F}+C\cdot \overline{F}\): es la misma función con una puerta menos.</p></div>
+<p>Así bastan tres puertas: una OR con las entradas C y P, un inversor con la entrada F y una AND que multiplica la salida de la OR por \(\overline{F}\); la salida de la AND es M. Si aplicas la propiedad distributiva vuelve a salir \(P\cdot \overline{F}+C\cdot \overline{F}\): es la misma función con una puerta menos. Los inversores también cuentan como puertas.</p></div>
 </div>
 </div>
 </article>

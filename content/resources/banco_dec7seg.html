@@ -1010,7 +1010,7 @@ table.tv tr.actual td{background:var(--par)}
     var completas = [], incompletas = 0;
     T.filas.forEach(function (f, k) { if (f.every(function (v) { return v !== null; })) completas.push(k); else if (f.some(function (v) { return v !== null; })) incompletas++; });
     if (!completas.length) { aviso("mal", "Rellenad al menos una fila entera (S1 a S7) para comprobarla."); return; }
-    // Solo se dice CUÁNTAS filas están bien, nunca cuáles (decisión de Pepe, repaso del 28-11, P1).
+    // Solo se dice CUÁNTAS filas están bien, nunca cuáles.
     var bien = completas.filter(function (k) { return iguales(T.filas[k], forma(k)); }).length;
     var extra = incompletas ? " Hay " + incompletas + (incompletas === 1 ? " fila a medias, que no se ha comprobado." : " filas a medias, que no se han comprobado.") : "";
     if (bien === 16) aviso("ok", "Las 16 filas dibujan la cifra que deben. Ya podéis pasar a Karnaugh.");
